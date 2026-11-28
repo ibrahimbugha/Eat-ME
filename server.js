@@ -2,9 +2,12 @@
 const express = require('express');
 const crypto = require('crypto');
 const path = require('path');
+const fs = require('fs');
+const zlib = require('zlib');
 
 /* ---------- game economy rules (the server is the boss) ---------- */
-const FOOD_PRICE = [0, 0, 0, 0, 150, 200, 250, 300, 350, 400, 450, 500];
+// 25 foods: the 12 originals + falafel, shawarma, banana, pineapple, grapes, coconut, popcorn, fries, pretzel, chips, soda, milkshake, broccoli
+const FOOD_PRICE = [0, 0, 0, 0, 150, 200, 250, 300, 350, 400, 450, 500, 300, 400, 250, 350, 350, 400, 300, 300, 350, 400, 350, 450, 600];
 // 20 permanent upgrades (same list as PERM_INFO in public/index.html)
 const PERMS = {
   dmg: { base: 150, max: 10 }, rate: { base: 160, max: 6 }, crit: { base: 140, max: 8 }, critd: { base: 170, max: 5 },
@@ -89,6 +92,7 @@ function profile(u) {
   const d = u.data, costs = {};
   for (const k of Object.keys(PERMS)) costs[k] = permCost(k, d.perm[k] || 0);
   const ready = d.lastDaily !== today();
+  for (let i = 0; i < FOOD_PRICE.length; i++) if (d.un[i] === undefined || d.un[i] === null) d.un[i] = FOOD_PRICE[i] === 0 ? 1 : 0; // older accounts had 12 foods
   return { username: u.username, ach: d.ach || [], bank: d.bank, un: d.un, perm: d.perm, xp: d.xp, best: u.best, wins: u.wins, chap: d.chap || 0, streak: d.streak, dailyReady: ready, dailyReward: ready ? dailyReward(d).reward : 0, costs, prices: FOOD_PRICE };
 }
 
@@ -227,7 +231,22 @@ app.post('/api/ach', limit(30, 60000), auth(async (req, res, id) => {
 app.get('/api/leaderboard', wrap(async (req, res) => { res.json({ rows: await store.top(10) }); }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '5m' }));
+// serve game files gzipped from memory (the page is ~250KB, gzip makes it ~60KB)
+const PUB = path.join(__dirname, 'public'), gz = new Map();
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain' };
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const p = req.path === '/' ? '/index.html' : req.path, ext = path.extname(p);
+  if (!TYPES[ext] || !/gzip/.test(req.headers['accept-encoding'] || '')) return next();
+  const f = path.join(PUB, path.normalize(p));
+  if (!f.startsWith(PUB + path.sep)) return next();
+  let c = gz.get(f);
+  if (!c) { if (!fs.existsSync(f)) return next(); const raw = fs.readFileSync(f); c = { buf: zlib.gzipSync(raw, { level: 9 }), tag: '"' + crypto.createHash('md5').update(raw).digest('hex').slice(0, 16) + '"' }; gz.set(f, c); }
+  if (req.headers['if-none-match'] === c.tag) return res.status(304).end();
+  res.set({ ETag: c.tag, 'Content-Encoding': 'gzip', 'Content-Type': TYPES[ext], Vary: 'Accept-Encoding', 'Cache-Control': ext === '.html' || p.endsWith('sw.js') ? 'no-cache' : 'public, max-age=3600' });
+  res.send(c.buf);
+});
+app.use(express.static(PUB, { maxAge: '1h' }));
 
 const PORT = process.env.PORT || 3000;
 store.init().then(() => app.listen(PORT, () => console.log('Don\'t Eat Me server on ' + PORT))).catch(e => { console.error(e); process.exit(1); });

@@ -1,4 +1,4 @@
-# Don't Eat Me! - Foods, Supers and Mixes (design v1, 2026-11-28)
+# Don't Eat Me! - Foods, Supers and Mixes (design v1, 2026-11-28) - BUILT
 
 Made from Ibrahim's answers to the question rounds. Review it, change anything, then we build it step by step.
 
@@ -17,28 +17,28 @@ Passive = always on (only some foods have one).
 |---|---|---|---|---|---|---|---|
 | 1 | Burger Bob | 🍔 | Balanced | Sesame bullets | Pickle Storm: ring of pickles | Pickle Hurricane: 3 spinning pickle rings for 4 s | - |
 | 2 | Pizza Pia | 🍔 | Brawler | 3-slice shotgun | Pepperoni Spin saw | Giant Pizza Wheel: rolls across the arena and back | - |
-| 3 | Maki Max (Sushi) | 🌶️ | Speedster | Fast rice shots | Wasabi Dash | Chopstick Flurry: 6 dashes in a row, hits everything on the path | Takes no damage while rolling longer |
-| 4 | Dolly Donut | 🍰 | Bruiser | Piercing sprinkles | Sugar Quake slam | Glaze Meteor: jumps off screen and lands as a giant donut crater | Rolls bounce off walls |
+| 3 | Maki Max (Sushi) | 🌶️ | Speedster | Fast rice shots | Wasabi Dash | Chopstick Flurry: 6 dashes in a row, hits everything on the path | - |
+| 4 | Dolly Donut | 🍰 | Bruiser | Piercing sprinkles | Sugar Quake slam | Glaze Meteor: jumps off screen and lands as a giant donut crater | - |
 | 5 | Frank Fury (Hot dog) | 🍔 | Melee brawler | Sausage swing | Mustard Rage | Ketchup Tornado: spins as a tornado for 5 s, pulls and hits | - |
 | 6 | Tito Taco | 🌶️ | Trapper | Boomerang shells | Salsa Fire trail | Volcano Taco: 5 salsa volcanoes erupt around the arena | - |
 | 7 | Coco Cone (Ice cream) | 🍰 | Controller | Slowing shots | Blizzard freeze | Ice Age: the whole arena freezes for 4 s | Enemies who touch her get slowed |
 | 8 | Eggbert | 🌶️ | Bomber | Exploding eggs | Egg Rain | Golden Egg: one giant egg falls, huge blast + coins | - |
 | 9 | Cleo Cupcake | 🍰 | Support | Twin sprinkles | Sprinkle Nova + heal partner 1 | Birthday Party: candles shoot fireworks, team heals 2 | - |
 | 10 | Wanda Melon | 🍍 | Tank | Heavy seeds | Seed Storm | Watermelon Bomb: splits into 8 slices that fly out and explode | Takes 1 less bite every 3rd hit |
-| 11 | Chili Chuck | 🌶️ | DPS | Fire bolts | Dragon Breath | Inferno: fire breath in all directions for 3 s | Burn damage on every hit |
+| 11 | Chili Chuck | 🌶️ | DPS | Fire bolts | Dragon Breath | Inferno: fire breath in all directions for 3 s | - |
 | 12 | Ramen Rei | 🌶️ | Controller | Sticky noodles | Slurp pull + noodle bomb | Noodle Galaxy: noodles tie up every enemy for 3 s | - |
-| 13 | **Falafel Fadi** | 🧆 | Speedster | Crispy falafel balls, fast | Falafel Frenzy: 12 balls bounce around the arena | Falafel Fryer: rains hot falafel for 5 s | Small: harder to hit |
-| 14 | **Shawarma Sami** | 🧆 | Tank | Meat slice throw | Spit Spin: spins and pushes enemies away | Mega Spit: giant spinning shawarma tower blades for 5 s | Takes less damage from the front |
+| 13 | **Falafel Fadi** | 🧆 | Speedster | Crispy falafel balls, fast | Falafel Frenzy: 12 balls bounce around the arena | Falafel Fryer: rains hot falafel for 5 s | 18% chance to dodge a bite |
+| 14 | **Shawarma Sami** | 🧆 | Tank | Meat slice throw | Spit Spin: spins and pushes enemies away | Mega Spit: giant spinning shawarma tower blades for 5 s | 25% chance to block a bite |
 | 15 | **Banana Bana** | 🍍 | Trapper | Banana boomerang | Peel Party: 8 peels, enemies slip and fall | Banana Slide: the whole floor gets slippery for enemies only | - |
 | 16 | **Pineapple Pino** | 🍍 | Tank | Spike shots | Spike Shell: spikes out, hits anyone close | Spike Rain: hundreds of spikes fall from the sky | Enemies who bite him get hurt |
 | 17 | **Grape Gang** | 🍍 | Summoner | Grape pellets | Bunch Split: 5 little grapes fight beside you for 6 s | Grape Army: 12 grapes for 8 s | - |
-| 18 | **Coconut Coco-Nut** | 🍍 | Heavy hitter | Slow, huge coconut shots | Crack Slam: shell cracks, coconut milk wave knocks back | Coconut Bowling: 3 giant coconuts roll over everything | Very heavy: can't be pushed |
+| 18 | **Coconut Coco-Nut** | 🍍 | Heavy hitter | Slow, huge coconut shots | Crack Slam: shell cracks, coconut milk wave knocks back | Coconut Bowling: 3 giant coconuts roll over everything | +1 max heart (very heavy) |
 | 19 | **Popcorn Poppy** | 🍿 | Chaos | Random popping kernels | Pop Storm: kernels explode all around | Movie Theater: 10 s of popping everywhere | - |
 | 20 | **Fries Freddy** | 🍔 | Machine gun | Very fast fries | Fry Spray: 3 s super fast cone | Supersize: shots become giant fries for 6 s | - |
 | 21 | **Pretzel Pretz** | 🍿 | Controller | Twisty shots | Lasso: ties nearby enemies together | Knot Trap: ties every enemy into knots for 3 s | - |
-| 22 | **Chip Chip** | 🍿 | Sniper | Long, sharp chip shot | Triple Pierce: 3 long shots through everything | Chip Rain: sniper shots on 15 enemies | Crits do more damage |
+| 22 | **Chip Chip** | 🍿 | Sniper | Long, sharp chip shot | Triple Pierce: 3 long shots through everything | Chip Rain: sniper shots on 15 enemies | Crits do +75% more damage |
 | 23 | **Soda Fizz** | 🥤 | Bomber / mover | Bubble shots | Fizz Rocket: jumps, lands with a fizz explosion | Shake It Up: huge soda geyser, then sticky floor | - |
-| 24 | **Milkshake Molly** | 🥤 | **Pure healer** | Weak cream shots that heal the partner if they hit them | Straw Heal: heals partner 2 bites + short shield | Shake Bar: heal fountain for 6 s, revives a downed partner | Heals partner slowly when near them |
+| 24 | **Milkshake Molly** | 🥤 | **Pure healer** | Weak cream shots that heal the partner if they hit them | Straw Heal: heals partner 2 bites + short shield | Shake Bar: heal fountain for 6 s, revives a downed partner | Heals partner 1 bite every 6 s when near them; her shots heal the partner they touch |
 | 25 | **Broccoli Brock** | 🥦 | Scary tank | Floret shots | Healthy Scream: every enemy runs away for 3 s | Vegetable Day: all enemies flee and drop coins for 5 s | Hungry people avoid him a bit (nobody wants to eat broccoli) |
 
 ## 3. Mixes (2 players)
@@ -106,3 +106,7 @@ Types: 💥 Blast, 🤖 Helper, 💪 Team buff, 🌍 Arena change, 🕸️ Trap/
 4. New foods in groups: Arab (Falafel, Shawarma) → Broccoli + Mythic → Drinks → Fruits → Snacks.
 5. MEGA MIX giant robot (drag arms, giant shots, grab + throw).
 6. Server: new foods' prices/unlocks, Arabic for every new string.
+
+## 5. Status (2026-11-28)
+All of the above is in the game: 25 foods, super stacks + SUPER SUPER, 40 mixes + Food Fusion, MEGA MIX robot, Mixes page, Arabic for every new text.
+Tested automatically: every food's shot/super/SUPER SUPER, all 40 mixes, mixing with real key presses, MEGA start/drag/spin/grab/throw/end. Not tested yet: real controllers and phones, balance (how strong things feel).

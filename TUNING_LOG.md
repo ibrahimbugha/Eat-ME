@@ -33,3 +33,10 @@ Price = base x (1 + 0.6 x level). Same list in `server.js` (`PERMS`) and `public
 - Named mixes: Donut+Ice Cream (Frozen Donut Quake), Burger+Hot Dog (BBQ Party), Pizza+Taco (Fiesta Spin), Egg+Ramen (Egg Noodle Bomb), Cupcake+Ice Cream (Sundae Party), Chili+Sushi (Spicy Sushi Storm). Any other pair = Food Fusion.
 - `heartGift` 50: in 2-player, the Coin Magnet shop slot becomes "Give a Heart" (50 coins = +1 heart for your partner).
 - Coin magnet upgrades (shop + Magnet Pocket) now only work in single player. Reason: in co-op one player's magnet stole all the coins (same problem Nom Nom Apocalypse reviewers hated).
+
+## 2026-11-28 (b) - 25 foods, super stacks, 40 mixes, MEGA MIX, faster loading
+- `stack.max` 5, `stack.gap` 1s, `stack.hitCharge` 0.07s per hit, `stack.hold` 2s: supers stack up to 5; hold super at 5 = SUPER SUPER.
+- `mix.dist` 3.4, `mix.window` 0.8s: stand close, both press super within 0.8s = mix. No timer, it costs 1 super each.
+- `mega.time` 10s, `mega.speed` 7.5, `mega.turn` 1.6: giant robot when both have 5 and both hold.
+- 13 new foods with prices 250-600 (Broccoli 600). Coconut has +1 max heart.
+- Loading: server gzips the page (254KB -> 84KB), service worker opens the game from cache, profile opens from the last saved copy while the server wakes up.

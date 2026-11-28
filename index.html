@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --cocoa:#4a2a3a;--cream:#fff6ea;--cream2:#ffeadb;--pink:#ff6fa5;--pink2:#ffb3d1;--berry:#d93b78;
@@ -24,6 +24,38 @@ input{-webkit-user-select:text;user-select:text}
 button{font-family:inherit}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--bg)}
 [hidden]{display:none!important}
+
+/* ---------- mixes page ---------- */
+.mixwrap{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px}
+.mixtop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.mixtop h2{margin:0;font:800 clamp(24px,4vw,38px) var(--display);color:var(--butter);-webkit-text-stroke:6px var(--cocoa);paint-order:stroke fill;text-shadow:0 4px 0 var(--cocoa)}
+.mixhelp{margin:0;text-align:center;font-size:13.5px;color:var(--cocoa)}
+.mixmega{background:var(--cream);border:3px solid var(--cocoa);border-radius:14px;padding:6px 10px;font-size:13px;box-shadow:var(--sh);text-align:center}
+.mixscroll{flex:1;min-height:200px;overflow:auto;background:var(--cream);border:4px solid var(--cocoa);border-radius:18px;box-shadow:var(--sh)}
+#mixSvg{display:block;width:100%}
+#mixSvg text{font:800 15px var(--display);fill:var(--cocoa);cursor:pointer}
+#mixSvg .ln{fill:none;stroke-width:3.5;opacity:.75;transition:opacity .15s,stroke-width .15s}
+#mixSvg .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+#mixSvg .dim .ln{opacity:.08}
+#mixSvg g.on .ln{opacity:1;stroke-width:7}
+#mixSvg .row{fill:#fff;stroke:var(--cocoa);stroke-width:2.5}
+#mixSvg .row.on{fill:var(--butter)}
+.mixcard{position:fixed;inset:0;display:grid;place-items:center;background:rgba(74,42,58,.55);z-index:30;padding:16px}
+.mcin{width:min(420px,100%);background:var(--cream);border:4px solid var(--cocoa);border-radius:22px;box-shadow:0 8px 0 var(--cocoa);padding:16px;text-align:center}
+.mcin h3{margin:6px 0 4px;font:800 28px var(--display);color:var(--berry)}
+.mcin p{margin:0 0 12px;font-size:15px}
+.mctype{display:inline-block;font:800 13px var(--display);background:var(--mint2);border:3px solid var(--cocoa);border-radius:99px;padding:1px 10px}
+.mcstage{position:relative;height:110px;overflow:hidden}
+.mcstage span{position:absolute;top:18px;font-size:64px;line-height:1}
+.mcstage .ea{left:50%;animation:mixL 1s cubic-bezier(.5,0,.6,1.4) both}
+.mcstage .eb{left:50%;animation:mixR 1s cubic-bezier(.5,0,.6,1.4) both}
+.mcstage .boomx{left:50%;transform:translateX(-50%) scale(0);animation:mixB .6s .85s ease-out both;font-size:84px;top:8px}
+@keyframes mixL{0%{transform:translateX(-260px) rotate(-30deg)}70%{transform:translateX(-70px) rotate(10deg)}100%{transform:translateX(-95px)}}
+@keyframes mixR{0%{transform:translateX(200px) rotate(30deg)}70%{transform:translateX(10px) rotate(-10deg)}100%{transform:translateX(30px)}}
+@keyframes mixB{0%{transform:translateX(-50%) scale(0) rotate(0)}60%{transform:translateX(-50%) scale(1.4) rotate(20deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+.mcin h3,.mcin p,.mctype{animation:mixT .4s 1.1s ease-out both}
+@keyframes mixT{from{opacity:0;transform:translateY(8px)}}
+.ssl{margin-top:4px;font-size:12.5px;opacity:.9}
 /* ---------- generic pieces ---------- */
 .logo{margin:0;font:800 clamp(34px,min(7.4vw,8.8vh),86px)/.95 var(--display);color:var(--butter);-webkit-text-stroke:9px var(--cocoa);paint-order:stroke fill;text-shadow:0 7px 0 var(--cocoa);text-align:center;text-wrap:balance;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
@@ -138,6 +170,10 @@ button.chip:hover{transform:translateY(-2px)}
 .pring{--a:0deg;width:46px;height:46px;border-radius:50%;border:4px solid var(--cocoa);background:conic-gradient(var(--pink) var(--a),#eadbe0 0);display:grid;place-items:center;font-size:20px}
 .pring span{width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:17px}
 .pring.ready{animation:ready .7s ease-in-out infinite alternate;background:var(--butter2)}
+.pring.max{background:conic-gradient(#ffd23f,#ff6fa5,#46cfa8,#9b6bdf,#ffd23f);animation:ready .35s ease-in-out infinite alternate}
+.pring.mix{box-shadow:0 0 0 4px #fff,0 0 18px 8px #ff6fa5;animation:mixglow .5s ease-in-out infinite alternate}
+@keyframes mixglow{to{box-shadow:0 0 0 4px #fff,0 0 26px 14px #46cfa8;transform:scale(1.12)}}
+.pips{display:flex;gap:2px;justify-content:center;margin-top:2px}.pips i{width:7px;height:7px;border-radius:50%;background:#eadbe0;border:1.5px solid var(--cocoa)}.pips i.on{background:#ffd23f}
 @keyframes ready{to{transform:scale(1.14)}}
 .pname{font:800 10.5px var(--display);line-height:1;white-space:nowrap;max-width:64px;overflow:hidden;text-overflow:ellipsis}
 #center{text-align:center;font-family:var(--display);background:var(--cream);border:4px solid var(--cocoa);border-radius:24px;box-shadow:var(--sh);padding:4px 18px 6px;min-width:0;color:var(--cocoa)}
@@ -390,6 +426,15 @@ html[dir=rtl] #center{direction:rtl}
   <div class="foot"><div class="hint" id="thint"></div></div>
 </div>
 
+<div id="mixes" class="overlay solid" hidden>
+  <div class="mixwrap">
+    <div class="mixtop"><button type="button" class="btn small" id="mixBack"></button><h2 id="mixTitle"></h2><span class="chip" id="mixCount"></span></div>
+    <p class="mixhelp" id="mixHelp"></p>
+    <div class="mixmega" id="mixMega"></div>
+    <div class="mixscroll" id="mixScroll"><svg id="mixSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </div>
+  <div class="mixcard" id="mixCard" hidden><div class="mcin"><div class="mcstage"><span class="ea"></span><span class="boomx">💥</span><span class="eb"></span></div><div class="mctype"></div><h3></h3><p></p><button type="button" class="btn pink" id="mixClose"></button></div></div>
+</div>
 <div id="menu" class="overlay" hidden>
   <div class="topbar">
     <button type="button" class="btn small" id="backBtn"></button>
@@ -443,7 +488,9 @@ const TUNING={
   coinStageGrow:.06,comboStep:10,comboMax:3,flawlessBase:10,flawlessPer:2,
   dmgCap:9,invAfterBite:1.6,
   revive:{time:5,range:3.2,hpFrac:.5,shield:3},
-  mix:{dist:2.6,charge:1.5,cd:25},  // super mix: stand this close, for this long, then wait cd seconds
+  mix:{dist:3.4,window:.8},   // super mix: stand this close, both press super within `window` seconds
+  stack:{max:5,gap:1,hitCharge:.07,hold:2},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
+  mega:{time:10,speed:7.5,turn:1.6},  // MEGA MIX giant robot
   heartGift:50,        // coins to give your partner 1 heart in the shop (2 players only)
   shopGrow:.55,healGrow:.06,
   enemies:{
@@ -468,9 +515,9 @@ const TUNING={
   foodPrice:[0,0,0,0,150,200,250,300,350,400,450,500]
 };
 const fmt=n=>{n=Math.round(n);const a=Math.abs(n);return a<1000?String(n):a<1e6?(n/1e3).toFixed(a<1e4?1:0).replace(/\.0$/,'')+'k':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M';};
-const save={bank:0,un:[1,1,1,1,0,0,0,0,0,0,0,0],best:0,wins:0,vol:3,shake:1,music:1,diff:'normal',gfx:'high',chap:0,perm:{},xp:{},ach:{}};
+const save={bank:0,un:[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],best:0,wins:0,vol:3,shake:1,music:1,diff:'normal',gfx:'high',chap:0,perm:{},xp:{},ach:{}};
 try{const r=JSON.parse(localStorage.getItem('dem-save2')||'null');if(r)Object.assign(save,r);const ob=+localStorage.getItem('dem-best')||0;if(ob>save.best)save.best=ob;}catch(e){}
-for(let i=0;i<12;i++)if(save.un[i]===undefined)save.un[i]=0;
+for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;
 try{const st=JSON.parse(localStorage.getItem('dem-settings')||'null');if(st&&st.diff&&!localStorage.getItem('dem-save2'))save.diff=st.diff;}catch(e){}
 if(!TUNING.diff[save.diff])save.diff='normal';
 function saveGame(){try{if(acct)localStorage.setItem('dem-settings',JSON.stringify({vol:save.vol,shake:save.shake,music:save.music,diff:save.diff,gfx:save.gfx}));else localStorage.setItem('dem-save2',JSON.stringify(save));}catch(e){}}
@@ -596,8 +643,9 @@ const AR={
 'Version %1':'الإصدار %1','Oops, something went wrong. The game keeps going.':'عذراً، حدث خطأ. اللعبة مستمرة.'
 };
 const tr=(s,...a)=>{let r=(LANG==='ar'&&AR[s])||s;for(let i=0;i<a.length;i++)r=r.split('%'+(i+1)).join(a[i]);return r;};
-const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜'];
-const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3];
+Object.assign(AR,{"New version ready! It loads next time you open the menu.":"نسخة جديدة جاهزة! ستُحمَّل عندما تفتح القائمة.","VEGETABLES!": "خضراوات!", "MYTHIC MIX!": "خلطة أسطورية!", "FUNNY MIX!": "خلطة مضحكة!", "New mix discovered!": "اكتشفت خلطة جديدة!", "Arena change!": "الساحة تتغير!", "SUPER SUPER!": "سوبر سوبر!", "SUPER SUPER": "سوبر سوبر", "Vegetable Day! Everyone runs from the broccoli!": "يوم الخضار! الجميع يهرب من البروكلي!", "Pineapple on pizza?! They run!": "أناناس على البيتزا؟! هربوا!", "Nobody wants to eat broccoli!": "لا أحد يريد أكل البروكلي!", "Cheep cheep!": "صو صو!", "MEGA MIX!": "الخلطة العملاقة!", "Pull your arm to drag the robot together! Roll = grab and throw, Super = slam": "اسحب ذراعك لتجرّا الروبوت معًا! التدحرج = امسك وارمِ، القوة = ضربة", "Dodged!": "تفادى!", "P%1: 5 supers! Hold super for SUPER SUPER": "اللاعب %1: ٥ قوى! اضغط مطوّلًا للسوبر سوبر", "Wave %1 cleared!": "تم تنظيف الموجة %1!", "Close": "إغلاق", "Mixes": "الخلطات", "Found %1 / %2": "وجدت %1 / %2", "Stand close to your partner. When both super buttons glow, both press super = MIX! Tap a line or a food to see a mix.": "قف قرب شريكك. عندما يتوهج زرا القوة، اضغطا القوة معًا = خلطة! المس خطًا أو طعامًا لترى الخلطة.", "MEGA MIX: both have 5 supers, stand close and both HOLD super for 2 seconds. You become a giant robot for 10 seconds! Each player pulls one arm.": "الخلطة العملاقة: عندما يملك كلاكما ٥ قوى، قفا متقاربين واضغطا القوة مطوّلًا ثانيتين. تصبحان روبوتًا عملاقًا لمدة ١٠ ثوانٍ! كل لاعب يسحب ذراعًا.", "All 40 super mixes and the MEGA MIX": "كل الخلطات الأربعين والخلطة العملاقة", "Falafel Fadi": "فادي فلافل", "Shawarma Sami": "سامي شاورما", "Banana Bana": "بانا موزة", "Pineapple Pino": "بينو أناناس", "Grape Gang": "عصابة العنب", "Coco Nut": "كوكو جوز الهند", "Popcorn Poppy": "بوبي فشار", "Fries Freddy": "فريدي بطاطا", "Pretzel Pretz": "بريتز بريتزل", "Chip Chip": "تشيب تشيبس", "Soda Fizz": "فيز صودا", "Milkshake Molly": "مولي ميلك شيك", "Broccoli Brock": "بروك بروكلي", "Falafel Frenzy": "جنون الفلافل", "Spit Spin": "دوران السيخ", "Peel Party": "حفلة القشور", "Spike Shell": "قشرة الأشواك", "Bunch Split": "انقسام العنقود", "Crack Slam": "ضربة الكسر", "Pop Storm": "عاصفة الفشار", "Fry Spray": "رشّ البطاطا", "Lasso": "الحبل", "Triple Pierce": "الاختراق الثلاثي", "Fizz Rocket": "صاروخ الفوران", "Straw Heal": "شفاء القشة", "Healthy Scream": "صرخة صحية", "Throws 12 hot falafel balls that bounce all over the arena.": "يرمي ١٢ كرة فلافل ساخنة ترتد في كل الساحة.", "Spins like a shawarma spit and slices everyone around.": "يدور مثل سيخ الشاورما ويقطّع كل من حوله.", "Drops 8 peels. Hungry people slip and fall.": "يرمي ٨ قشور. الجائعون ينزلقون ويسقطون.", "Shoots spikes out of his skin, hurting anyone close.": "يطلق الأشواك من قشرته ويؤذي كل من يقترب.", "5 little grapes jump out and fight beside you.": "تقفز ٥ حبات عنب صغيرة وتقاتل بجانبك.", "Cracks open and a coconut milk wave knocks everyone back.": "ينكسر وتخرج موجة حليب جوز الهند تدفع الجميع للخلف.", "Kernels pop and explode all around you.": "حبات الفشار تنفجر حولك في كل مكان.", "Sprays a super fast cone of fries for 3 seconds.": "يرشّ البطاطا بسرعة خارقة لمدة ٣ ثوانٍ.", "Ties everyone nearby together so they cannot move.": "يربط كل من حوله معًا فلا يستطيعون الحركة.", "Three long sharp chips that go through everything.": "ثلاث رقائق طويلة حادة تخترق كل شيء.", "Blasts into the air and lands with a fizzy explosion.": "ينطلق في الهواء ويهبط بانفجار فوّار.", "Heals your partner 2 bites and gives a short shield.": "يشفي شريكك قضمتين ويعطيه درعًا قصيرًا.", "Screams VEGETABLES! Every enemy nearby runs away.": "يصرخ خضراوات! كل عدو قريب يهرب.", "Fast crispy balls": "كرات مقرمشة سريعة", "Meat slice throw": "رمي شرائح اللحم", "Banana boomerang": "موزة مرتدة", "Spike shots": "طلقات الأشواك", "Grape pellets": "حبات العنب", "Huge slow coconuts": "جوز هند ضخم وبطيء", "Random popping kernels": "فشار عشوائي", "Machine-gun fries": "بطاطا رشاشة", "Twisty slowing shots": "طلقات ملتوية مبطئة", "Long sniper chips": "رقائق قناصة طويلة", "Bursting bubbles": "فقاعات متفجرة", "Healing cream shots": "طلقات كريمة شافية", "Floret shots": "طلقات البروكلي", "Balanced": "متوازن", "Brawler": "مقاتل", "Speedster": "سريع", "Bruiser": "قوي", "Trapper": "صانع الفخاخ", "Bomber": "مفجّر", "Support": "مساند", "Tank": "دبابة", "Summoner": "مستدعٍ", "Heavy hitter": "ضارب ثقيل", "Chaos": "فوضى", "Machine gun": "رشاش", "Sniper": "قنّاص", "Healer": "معالج", "Scary tank": "دبابة مخيفة", "Controller": "متحكّم", "Melee brawler": "مقاتل قريب", "Damage": "ضرر", "Pickle Hurricane": "إعصار المخلل", "Giant Pizza Wheel": "عجلة البيتزا العملاقة", "Chopstick Flurry": "عاصفة العيدان", "Glaze Meteor": "نيزك السكر", "Ketchup Tornado": "إعصار الكاتشب", "Volcano Taco": "تاكو البركان", "Ice Age": "العصر الجليدي", "Golden Egg": "البيضة الذهبية", "Birthday Party": "حفلة عيد الميلاد", "Watermelon Bomb": "قنبلة البطيخ", "Inferno": "الجحيم", "Noodle Galaxy": "مجرّة النودلز", "Falafel Fryer": "مقلاة الفلافل", "Mega Spit": "السيخ العملاق", "Banana Slide": "تزلج الموز", "Spike Rain": "مطر الأشواك", "Grape Army": "جيش العنب", "Coconut Bowling": "بولينغ جوز الهند", "Movie Theater": "السينما", "Supersize": "الحجم العملاق", "Knot Trap": "فخ العقد", "Chip Rain": "مطر الرقائق", "Shake It Up": "رجّها!", "Shake Bar": "بار الميلك شيك", "Vegetable Day": "يوم الخضار", "Black Sweet Hole": "الثقب الحلو الأسود", "Frozen Donut Quake": "زلزال الدونات المجمّد", "BBQ Party": "حفلة الشواء", "Fiesta Spin": "دوّامة الفيستا", "Egg Noodle Bomb": "قنبلة نودلز البيض", "Sundae Party": "حفلة السانداي", "Spicy Sushi Storm": "عاصفة السوشي الحارة", "Food Fusion": "اندماج الطعام", "Combo Meal": "وجبة كومبو", "Arab Feast": "الوليمة العربية", "Stadium Snack": "وجبة الملعب", "Movie Night": "ليلة الفيلم", "Dip Combo": "كومبو الغمس", "Banana Split": "بانانا سبليت", "The Big Burp": "التجشؤ الكبير", "Hawaiian Shock": "الصدمة الهاوايية", "Broccoli Surprise": "مفاجأة البروكلي", "Grape Soda Burp": "تجشؤ صودا العنب", "Chick Pop": "فرقعة الكتاكيت", "Tropical Storm": "العاصفة الاستوائية", "Fruit Salad": "سلطة الفواكه", "Vineyard": "الكرْم", "Tokyo Rush": "اندفاعة طوكيو", "Hot Hot Fiesta": "فيستا حارة جدًا", "Spicy Grill": "الشواية الحارة", "Street Food Cart": "عربة أكل الشارع", "Doner Spin": "دوران الدونر", "Coconut Cream Dome": "قبة كريمة جوز الهند", "Snack Attack": "هجوم الوجبات الخفيفة", "Salt Storm": "عاصفة الملح", "Green Team": "الفريق الأخضر", "Diner Classic": "كلاسيكية المطعم", "Bakery Party": "حفلة المخبز", "Breakfast Taco": "تاكو الفطور", "Banana Smoothie": "سموذي الموز", "Al Pastor": "آل باستور", "Island Roll": "لفّة الجزيرة", "Melon Splash": "رشّة البطيخ", "Noodle Wrap": "لفّة النودلز", "Ballpark Combo": "كومبو الملعب", "Mythic": "أسطوري", "Blast": "انفجار", "Team buff": "تقوية الفريق", "Trap": "فخ", "Helper": "مساعد", "Merge": "اندماج", "Arena": "الساحة", "Funny": "مضحك", "Shoot a bomb that opens a black sweet hole. It sucks every enemy in, then explodes them all.": "أطلق قنبلة تفتح ثقبًا حلوًا أسود. يسحب كل الأعداء إليه ثم يفجّرهم جميعًا.", "Freezes everyone, then a sugar shockwave and a ring of sprinkles.": "يجمّد الجميع، ثم موجة سكر صادمة وحلقة من الرشّات.", "Both get rage for 6 seconds and fire a huge ring of pickles.": "كلاكما يغضب لمدة ٦ ثوانٍ وتطلقان حلقة ضخمة من المخلل.", "A circle of fire around you plus 3 waves of spinning shells.": "دائرة نار حولكما و٣ موجات من القشور الدوّارة.", "Noodles pull everyone in, then a double egg rain.": "النودلز تسحب الجميع، ثم مطر بيض مضاعف.", "Both heal to full, get a shield, and everything nearby freezes.": "كلاكما يُشفى بالكامل ويحصل على درع، وكل ما حولكما يتجمّد.", "Four rings of rice and fire, plus a ring of flames on the floor.": "أربع حلقات من الأرز والنار، وحلقة لهب على الأرض.", "Summons a waiter robot that throws trays at the crowd for 8 seconds.": "يستدعي روبوت نادل يرمي الصواني على الحشد لمدة ٨ ثوانٍ.", "You fuse into a giant wrap that rolls through the crowd. Steer it together!": "تندمجان في لفّة عملاقة تتدحرج عبر الحشد. وجّهاها معًا!", "A stadium crowd appears and throws pretzels at every hungry person.": "يظهر جمهور ملعب ويرمي البريتزل على كل جائع.", "The lights go out. Enemies get lost in the dark and wander around.": "تنطفئ الأضواء. يضيع الأعداء في الظلام ويتجولون.", "Both shoot faster and run faster for 6 seconds, and heal 1 bite.": "كلاكما يطلق ويركض أسرع لمدة ٦ ثوانٍ، ويُشفى قضمة.", "Three giant banana slices cut through the whole arena.": "ثلاث شرائح موز عملاقة تقطع الساحة كلها.", "Both do a giant BURP. The shockwave blows everyone to the walls.": "كلاكما يتجشأ تجشؤًا عملاقًا. الموجة تدفع الجميع إلى الجدران.", "Every hungry person turns into a tiny pineapple pizza and runs away scared.": "كل جائع يتحول إلى بيتزا أناناس صغيرة ويهرب خائفًا.", "Every hungry person turns into broccoli and runs away crying.": "كل جائع يتحول إلى بروكلي ويهرب باكيًا.", "A purple burp makes bubbles that float enemies up into the air.": "تجشؤ بنفسجي يصنع فقاعات ترفع الأعداء في الهواء.", "Every hungry person turns into a baby chick and runs away cheeping.": "كل جائع يتحول إلى كتكوت صغير ويهرب وهو يصوصو.", "Strong wind blows enemies away and coconuts fall from the sky.": "رياح قوية تدفع الأعداء وجوز الهند يسقط من السماء.", "Summons a fruit bowl turret that shoots fruit for 10 seconds.": "يستدعي برج وعاء فواكه يطلق الفاكهة لمدة ١٠ ثوانٍ.", "Vines grow out of the floor and tie up every enemy that walks in.": "تنمو كروم من الأرض وتربط كل عدو يدخلها.", "Both get super speed, fast shooting and double damage for a short time.": "كلاكما يحصل على سرعة خارقة وإطلاق سريع وضرر مضاعف لفترة قصيرة.", "The floor turns into lava. It burns hungry people only.": "الأرض تتحول إلى حمم. تحرق الجائعين فقط.", "A ring of grill fire around you while the shawarma spins.": "حلقة نار شواء حولكما بينما تدور الشاورما.", "A food cart drives around running over hungry people.": "عربة طعام تتجول وتدهس الجائعين.", "You fuse into a giant spinning spit. Steer it into the crowd!": "تندمجان في سيخ عملاق يدور. وجّهاه نحو الحشد!", "A shield dome: nobody can bite you for 5 seconds, and you heal inside it.": "قبة درع: لا أحد يستطيع قضمكما لمدة ٥ ثوانٍ، وتُشفيان داخلها.", "Cluster bombs of chips and popcorn explode all over the arena.": "قنابل عنقودية من الرقائق والفشار تنفجر في كل الساحة.", "A salty blizzard. All enemies move super slowly for 7 seconds.": "عاصفة ملح. كل الأعداء يتحركون ببطء شديد لمدة ٧ ثوانٍ.", "Both blast off and crash down in a fire and fizz explosion.": "كلاكما ينطلق ثم يهبط بانفجار نار وفوران.", "Plants a broccoli tree turret. Enemies are scared to go near it.": "يزرع برج شجرة بروكلي. الأعداء يخافون الاقتراب منه.", "You fuse into a giant donut wheel that rolls over everything.": "تندمجان في عجلة دونات عملاقة تدهس كل شيء.", "Summons an oven turret that spits sprinkles for 9 seconds.": "يستدعي برج فرن يقذف الرشّات لمدة ٩ ثوانٍ.", "Sticky yolk puddles trap hungry people in place.": "برك صفار لزجة تحبس الجائعين في مكانهم.", "Both get faster for 6 seconds and heal 1 bite.": "كلاكما يصبح أسرع لمدة ٦ ثوانٍ ويُشفى قضمة.", "A spinning pineapple spit drops hot pieces everywhere.": "سيخ أناناس دوّار يُسقط قطعًا ساخنة في كل مكان.", "Big ocean waves push every enemy to the walls.": "أمواج محيط كبيرة تدفع كل الأعداء إلى الجدران.", "A huge wave of melon juice soaks and blasts the crowd.": "موجة ضخمة من عصير البطيخ تُغرق الحشد وتفجّره.", "Noodles wrap up everyone nearby, then the shawarma spins them.": "النودلز تلف كل من حولكما، ثم تدوّرهم الشاورما.", "Summons a stadium mascot that throws hot dogs for 9 seconds.": "يستدعي تميمة ملعب ترمي النقانق لمدة ٩ ثوانٍ.", "Any other pair: a big blast in both colours.": "أي زوج آخر: انفجار كبير بلونيكما.", "SUPER MIX!": "خلطة خارقة!", "Give a Heart": "أعطِ قلبًا", "give your partner 1 heart": "أعطِ شريكك قلبًا واحدًا", "P%1 gave P%2 a heart!": "اللاعب %1 أعطى اللاعب %2 قلبًا!"});
+const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
+const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
 const UP_EMO={dmg:'🌶️',rate:'✋',spd:'👟',hp:'🍖',cd:'⚡',crit:'🍀',mag:'🧲',heal:'🧻',heart:'💝'};
 const TIPS=['Pickles are just cucumbers in a tiny hoodie.','Never trust a fork. Ever.','Rolling is like butter on a hot pan: you just slide away.','Coins are shiny, but please do not eat them.','If your friend gets eaten, go hug them. Hugs revive.','Ketchup is basically a red hug.','Hungry people are always hungry. It is their whole personality.','The Grand Chef gets very sad when you call his soup water.','Fun fact: donuts have no corners. Nobody can corner a donut.','Tip: a Gourmet food has a tiny golden crown. Fancy!','Thieves love coins. Catch them to get your coins back!','Dodge the magic orbs: red ones flip your controls!','Gold elites are tough, but they drop three times the coins.'];
 const ACH=[
@@ -936,20 +984,152 @@ function buildRamen(){
   addFace(g,{y:.7,z:.88,dx:.28,s:.9,my:.45,mz:.92});
   return g;
 }
+function buildFalafel(){
+  const g=new THREE.Group();
+  g.add(part(gSph,M(0x9a5b2a),0,.85,0,.85,.8,.85));
+  for(let i=0;i<22;i++){const a=i*2.4,y=.4+((i*37)%10)/10*.9,r=Math.sqrt(Math.max(0,.72-(y-.85)**2));g.add(part(gSph,M(i%3?0x7a4520:0xb87333),Math.cos(a)*r,y,Math.sin(a)*r,.14,.1,.14,false));}
+  for(let i=0;i<5;i++){const a=i*1.3+.4;g.add(part(gBox,M(0x5cc45e),Math.cos(a)*.3,1.6,Math.sin(a)*.3,.1,.04,.18,false));}
+  addFace(g,{y:.95,z:.8,dx:.26,s:.95,my:.68,mz:.82});
+  return g;
+}
+function buildShawarma(){
+  const g=new THREE.Group();
+  g.add(part(gCyl,M(0x777777),0,1.2,0,.05,2.6,.05,false));
+  const cone=part(gCone,M(0xa0522d),0,1.05,0,.78,1.9,.78);cone.rotation.x=Math.PI;g.add(cone);
+  for(let i=0;i<5;i++)g.add(part(gCyl,M(i%2?0x8b4513:0xc0703a),0,.4+i*.32,0,.74-i*.1,.12,.74-i*.1,false));
+  g.add(part(gCyl,M(0xf3e2b3),0,.12,0,.9,.18,.9));
+  g.add(part(gSph,M(0xc0392b),0,2.5,0,.16));
+  addFace(g,{y:1.25,z:.5,dx:.2,s:.85,my:.98,mz:.46});
+  return g;
+}
+function buildBanana(){
+  const g=new THREE.Group(),b=new THREE.Group();g.add(b);
+  for(let i=0;i<7;i++){const t=i/6,a=(t-.5)*1.5;b.add(part(gSph,M(0xffe066),Math.sin(a)*.55,.35+t*1.7,0,.38-Math.abs(t-.5)*.25,.32,.38-Math.abs(t-.5)*.25));}
+  b.add(part(gCyl,M(0x7a5a20),Math.sin(.75)*.55,2.12,0,.07,.25,.07,false));
+  b.add(part(gSph,M(0x4a3a20),Math.sin(-.75)*.55,.25,0,.08,.08,.08,false));
+  addFace(g,{y:1.25,z:.36,dx:.17,s:.75,my:1.0,mz:.38});
+  return g;
+}
+function buildPineapple(){
+  const g=new THREE.Group();
+  g.add(part(gSph,M(0xf2b632),0,.95,0,.72,.98,.72));
+  for(let i=0;i<24;i++){const a=i*2.4,y=.3+((i*29)%12)/12*1.3,r=.7*Math.sqrt(Math.max(.05,1-((y-.95)/.98)**2));const k=part(gOct,M(0xc9871e),Math.cos(a)*r,y,Math.sin(a)*r,.09,.09,.09,false);g.add(k);}
+  for(let i=0;i<7;i++){const a=i/7*TAU;const l=part(gCone,M(0x3aa84a),Math.cos(a)*.15,2.15,Math.sin(a)*.15,.14,.75,.14,false);l.rotation.set(Math.sin(a)*.5,0,-Math.cos(a)*.5);g.add(l);}
+  g.add(part(gCone,M(0x2e8b3a),0,2.3,0,.14,.9,.14,false));
+  addFace(g,{y:1.05,z:.68,dx:.24,s:.9,my:.78,mz:.7});
+  return g;
+}
+function buildGrapes(){
+  const g=new THREE.Group();
+  const rows=[[0,1.9,0],[-.32,1.6,0],[.32,1.6,0],[0,1.6,.3],[-.5,1.25,.05],[0,1.25,.35],[.5,1.25,.05],[-.25,.9,.2],[.25,.9,.2],[0,.6,.15]];
+  rows.forEach(([x,y,z],i)=>g.add(part(gSph,M(i%2?0x8e44ad:0x9b59b6),x,y,z,.34)));
+  g.add(part(gCyl,M(0x5a3a20),0,2.3,0,.05,.35,.05,false));
+  const leaf=part(gSph,M(0x3aa84a),.25,2.35,0,.3,.05,.18,false);leaf.rotation.z=.4;g.add(leaf);
+  addFace(g,{y:1.3,z:.66,dx:.2,s:.8,my:1.06,mz:.68});
+  return g;
+}
+function buildCoconut(){
+  const g=new THREE.Group();
+  g.add(part(gSph,M(0x6b4226),0,.95,0,.92,.9,.92));
+  for(let i=0;i<30;i++){const a=i*2.4,y=.3+((i*31)%13)/13*1.3,r=.9*Math.sqrt(Math.max(.05,1-((y-.95)/.9)**2));const h=part(gBox,M(0x4a2c17),Math.cos(a)*r,y,Math.sin(a)*r,.04,.18,.04,false);h.rotation.z=a;g.add(h);}
+  const top=part(gSph,M(0xfdf6e3),0,1.72,0,.55,.12,.55,false);g.add(top);
+  for(const x of[-.15,0,.15])g.add(part(gSph,M(0x3a2414),x,1.79,.1,.05,.03,.05,false));
+  addFace(g,{y:1.0,z:.87,dx:.28,s:1,my:.72,mz:.88});
+  return g;
+}
+function buildPopcorn(){
+  const g=new THREE.Group();
+  g.add(part(gCyl,M(0xffffff),0,.7,0,.7,1.4,.7));
+  for(let i=0;i<8;i++){const a=i/8*TAU,st=part(gBox,M(0xe5282a),Math.cos(a)*.69,.7,Math.sin(a)*.69,.16,1.4,.04,false);st.rotation.y=-a+Math.PI/2;g.add(st);}
+  for(let i=0;i<16;i++){const a=i*2.4,r=(i%4)*.18;g.add(part(gSph,M(i%5?0xfff6d5:0xffe08a),Math.cos(a)*r,1.45+(i%3)*.14,Math.sin(a)*r,.22,.18,.22,false));}
+  addFace(g,{y:.85,z:.72,dx:.24,s:.85,my:.58,mz:.73});
+  return g;
+}
+function buildFries(){
+  const g=new THREE.Group();
+  const box=part(gBox,M(0xe5282a),0,.65,0,1.25,1.3,.75);g.add(box);
+  g.add(part(gBox,M(0xffd23f),0,1.0,.38,.5,.4,.02,false));
+  for(let i=0;i<9;i++){const x=-.45+(i%5)*.22,z=-.15+Math.floor(i/5)*.22;const f=part(gBox,M(0xf7c948),x,1.55+(i%3)*.12,z,.14,1.1,.14,false);f.rotation.z=(i%3-1)*.15;g.add(f);}
+  addFace(g,{y:.7,z:.38,dx:.24,s:.85,my:.45,mz:.39});
+  return g;
+}
+function buildPretzel(){
+  const g=new THREE.Group(),c=M(0xa0522d);
+  const a=new THREE.Mesh(new THREE.TorusGeometry(.5,.17,8,22),c);a.position.set(-.38,1.35,0);g.add(a);
+  const b=new THREE.Mesh(new THREE.TorusGeometry(.5,.17,8,22),c);b.position.set(.38,1.35,0);g.add(b);
+  const d=new THREE.Mesh(new THREE.TorusGeometry(.7,.19,8,26,Math.PI),c);d.position.set(0,1.0,0);d.rotation.z=Math.PI;g.add(d);
+  for(let i=0;i<14;i++)g.add(part(gBox,M(0xffffff),rnd(-.9,.9),rnd(.5,1.85),.2,.06,.06,.06,false));
+  addFace(g,{y:1.05,z:.22,dx:.22,s:.8,my:.8,mz:.24});
+  return g;
+}
+function buildChips(){
+  const g=new THREE.Group();
+  g.add(part(gBox,M(0x3d8bfd),0,.9,0,1.1,1.8,.45));
+  g.add(part(gBox,M(0x2d6bd6),0,1.86,0,1.12,.12,.47,false));
+  g.add(part(gSph,M(0xffd23f),0,1.25,.24,.38,.38,.04,false));
+  for(let i=0;i<3;i++){const c=part(gSph,M(0xf7c948),-.3+i*.3,2.0,0,.28,.05,.22,false);c.rotation.z=(i-1)*.5;g.add(c);}
+  addFace(g,{y:.75,z:.24,dx:.22,s:.85,my:.5,mz:.25});
+  return g;
+}
+function buildSoda(){
+  const g=new THREE.Group();
+  g.add(part(gCyl,M(0xe5282a),0,.95,0,.6,1.7,.6));
+  g.add(part(gCyl,M(0xd0d0d0),0,1.85,0,.55,.1,.55,false));
+  g.add(part(gCyl,M(0xd0d0d0),0,.06,0,.55,.1,.55,false));
+  g.add(part(gBox,M(0xffffff),0,1.15,.6,.9,.16,.02,false));
+  const tab=part(gBox,M(0xb0b0b0),.12,1.92,0,.24,.03,.12,false);g.add(tab);
+  for(let i=0;i<4;i++)g.add(part(gSph,BM(0xbfe9ff),rnd(-.3,.3),2.1+i*.22,rnd(-.2,.2),.08,.08,.08,false));
+  addFace(g,{y:.72,z:.58,dx:.22,s:.85,my:.45,mz:.6});
+  return g;
+}
+function buildMilkshake(){
+  const g=new THREE.Group();
+  const cup=part(gCyl,M(0xffc4e1),0,.75,0,.62,1.5,.62);cup.scale.set(.62,1.5,.62);g.add(cup);
+  g.add(part(gCyl,M(0xff9ecb),0,1.53,0,.68,.1,.68,false));
+  g.add(part(gSph,M(0xfffaf3),0,1.75,0,.6,.4,.6));
+  g.add(part(gSph,M(0xfffaf3),0,2.05,0,.38,.3,.38));
+  g.add(part(gSph,M(0xe5282a),0,2.38,0,.13));
+  const st=part(gCyl,M(0x46cfa8),.25,2.4,0,.06,1.1,.06,false);st.rotation.z=-.3;g.add(st);
+  addFace(g,{y:.85,z:.6,dx:.22,s:.85,my:.56,mz:.62});
+  return g;
+}
+function buildBroccoli(){
+  const g=new THREE.Group();
+  g.add(part(gCyl,M(0x9ccc65),0,.55,0,.32,1.1,.32));
+  const heads=[[0,1.65,0,.62],[-.5,1.4,0,.45],[.5,1.4,0,.45],[0,1.45,.42,.42],[0,1.45,-.42,.42],[-.3,1.85,.2,.38],[.3,1.85,-.2,.38]];
+  heads.forEach(([x,y,z,r],i)=>g.add(part(gSph,M(i%2?0x2e8b3a:0x3aa84a),x,y,z,r)));
+  addFace(g,{y:.7,z:.3,dx:.14,s:.7,my:.5,mz:.32});
+  return g;
+}
 const FOODS=[
-  {key:'burger',name:'Burger Bob',build:buildBurger,speed:7.2,rate:.26,power:'Pickle Storm',pdesc:'Fires a ring of giant pickles in every direction.',style:'Balanced shooter',cd:8,top:1.8},
-  {key:'pizza',name:'Pizza Pia',build:buildPizza,speed:7.0,rate:.5,power:'Pepperoni Spin',pdesc:'Spins into a saw that chops everyone around her.',style:'Triple-shot shotgun',cd:9,top:2.3},
-  {key:'sushi',name:'Maki Max',build:buildSushi,speed:8.6,rate:.14,power:'Wasabi Dash',pdesc:'Dashes through the crowd. Cannot be bitten while dashing.',style:'Fast rapid-fire',cd:5,top:1.7},
-  {key:'donut',name:'Dolly Donut',build:buildDonut,speed:6.4,rate:.36,power:'Sugar Quake',pdesc:'Leaps and slams. A shockwave hurts and shoves everyone near.',style:'Piercing sprinkles',cd:8,top:2.2},
-  {key:'hotdog',name:'Frank Fury',build:buildHotdog,speed:7.8,rate:.4,power:'Mustard Rage',pdesc:'Goes berserk: double damage, faster swings, extra speed.',style:'Melee brawler',cd:11,top:2.2},
-  {key:'taco',name:'Tito Taco',build:buildTaco,speed:7.0,rate:.5,power:'Salsa Fire',pdesc:'Runs and leaves a burning salsa trail that scorches enemies.',style:'Boomerang shells',cd:9,top:1.5},
-  {key:'icecream',name:'Coco Cone',build:buildIce,speed:7.0,rate:.3,power:'Blizzard',pdesc:'Freezes everyone nearby solid and chills the rest.',style:'Slowing shots',cd:10,top:2.6},
-  {key:'egg',name:'Eggbert',build:buildEgg,speed:6.8,rate:.62,power:'Egg Rain',pdesc:'Calls down exploding eggs from the sky on the crowd.',style:'Explosive eggs',cd:9,top:2.2},
-  {key:'cupcake',name:'Cleo Cupcake',build:buildCupcake,speed:7.4,rate:.34,power:'Sprinkle Nova',pdesc:'Bursts sprinkles everywhere and heals your partner one bite.',style:'Twin sprinkles',cd:9,top:2.4},
-  {key:'melon',name:'Wanda Melon',build:buildMelon,speed:5.9,rate:.55,power:'Seed Storm',pdesc:'Spins and sprays seeds in every direction for 3 seconds.',style:'Heavy seeds',cd:10,top:2.1},
-  {key:'chili',name:'Chili Chuck',build:buildChili,speed:7.6,rate:.3,power:'Dragon Breath',pdesc:'Breathes a cone of fire that burns everything in front.',style:'Fire bolts',cd:8,top:2.6},
-  {key:'ramen',name:'Ramen Rei',build:buildRamen,speed:7.0,rate:.45,power:'Slurp',pdesc:'Sucks the crowd in, then blasts them with a noodle bomb.',style:'Sticky noodles',cd:10,top:1.8}
+  {key:'burger',name:'Burger Bob',build:buildBurger,speed:7.2,rate:.26,power:'Pickle Storm',pdesc:'Fires a ring of giant pickles in every direction.',style:'Balanced shooter',cd:8,top:1.8,role:'Balanced'},
+  {key:'pizza',name:'Pizza Pia',build:buildPizza,speed:7.0,rate:.5,power:'Pepperoni Spin',pdesc:'Spins into a saw that chops everyone around her.',style:'Triple-shot shotgun',cd:9,top:2.3,role:'Brawler'},
+  {key:'sushi',name:'Maki Max',build:buildSushi,speed:8.6,rate:.14,power:'Wasabi Dash',pdesc:'Dashes through the crowd. Cannot be bitten while dashing.',style:'Fast rapid-fire',cd:5,top:1.7,role:'Speedster'},
+  {key:'donut',name:'Dolly Donut',build:buildDonut,speed:6.4,rate:.36,power:'Sugar Quake',pdesc:'Leaps and slams. A shockwave hurts and shoves everyone near.',style:'Piercing sprinkles',cd:8,top:2.2,role:'Bruiser'},
+  {key:'hotdog',name:'Frank Fury',build:buildHotdog,speed:7.8,rate:.4,power:'Mustard Rage',pdesc:'Goes berserk: double damage, faster swings, extra speed.',style:'Melee brawler',cd:11,top:2.2,role:'Melee brawler'},
+  {key:'taco',name:'Tito Taco',build:buildTaco,speed:7.0,rate:.5,power:'Salsa Fire',pdesc:'Runs and leaves a burning salsa trail that scorches enemies.',style:'Boomerang shells',cd:9,top:1.5,role:'Trapper'},
+  {key:'icecream',name:'Coco Cone',build:buildIce,speed:7.0,rate:.3,power:'Blizzard',pdesc:'Freezes everyone nearby solid and chills the rest.',style:'Slowing shots',cd:10,top:2.6,role:'Controller'},
+  {key:'egg',name:'Eggbert',build:buildEgg,speed:6.8,rate:.62,power:'Egg Rain',pdesc:'Calls down exploding eggs from the sky on the crowd.',style:'Explosive eggs',cd:9,top:2.2,role:'Bomber'},
+  {key:'cupcake',name:'Cleo Cupcake',build:buildCupcake,speed:7.4,rate:.34,power:'Sprinkle Nova',pdesc:'Bursts sprinkles everywhere and heals your partner one bite.',style:'Twin sprinkles',cd:9,top:2.4,role:'Support'},
+  {key:'melon',name:'Wanda Melon',build:buildMelon,speed:5.9,rate:.55,power:'Seed Storm',pdesc:'Spins and sprays seeds in every direction for 3 seconds.',style:'Heavy seeds',cd:10,top:2.1,role:'Tank'},
+  {key:'chili',name:'Chili Chuck',build:buildChili,speed:7.6,rate:.3,power:'Dragon Breath',pdesc:'Breathes a cone of fire that burns everything in front.',style:'Fire bolts',cd:8,top:2.6,role:'Damage'},
+  {key:'ramen',name:'Ramen Rei',build:buildRamen,speed:7.0,rate:.45,power:'Slurp',pdesc:'Sucks the crowd in, then blasts them with a noodle bomb.',style:'Sticky noodles',cd:10,top:1.8,role:'Controller'},
+  {key:'falafel',name:'Falafel Fadi',build:buildFalafel,speed:8.4,rate:.16,power:'Falafel Frenzy',pdesc:'Throws 12 hot falafel balls that bounce all over the arena.',style:'Fast crispy balls',cd:8,top:1.8,role:'Speedster'},
+  {key:'shawarma',name:'Shawarma Sami',build:buildShawarma,speed:6.0,rate:.5,power:'Spit Spin',pdesc:'Spins like a shawarma spit and slices everyone around.',style:'Meat slice throw',cd:9,top:2.7,role:'Tank'},
+  {key:'banana',name:'Banana Bana',build:buildBanana,speed:7.4,rate:.45,power:'Peel Party',pdesc:'Drops 8 peels. Hungry people slip and fall.',style:'Banana boomerang',cd:9,top:2.3,role:'Trapper'},
+  {key:'pineapple',name:'Pineapple Pino',build:buildPineapple,speed:6.2,rate:.42,power:'Spike Shell',pdesc:'Shoots spikes out of his skin, hurting anyone close.',style:'Spike shots',cd:8,top:3.0,role:'Tank'},
+  {key:'grapes',name:'Grape Gang',build:buildGrapes,speed:7.2,rate:.32,power:'Bunch Split',pdesc:'5 little grapes jump out and fight beside you.',style:'Grape pellets',cd:10,top:2.5,role:'Summoner'},
+  {key:'coconut',name:'Coco Nut',build:buildCoconut,speed:5.8,rate:.75,power:'Crack Slam',pdesc:'Cracks open and a coconut milk wave knocks everyone back.',style:'Huge slow coconuts',cd:9,top:1.9,role:'Heavy hitter'},
+  {key:'popcorn',name:'Popcorn Poppy',build:buildPopcorn,speed:7.6,rate:.28,power:'Pop Storm',pdesc:'Kernels pop and explode all around you.',style:'Random popping kernels',cd:8,top:1.9,role:'Chaos'},
+  {key:'fries',name:'Fries Freddy',build:buildFries,speed:7.4,rate:.09,power:'Fry Spray',pdesc:'Sprays a super fast cone of fries for 3 seconds.',style:'Machine-gun fries',cd:9,top:2.3,role:'Machine gun'},
+  {key:'pretzel',name:'Pretzel Pretz',build:buildPretzel,speed:7.0,rate:.42,power:'Lasso',pdesc:'Ties everyone nearby together so they cannot move.',style:'Twisty slowing shots',cd:9,top:2.1,role:'Controller'},
+  {key:'chips',name:'Chip Chip',build:buildChips,speed:6.8,rate:.72,power:'Triple Pierce',pdesc:'Three long sharp chips that go through everything.',style:'Long sniper chips',cd:8,top:2.2,role:'Sniper'},
+  {key:'soda',name:'Soda Fizz',build:buildSoda,speed:7.4,rate:.48,power:'Fizz Rocket',pdesc:'Blasts into the air and lands with a fizzy explosion.',style:'Bursting bubbles',cd:8,top:2.4,role:'Bomber'},
+  {key:'milkshake',name:'Milkshake Molly',build:buildMilkshake,speed:7.0,rate:.34,power:'Straw Heal',pdesc:'Heals your partner 2 bites and gives a short shield.',style:'Healing cream shots',cd:10,top:2.6,role:'Healer'},
+  {key:'broccoli',name:'Broccoli Brock',build:buildBroccoli,speed:6.6,rate:.4,power:'Healthy Scream',pdesc:'Screams VEGETABLES! Every enemy nearby runs away.',style:'Floret shots',cd:9,top:2.3,role:'Scary tank'}
 ];
+const FI={};FOODS.forEach((f,i)=>{FI[f.key]=i;});
+const SS_NAME={burger:'Pickle Hurricane',pizza:'Giant Pizza Wheel',sushi:'Chopstick Flurry',donut:'Glaze Meteor',hotdog:'Ketchup Tornado',taco:'Volcano Taco',icecream:'Ice Age',egg:'Golden Egg',cupcake:'Birthday Party',melon:'Watermelon Bomb',chili:'Inferno',ramen:'Noodle Galaxy',falafel:'Falafel Fryer',shawarma:'Mega Spit',banana:'Banana Slide',pineapple:'Spike Rain',grapes:'Grape Army',coconut:'Coconut Bowling',popcorn:'Movie Theater',fries:'Supersize',pretzel:'Knot Trap',chips:'Chip Rain',soda:'Shake It Up',milkshake:'Shake Bar',broccoli:'Vegetable Day'};
 const NF=FOODS.length;
 const PCOL=[0xff6b4a,0x2ec4b6];
 const PHEX=['#ff6b4a','#2ec4b6'];
@@ -1345,7 +1525,7 @@ function numTexture(txt,col){
 }
 function dmgNum(x,y,z,v,col,size){
   if(nums.length>34)return;
-  const txt=fmt(Math.max(1,Math.round(v*10)));
+  const txt=typeof v==='string'?v:fmt(Math.max(1,Math.round(v*10)));
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:numTexture(txt,col),transparent:true,depthTest:false}));
   s.position.set(x+rnd(-.5,.5),y,z+.3);s.scale.set(.01,.01,1);s.renderOrder=11;scene.add(s);
   nums.push({s,t:0,vy:rnd(4,6),vx:rnd(-1.2,1.2),size:size||1});
@@ -1567,11 +1747,12 @@ function makePlayer(i,fi,dev){
     x:i?4:-4,z:6,vx:0,vz:0,face:0,hp:3,maxHp:3,downed:false,rev:0,inv:0,
     rollT:0,rollCd:0,rdx:0,rdz:1,fireCd:0,powCd:0,pcd:f.cd,powT:0,tick:0,dashT:0,ddx:0,ddz:1,dashHit:null,quakeT:0,
     stormT:0,stormCd:0,breathT:0,slurpT:0,kills:0,tier:1,hot:0,anim:0,sq:0,spin:0,rageT:0,fireT:0,zoneCd:0,coins:0,coinsEarned:0,crit:.05,
-    up:{dmg:0,rate:0,spd:0,hp:0,cd:0,crit:0,mag:0},shop:{cur:0,ready:false,gift:false},shieldT:0,lunch:false,lives:PL('life'),autoRev:0,revBy:null,beat:0,hugT:0,curse:null};
+    up:{dmg:0,rate:0,spd:0,hp:0,cd:0,crit:0,mag:0},shop:{cur:0,ready:false,gift:false},shieldT:0,stk:0,hold:-1,mixPress:-9,critB:0,sawR:3.4,rainT:0,rainCd:0,rain:null,infT:0,fryT:0,bigT:0,healCd:0,lunch:false,lives:PL('life'),autoRev:0,revBy:null,beat:0,hugT:0,curse:null};
   g.position.set(p.x,0,p.z);scene.add(g);recalc(p);return p;
 }
 function recalc(p){
-  p.maxHp=3+p.up.hp+(p.solo?2:0)+PL('hp');
+  p.critB=p.f.key==='chips'?.75:0;
+  p.maxHp=3+p.up.hp+(p.solo?2:0)+PL('hp')+(p.f.key==='coconut'?1:0);
   p.pcd=p.f.cd*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd'));
   p.crit=.05+.08*p.up.crit+.02*PL('crit');
 }
@@ -1592,13 +1773,14 @@ function checkEvolve(p){
   }
 }
 function shot(p,ang,o){
+  if(p.bigT>0)o=Object.assign({},o,{sx:o.sx*2.2,sy:(o.sy||o.sx)*2.2,sz:(o.sz||o.sx)*2.2,dmg:o.dmg*2,r:(o.r||.5)*2,pierce:(o.pierce||1)+2});
   const dx=Math.sin(ang),dz=Math.cos(ang),crit=Math.random()<p.crit,bg=1+.06*PL('big');
   const m=new THREE.Group();m.position.set(p.x+dx,.95,p.z+dz);m.rotation.y=ang;
   m.add(part(gSph,BM(o.col),0,0,0,o.sx*bg,(o.sy||o.sx)*bg,(o.sz||o.sx)*bg,false));
   if(pB.length<70){const gl=new THREE.Sprite(glowMat(o.col));const gs=Math.max(.9,o.sx*4.2)*bg;gl.scale.set(gs,gs,1);m.add(gl);}
   scene.add(m);
-  pB.push({m,x:p.x+dx,z:p.z+dz,vx:dx*o.sp,vz:dz*o.sp,sp:o.sp,life:o.life*bg,age:0,dmg:o.dmg*dmgMul(p)*(crit?critMul():1),crit,pierce:o.pierce||1,
-    hit:new Set(),owner:p,r:(o.r||.5)*bg,slow:o.slow,boom:o.boom,ret:o.ret,back:false,col:o.col});
+  pB.push({m,x:p.x+dx,z:p.z+dz,vx:dx*o.sp,vz:dz*o.sp,sp:o.sp,life:o.life*bg,age:0,dmg:o.dmg*dmgMul(p)*(crit?critMul()+(p.critB||0):1),crit,pierce:o.pierce||1,
+    hit:new Set(),owner:p,r:(o.r||.5)*bg,slow:o.slow,boom:o.boom,ret:o.ret,back:false,col:o.col,bounce:o.bounce||0,stun:o.stun,fear:o.fear,healer:o.healer,spin:o.spin});
 }
 function slash(p,ang){
   sfx.swing();p.sq=.16;
@@ -1636,6 +1818,19 @@ function fireBasic(p,ang){
     case'chili':shot(p,ang,{sp:25,dmg:1.1,life:.7,col:0xff5a2e,sx:.2,sy:.2,sz:.5,pierce:2});break;
     case'ramen':shot(p,ang,{sp:21,dmg:.9,life:.9,col:0xf5d36a,sx:.14,sy:.14,sz:.6,pierce:2,slow:true});break;
     case'egg':shot(p,ang,{sp:17,dmg:2.2,life:.8,col:0xfff6e0,sx:.3,sy:.4,sz:.3,boom:{r:2.6},r:.5});break;
+    case'falafel':shot(p,ang+rnd(-.06,.06),{sp:27,dmg:.65,life:.75,col:0x9a5b2a,sx:.2,r:.42});break;
+    case'shawarma':shot(p,ang,{sp:18,dmg:1.7,life:.8,col:0xc0703a,sx:.45,sy:.08,sz:.3,pierce:2,r:.65,spin:10});break;
+    case'banana':shot(p,ang,{sp:19,dmg:1.25,life:1.7,col:0xffe066,sx:.45,sy:.12,sz:.2,pierce:99,r:.65,ret:true});break;
+    case'pineapple':for(const o of[-.12,.12])shot(p,ang+o,{sp:23,dmg:1,life:.7,col:0xf2c94c,sx:.1,sy:.1,sz:.45,pierce:2});break;
+    case'grapes':for(const o of[-.08,.08])shot(p,ang+o+rnd(-.04,.04),{sp:22,dmg:.7,life:.8,col:0x8e44ad,sx:.18});break;
+    case'coconut':shot(p,ang,{sp:14,dmg:3.2,life:1,col:0x6b4226,sx:.55,r:.85,pierce:2});shake=Math.max(shake,.12);break;
+    case'popcorn':for(let k=0;k<3;k++)shot(p,ang+rnd(-.45,.45),{sp:rnd(16,22),dmg:.6,life:.7,col:0xfff6d5,sx:.17,boom:Math.random()<.25?{r:1.6}:null});break;
+    case'fries':{const sp=p.fryT>0?3:1;for(let k=0;k<sp;k++)shot(p,ang+(sp>1?(k-1)*.18:0)+rnd(-.05,.05),{sp:28,dmg:.45,life:.6,col:0xf7c948,sx:.08,sy:.08,sz:.4,r:.4});}break;
+    case'pretzel':shot(p,ang,{sp:18,dmg:1.1,life:.9,col:0xa0522d,sx:.3,sy:.12,sz:.3,slow:true,spin:12,pierce:2});break;
+    case'chips':shot(p,ang,{sp:42,dmg:3,life:1.1,col:0xf7c948,sx:.3,sy:.05,sz:.45,pierce:3,r:.45});break;
+    case'soda':shot(p,ang,{sp:17,dmg:1.3,life:.8,col:0x8fd3ff,sx:.28,boom:{r:1.9}});break;
+    case'milkshake':shot(p,ang,{sp:20,dmg:.5,life:.9,col:0xffc4e1,sx:.24,slow:true,healer:true});break;
+    case'broccoli':shot(p,ang,{sp:21,dmg:1.05,life:.8,col:0x3aa84a,sx:.26,pierce:2,fear:Math.random()<.15?1.5:0});break;
   }
 }
 function explode(x,z,r,dmg,owner,col,hurtP){
@@ -1649,7 +1844,7 @@ function explode(x,z,r,dmg,owner,col,hurtP){
   if(hurtP)for(const p of players)if(!p.downed&&Math.hypot(p.x-x,p.z-z)<r)hurt(p);
 }
 function usePower(p,ang){
-  p.powCd=p.pcd;p.usedPow=true;sfx.power();shake=Math.max(shake,.25);rumble(p,160,.5,.8);
+  p.stk=Math.max(0,p.stk-1);if(p.powCd<=0)p.powCd=p.pcd;p.usedPow=true;sfx.power();shake=Math.max(shake,.25);rumble(p,160,.5,.8);
   switch(p.f.key){
     case'burger':for(let i=0;i<14;i++)shot(p,i/14*TAU+ang,{sp:15,dmg:3,life:1.3,pierce:99,col:0x6dbb3e,sx:.3,sy:.3,sz:.75,r:.75});break;
     case'pizza':p.powT=2.2;p.tick=0;p.sawFx.visible=true;break;
@@ -1672,6 +1867,19 @@ function usePower(p,ang){
     case'chili':p.breathT=2;p.tick=0;break;
     case'ramen':p.slurpT=1.4;addRing(p.x,p.z,13,1.4,0xf5d36a);break;
     case'egg':eggRain(p);break;
+    case'falafel':for(let i=0;i<12;i++)shot(p,i/12*TAU+ang,{sp:18,dmg:1.6,life:2.6,col:0x9a5b2a,sx:.32,r:.6,bounce:4,pierce:3});break;
+    case'shawarma':p.powT=2.4;p.tick=0;p.sawFx.visible=true;p.inv=Math.max(p.inv,.5);break;
+    case'banana':for(let i=0;i<8;i++){const a=i/8*TAU;zoneAt(p,p.x+Math.sin(a)*4,p.z+Math.cos(a)*4,{r:1.2,t:7,col:0xffe066,dmg:.3,stun:1.4});}break;
+    case'pineapple':hitArea(p.x,p.z,4.5,3.5*dmgMul(p),p,14,0xf2c94c);shotRing(p,16,{sp:20,dmg:1.6,life:.6,col:0xf2c94c,sx:.1,sy:.1,sz:.5,pierce:3});break;
+    case'grapes':for(let i=0;i<5;i++)addHelper(p,'roamer',p.x+rnd(-1.5,1.5),p.z+rnd(-1.5,1.5),{t:6,fi:FI.grapes,scale:.42,col:0x8e44ad,dmg:1.1,speed:9});break;
+    case'coconut':p.quakeT=.45;p.inv=Math.max(p.inv,.6);later(.5,()=>{hitArea(p.x,p.z,7,4*dmgMul(p),p,22,0xfdf6e3);splat(p.x,p.z,3,0xfdf6e3);});break;
+    case'popcorn':for(let i=0;i<10;i++)later(i*.08,()=>explode(p.x+rnd(-6,6),p.z+rnd(-6,6),2.4,2.4*dmgMul(p),p,0xfff6d5,false));break;
+    case'fries':p.fryT=3;break;
+    case'pretzel':{const L=enemiesNear(p.x,p.z,8);const cx=p.x+Math.sin(ang)*3,cz=p.z+Math.cos(ang)*3;for(const e of L){if(!e.boss){e.stun=Math.max(e.stun,2.6);e.kx+=(cx-e.x)*3;e.kz+=(cz-e.z)*3;}damageEnemy(e,1.5*dmgMul(p),p,0,0,false,e.x,e.z);}addRing(cx,cz,3,.6,0xa0522d);}break;
+    case'chips':for(const o of[-.12,0,.12])shot(p,ang+o,{sp:46,dmg:6,life:1.3,col:0xffd23f,sx:.35,sy:.06,sz:.7,pierce:99,r:.55});break;
+    case'soda':p.quakeT=.6;p.inv=Math.max(p.inv,.7);later(.62,()=>explode(p.x,p.z,5.5,4*dmgMul(p),p,0x8fd3ff,false));break;
+    case'milkshake':{const m=mateOf(p);if(m&&!m.downed)healP(m,2,2.5);else if(m&&m.downed)revive(m,2,true);healP(p,players.length>1?0:1,players.length>1?0:2);addRing(p.x,p.z,4,.5,0xffc4e1);}break;
+    case'broccoli':fearAll(p.x,p.z,12,3);addRing(p.x,p.z,12,.6,0x3aa84a);toast(tr('VEGETABLES!'),'#7bd88f');break;
   }
 }
 function eggRain(p){
@@ -1697,8 +1905,10 @@ function updateZonesEggs(dt){
     z.m.material.opacity=.7*Math.min(1,z.t/1.5)*(.75+.25*Math.sin(time*20+z.x));z.m.scale.setScalar(.85+.15*Math.sin(time*9+z.z));
     if(z.tick<=0){
       z.tick=.3;
-      for(const e of enemies)if(!e.dead&&Math.hypot(e.x-z.x,e.z-z.z)<1.6+e.r)damageEnemy(e,.9*dmgMul(z.owner),z.owner,0,0,false,e.x,e.z);
-      if(Math.random()<.6)burst(z.x+rnd(-1,1),.3,z.z+rnd(-1,1),0xffb36b,1,2,.16,.4);
+      const R=z.R||1.5;
+      if(z.heal){for(const p of players)if(!p.downed&&Math.hypot(p.x-z.x,p.z-z.z)<R&&p.healCd<=0){p.healCd=1.5;healP(p,1);}}
+      for(const e of enemies)if(!e.dead&&Math.hypot(e.x-z.x,e.z-z.z)<R+.1+e.r){damageEnemy(e,(z.dmg===undefined?.9:z.dmg)*dmgMul(z.owner),z.owner,0,0,false,e.x,e.z);if(!e.dead){if(z.slow)e.slow=1;if(z.stun&&!e.boss)e.stun=Math.max(e.stun,z.stun);}}
+      if(Math.random()<.6)burst(z.x+rnd(-1,1),.3,z.z+rnd(-1,1),z.col||0xffb36b,1,2,.16,.4);
     }
     if(z.t<=0){scene.remove(z.m);z.m.material.dispose();z.dead=true;}
   }
@@ -1706,49 +1916,340 @@ function updateZonesEggs(dt){
   for(const e of skyEggs){
     e.t+=dt;const k=Math.min(1,e.t/e.dur);
     e.m.position.y=lerp(16,.4,k*k);
-    if(k>=1){explode(e.x,e.z,3,e.dmg,e.owner,0xffd9a0,false);scene.remove(e.m);e.dead=true;}
+    if(k>=1){explode(e.x,e.z,e.r||3,e.dmg,e.owner,e.col||0xffd9a0,false);scene.remove(e.m);e.dead=true;}
   }
   skyEggs=skyEggs.filter(e=>!e.dead);
 }
-/* ---------- super mixes: two players stand together ---------- */
-let mixSt={charge:0,cd:0,tick:0,hint:false};
-function freezeAround(x,z,R,dmg,owner){
-  sfx.freeze();addRing(x,z,R,.6,0xaee9ff);burst(x,1,z,0xcff3ff,30,9,.2,.8);
-  for(const e of enemies){if(e.dead)continue;const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz);
-    if(d<R+e.r){damageEnemy(e,dmg,owner,dx/(d||1)*5,dz/(d||1)*5,false,e.x,e.z);if(!e.dead){e.slow=4;if(!e.boss)e.stun=Math.max(e.stun||0,3);}}}
+/* ---------- super stacks, SUPER SUPER and mixes ---------- */
+let mixReady=false,fusion=null,arena=null,arenaM=null,helpers=[],wells=[],fxQ=[];
+function later(t,fn){fxQ.push({t,fn});}
+function mateOf(p){return players.find(q=>q!==p);}
+function canMix(a,b){return !!(a&&b&&!a.downed&&!b.downed&&a.stk>0&&b.stk>0&&!fusion&&Math.hypot(a.x-b.x,a.z-b.z)<TUNING.mix.dist&&mode==='play');}
+function pressPower(p){
+  const m=mateOf(p);
+  if(m&&canMix(p,m)){
+    if(time-m.mixPress<=TUNING.mix.window){m.mixPress=-9;p.mixPress=-9;doMix(p,m);return;}
+    p.mixPress=time;addRing(p.x,p.z,2,.3,0xff6fa5);sfx.pick();return;
+  }
+  usePower(p,p.lastAng===undefined?p.face:p.lastAng);
+}
+function holdDone(p){
+  const m=mateOf(p),M=TUNING.stack.max;
+  if(m&&!m.downed&&m.stk>=M&&m.hold>=.25&&Math.hypot(p.x-m.x,p.z-m.z)<TUNING.mix.dist*1.5&&!fusion){m.hold=-1;p.stk=0;m.stk=0;p.powCd=m.powCd=p.pcd;startMega(p,m);return;}
+  p.stk=0;p.powCd=p.pcd;superSuper(p,p.lastAng===undefined?p.face:p.lastAng);
+}
+function updateMix(dt){
+  mixReady=players.length>1&&canMix(players[0],players[1]);
+  for(const p of players)if(p.mixPress>0&&time-p.mixPress>TUNING.mix.window){p.mixPress=-9;if(p.stk>0&&!p.downed)usePower(p,p.lastAng===undefined?p.face:p.lastAng);}
+}
+function mixKey(a,b){return[a,b].sort().join('+');}
+function doMix(a,b){
+  a.stk--;b.stk--;
+  const X=MIXES[mixKey(a.f.key,b.f.key)]||MIX_ANY,mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
+  sfx.evolve();sfx.power();flashScreen('#'+X.col.toString(16).padStart(6,'0'));hitstop(.09);shake=Math.max(shake,.8);punch=Math.max(punch,.05);
+  for(const p of[a,b]){p.inv=Math.max(p.inv,1);rumble(p,300,1,1);p.usedPow=true;}
+  pop(mx,1.4,mz,X.col,8,.45);burst(mx,1.2,mz,X.col,40,10,.25,.9);addRing(mx,mz,6,.5,X.col);
+  X.go(a,b,mx,mz);
+  banner((X.myth?'🌌 '+tr('MYTHIC MIX!'):X.fun?'😂 '+tr('FUNNY MIX!'):'🍹 '+tr('SUPER MIX!')),tr(X.name));
+  try{const k=mixKey(a.f.key,b.f.key),seen=JSON.parse(localStorage.getItem('dem-mixes')||'{}');if(!seen[k]){seen[k]=1;localStorage.setItem('dem-mixes',JSON.stringify(seen));toast(tr('New mix discovered!'),'#ffc4e1');}}catch(e){}
+}
+/* ---------- effects toolbox ---------- */
+function enemiesNear(x,z,R){return enemies.filter(e=>!e.dead&&e.born<=0&&Math.hypot(e.x-x,e.z-z)<R+e.r);}
+function hitArea(x,z,R,dmg,owner,kb,col){for(const e of enemiesNear(x,z,R)){const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz)||1;damageEnemy(e,dmg,owner,dx/d*(kb||6),dz/d*(kb||6),false,e.x,e.z);}if(col)addRing(x,z,R,.4,col);}
+function freezeAround(x,z,R,dmg,owner,t){
+  sfx.freeze();addRing(x,z,Math.min(R,30),.6,0xaee9ff);burst(x,1,z,0xcff3ff,30,9,.2,.8);
+  for(const e of enemiesNear(x,z,R)){const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz)||1;damageEnemy(e,dmg,owner,dx/d*5,dz/d*5,false,e.x,e.z);if(!e.dead){e.slow=(t||3)+1;if(!e.boss)e.stun=Math.max(e.stun||0,t||3);}}
 }
 function shotRing(p,n,o,off){for(let i=0;i<n;i++)shot(p,i/n*TAU+(off||0),o);}
-const MIXES={
-  'donut+icecream':{name:'Frozen Donut Quake',col:0xff9fd6,go(a,b,x,z){freezeAround(x,z,15,4*dmgMul(a),a);explode(x,z,6,8*dmgMul(b),b,0xff7eb6,false);shotRing(a,24,{sp:18,dmg:2,life:1.2,pierce:99,col:0xff7eb6,sx:.35,sy:.25,sz:.5,r:.7});}},
-  'burger+hotdog':{name:'BBQ Party',col:0xffb347,go(a,b,x,z){for(const p of[a,b])p.rageT=Math.max(p.rageT,6);shotRing(a,28,{sp:16,dmg:3.5,life:1.4,pierce:99,col:0x6dbb3e,sx:.35,sy:.35,sz:.8,r:.8});explode(x,z,5,6*dmgMul(b),b,0xffd23f,false);}},
-  'pizza+taco':{name:'Fiesta Spin',col:0xff7a3d,go(a,b,x,z){for(let i=0;i<12;i++){const t=i/12*TAU;dropFire(a,clamp(x+Math.sin(t)*5,-HX,HX),clamp(z+Math.cos(t)*5,-HZ,HZ));}for(let k=0;k<3;k++)shotRing(b,16,{sp:19,dmg:2.2,life:1.3,pierce:99,col:0xf2b84b,sx:.5,sy:.08,sz:.5,r:.75},k*.2);}},
-  'egg+ramen':{name:'Egg Noodle Bomb',col:0xf5d36a,go(a,b,x,z){const r=a.f.key==='ramen'?a:b,e=r===a?b:a;r.slurpT=Math.max(r.slurpT,1.4);addRing(x,z,13,1.4,0xf5d36a);eggRain(e);eggRain(e);}},
-  'cupcake+icecream':{name:'Sundae Party',col:0xffc4e1,go(a,b,x,z){for(const p of[a,b]){p.hp=p.maxHp;p.shieldT=Math.max(p.shieldT,3);for(let k=0;k<6;k++)floatHeart(p.x+rnd(-1,1),1.4,p.z+rnd(-1,1));}freezeAround(x,z,12,3*dmgMul(a),a);shotRing(b,24,{sp:17,dmg:1.8,life:1,pierce:99,col:0xff8fcf,sx:.3,sy:.3,sz:.3,r:.6});}},
-  'chili+sushi':{name:'Spicy Sushi Storm',col:0xff5a2e,go(a,b,x,z){for(let k=0;k<4;k++)shotRing(k%2?a:b,18,{sp:24,dmg:2.4,life:1.1,pierce:4,col:k%2?0xffffff:0xff5a2e,sx:.22,sy:.22,sz:.55},k*.17);for(let i=0;i<8;i++){const t=i/8*TAU;dropFire(a,clamp(x+Math.sin(t)*3,-HX,HX),clamp(z+Math.cos(t)*3,-HZ,HZ));}}}
-};
-const MIX_ANY={name:'Food Fusion',col:0xffd23f,go(a,b,x,z){explode(x,z,7,7*(dmgMul(a)+dmgMul(b))/2,a,0xffd23f,false);shotRing(a,12,{sp:18,dmg:2.5,life:1.2,pierce:99,col:PCOL[0],sx:.32,sy:.32,sz:.32,r:.7});shotRing(b,12,{sp:18,dmg:2.5,life:1.2,pierce:99,col:PCOL[1],sx:.32,sy:.32,sz:.32,r:.7},TAU/24);}};
-function mixFor(a,b){return MIXES[[a.f.key,b.f.key].sort().join('+')]||MIX_ANY;}
-function updateMix(dt){
-  mixSt.cd=Math.max(0,mixSt.cd-dt);
-  if(players.length<2||wstate!=='fight'){mixSt.charge=0;return;}
-  const[a,b]=players,M=TUNING.mix;
-  const close=!a.downed&&!b.downed&&Math.hypot(a.x-b.x,a.z-b.z)<M.dist;
-  if(!close||mixSt.cd>0){mixSt.charge=Math.max(0,mixSt.charge-dt*2);return;}
-  if(!mixSt.hint){mixSt.hint=true;toast(tr('Stand together to make a super mix!'),'#ffc4e1');}
-  const mx=(a.x+b.x)/2,mz=(a.z+b.z)/2,X=mixFor(a,b);
-  mixSt.charge+=dt;mixSt.tick-=dt;
-  if(mixSt.tick<=0){mixSt.tick=.25;addRing(mx,mz,1.2+mixSt.charge*2.2,.3,X.col);sfx.tick();}
-  if(mixSt.charge>=M.charge){
-    mixSt.charge=0;mixSt.cd=M.cd;
-    sfx.evolve();sfx.power();flashScreen('#'+X.col.toString(16).padStart(6,'0'));hitstop(.09);shake=Math.max(shake,.8);punch=Math.max(punch,.05);
-    for(const p of[a,b]){p.inv=Math.max(p.inv,1);rumble(p,300,1,1);}
-    pop(mx,1.4,mz,X.col,8,.45);burst(mx,1.2,mz,X.col,40,10,.25,.9);
-    X.go(a,b,mx,mz);
-    banner('🍩 '+tr('SUPER MIX!')+' 🍦',tr(X.name));
+function stunAll(t,dmg,owner,col){for(const e of enemies){if(e.dead)continue;if(!e.boss)e.stun=Math.max(e.stun,t);if(dmg)damageEnemy(e,dmg,owner,0,0,false,e.x,e.z);burst(e.x,1.4,e.z,col||0xffffff,4,3,.15,.4);}}
+function fearAll(x,z,R,t){for(const e of enemiesNear(x,z,R))if(!e.boss){e.fear=Math.max(e.fear||0,t);floatTxt(e,'😱');}}
+function floatTxt(e,t){if(Math.random()<.5)dmgNum(e.x,2.8*e.sc,e.z,t,'#ffffff',1.2);}
+function rainOn(p,t,o){p.rain=Object.assign({cd:0,rate:.15,col:0xffd9a0,r:2.4,dmg:2.5},o);p.rainT=t;}
+function skyDrop(owner,x,z,dmg,r,col,size,dur){
+  x=clamp(x,-HX,HX);z=clamp(z,-HZ,HZ);
+  const m=part(gSph,M(col),x,16,z,size||.45);scene.add(m);
+  skyEggs.push({m,x,z,t:0,dur:dur||.6,owner,dmg,r,col});addRing(x,z,r,dur||.6,col);
+}
+function randomTarget(x,z,R){const l=enemiesNear(x,z,R||60);return l.length?l[(Math.random()*l.length)|0]:null;}
+function healP(p,n,shield){if(!p||p.downed)return;p.hp=Math.min(p.maxHp,p.hp+n);if(shield)p.shieldT=Math.max(p.shieldT,shield);for(let k=0;k<4;k++)floatHeart(p.x+rnd(-1,1),1.4,p.z+rnd(-1,1));hudKey[p.i]=null;}
+function zoneAt(owner,x,z,o){
+  if(zones.length>40)return;o=Object.assign({r:1.5,t:3,col:0xff7a3d,dmg:.9},o);
+  const m=new THREE.Mesh(new THREE.CircleGeometry(o.r,18),new THREE.MeshBasicMaterial({color:o.col,transparent:true,opacity:.7,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.position.set(clamp(x,-HX,HX),.06,clamp(z,-HZ,HZ));scene.add(m);
+  zones.push({m,x:m.position.x,z:m.position.z,t:o.t,tick:0,owner,R:o.r,dmg:o.dmg,col:o.col,slow:o.slow,stun:o.stun,heal:o.heal,pull:o.pull});
+}
+function setFoodForm(e,fi,t){
+  const ud=e.g.userData;
+  if(ud.food){e.g.remove(ud.food);ud.food=null;}
+  if(fi===null||fi===undefined){ud.inner.visible=true;e.foodT=0;return;}
+  ud.inner.visible=false;const f=outline(FOODS[fi].build(),.08);f.scale.setScalar(.55/Math.max(.6,e.sc));e.g.add(f);ud.food=f;e.foodT=t;e.fear=Math.max(e.fear||0,t);
+  pop(e.x,1,e.z,0xffffff,2.5,.25);
+}
+function foodFormAll(fi,t){for(const e of enemies)if(!e.dead&&!e.boss&&e.born<=0)setFoodForm(e,fi,t);}
+function setArena(type,t,col,o){
+  arena=Object.assign({type,t,col,dx:0,dz:0,tick:0},o||{});
+  if(!arenaM){arenaM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:.3,depthWrite:false}));arenaM.rotation.x=-Math.PI/2;arenaM.position.y=.05;scene.add(arenaM);}
+  arenaM.scale.set(HX*2+2,HZ*2+2,1);arenaM.material.color.setHex(col);arenaM.visible=true;
+  banner('🌍 '+tr('Arena change!'),'');
+}
+const HELP_COL={turret:0xffd23f,roamer:0xff6fa5,thrower:0x46cfa8};
+function addHelper(owner,kind,x,z,o){
+  o=Object.assign({t:8,col:0xffd23f,shot:null,rate:.35,dmg:1.6,speed:9,fi:null,scale:1},o);
+  const g=new THREE.Group();
+  if(o.fi!==null){const f=outline(FOODS[o.fi].build(),.08);f.scale.setScalar(o.scale);g.add(f);}
+  else{g.add(part(gCyl,M(o.col),0,.6,0,.7,1.2,.7));g.add(part(gSph,M(0xfff6ea),0,1.5,0,.55));addFace(g,{y:1.55,z:.5,dx:.2,s:.7,my:1.35,mz:.52});}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,24),BM(o.col));ring.rotation.x=Math.PI/2;ring.position.y=.08;g.add(ring);
+  g.position.set(x,0,z);scene.add(g);pop(x,1,z,o.col,4,.3);burst(x,1,z,o.col,16,6,.2,.5);
+  helpers.push(Object.assign({kind,owner,g,x,z,cd:0,vx:rnd(-1,1),vz:rnd(-1,1),hit:new Set()},o));
+}
+function clearFx(){
+  for(const h of helpers)scene.remove(h.g);helpers=[];
+  for(const w of wells){scene.remove(w.g);}wells=[];fxQ=[];
+  arena=null;if(arenaM)arenaM.visible=false;
+  if(fusion)endFusion(true);
+  mixReady=false;
+}
+function updateFx(dt){
+  for(const q of fxQ){q.t-=dt;if(q.t<=0&&!q.done){q.done=true;if(mode==='play'||mode==='shop')q.fn();}}
+  fxQ=fxQ.filter(q=>!q.done);
+  for(const p of players){
+    p.healCd-=dt;
+    if(p.rainT>0&&p.rain&&!p.downed){p.rainT-=dt;p.rain.cd-=dt;if(p.rain.cd<=0){p.rain.cd=p.rain.rate;const t=randomTarget(p.x,p.z,30);const x=t?t.x+rnd(-1,1):p.x+rnd(-9,9),z=t?t.z+rnd(-1,1):p.z+rnd(-9,9);skyDrop(p,x,z,p.rain.dmg*dmgMul(p),p.rain.r,p.rain.col,p.rain.size,.5);}}
+    if(p.infT>0&&!p.downed){p.infT-=dt;p.tick-=dt;if(p.tick<=0){p.tick=.1;for(let k=0;k<6;k++){const a=time*3+k/6*TAU;burst(p.x+Math.sin(a)*4,.9,p.z+Math.cos(a)*4,[0xff7a3d,0xffd23f,0xff4d2e][k%3],2,4,.25,.35);}hitArea(p.x,p.z,9,.8*dmgMul(p),p,3);}}
+    if(p.fryT>0)p.fryT-=dt;if(p.bigT>0)p.bigT-=dt;
+    if(p.f.key==='milkshake'&&!p.downed){const m=mateOf(p);if(m&&!m.downed&&m.hp<m.maxHp&&Math.hypot(m.x-p.x,m.z-p.z)<4){p.mshk=(p.mshk||0)+dt;if(p.mshk>6){p.mshk=0;healP(m,1);}}}
+  }
+  for(const h of helpers){
+    h.t-=dt;h.cd-=dt;
+    if(h.kind==='turret'||h.kind==='thrower'){
+      h.g.rotation.y+=dt*2;
+      if(h.cd<=0){const t=nearestEnemy(h.x,h.z,22);if(t){h.cd=h.rate;const a=Math.atan2(t.x-h.x,t.z-h.z);
+        if(h.kind==='thrower')skyDrop(h.owner,t.x,t.z,h.dmg*dmgMul(h.owner),2.6,h.col,.4,.55);
+        else{const fake={x:h.x,z:h.z,crit:.05,owner:h.owner,f:h.owner.f,tier:h.owner.tier,up:h.owner.up,rageT:0,fi:h.owner.fi};shotFrom(h,a,Object.assign({sp:20,dmg:h.dmg,life:1,col:h.col,sx:.25,sy:.25,sz:.25},h.shot||{}));}}}
+    }else{ // roamer: drives toward enemies and runs them over
+      const t=nearestEnemy(h.x,h.z,40);let dx=h.vx,dz=h.vz;if(t){dx=t.x-h.x;dz=t.z-h.z;}const d=Math.hypot(dx,dz)||1;
+      h.vx=lerp(h.vx,dx/d*h.speed,Math.min(1,dt*3));h.vz=lerp(h.vz,dz/d*h.speed,Math.min(1,dt*3));
+      h.x=clamp(h.x+h.vx*dt,-HX,HX);h.z=clamp(h.z+h.vz*dt,-HZ,HZ);h.g.rotation.y=Math.atan2(h.vx,h.vz);h.g.position.y=Math.abs(Math.sin(time*12))*.2;
+      if(h.cd<=0){h.cd=.25;for(const e of enemiesNear(h.x,h.z,1.6))damageEnemy(e,h.dmg*dmgMul(h.owner),h.owner,h.vx*.6,h.vz*.6,false,e.x,e.z);}
+    }
+    h.g.position.x=h.x;h.g.position.z=h.z;
+    if(h.t<=0){h.dead=true;scene.remove(h.g);pop(h.x,1,h.z,h.col,3,.3);}
+  }
+  helpers=helpers.filter(h=>!h.dead);
+  for(const w of wells){
+    w.t-=dt;w.g.rotation.z+=dt*6;w.g.scale.setScalar(Math.min(1,(w.T-w.t)*2)*w.R/6);
+    for(const e of enemies){if(e.dead)continue;const dx=w.x-e.x,dz=w.z-e.z,d=Math.hypot(dx,dz)||1;if(d<w.R*2.2){const k=e.boss?.25:1;e.x+=dx/d*Math.min(d,w.pull*dt)*k;e.z+=dz/d*Math.min(d,w.pull*dt)*k;if(!e.boss)e.stun=Math.max(e.stun,.2);}}
+    if(Math.random()<.6)burst(w.x+rnd(-2,2),1.2,w.z+rnd(-2,2),0x9b6bdf,2,3,.2,.4);
+    if(w.t<=0){w.dead=true;scene.remove(w.g);explode(w.x,w.z,w.R+2,w.dmg,w.owner,0xff6fa5,false);explode(w.x,w.z,w.R*.6,w.dmg,w.owner,0x9b6bdf,false);flashScreen('#9b6bdf');confettiAt(w.x,w.z);}
+  }
+  wells=wells.filter(w=>!w.dead);
+  if(arena){
+    arena.t-=dt;arena.tick-=dt;arenaM.material.opacity=.22+.08*Math.sin(time*6);
+    if(arena.tick<=0){arena.tick=.35;const A=arena.type,o=arena.owner;
+      if(A==='lava'){for(const e of enemies)if(!e.dead&&e.born<=0)damageEnemy(e,.6*dmgMul(o),o,0,0,false,e.x,e.z);for(let k=0;k<4;k++)burst(rnd(-HX,HX),.3,rnd(-HZ,HZ),0xff5a2e,3,3,.25,.5);}
+      else if(A==='wind'){skyDrop(o,rnd(-HX,HX),rnd(-HZ,HZ),3*dmgMul(o),2.6,0x8b5a2b,.55,.6);}
+      else if(A==='stadium'){const t=randomTarget(0,0,80);if(t){const sx=Math.random()<.5?-HX:HX,a=Math.atan2(t.x-sx,t.z-t.z*.5);shotFrom({x:sx,z:t.z+rnd(-3,3),owner:o},Math.atan2(t.x-sx,0),{sp:22,dmg:2,life:2,col:0xc98a45,sx:.35,sy:.2,sz:.35,pierce:2});}}
+      else if(A==='candy'){skyDrop(o,rnd(-HX,HX),rnd(-HZ,HZ),2*dmgMul(o),2.2,[0xff6fa5,0x46cfa8,0xffd23f][(Math.random()*3)|0],.35,.5);}
+      else if(A==='salt'||A==='ice'){for(let k=0;k<5;k++)burst(rnd(-HX,HX),3,rnd(-HZ,HZ),0xffffff,1,1,.12,.6);}
+    }
+    if(arena.t<=0){arena=null;arenaM.visible=false;}
+  }
+  if(fusion)updateFusion(dt);
+}
+function shotFrom(src,ang,o){
+  const p=src.owner,ox=p.x,oz=p.z;p.x=src.x;p.z=src.z;
+  try{shot(p,ang,o);}finally{p.x=ox;p.z=oz;}
+}
+function confettiAt(x,z){for(const c of[0xff6fa5,0x46cfa8,0xffd23f,0x9b6bdf])burst(x,2,z,c,12,9,.2,.8);}
+function blackHole(owner,x,z){
+  const g=new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CircleGeometry(1,32),BM(0x120018)));
+  const r1=new THREE.Mesh(new THREE.TorusGeometry(1.05,.12,8,40),BM(0xff6fa5));g.add(r1);
+  const r2=new THREE.Mesh(new THREE.TorusGeometry(1.35,.07,8,40),BM(0x9b6bdf));g.add(r2);
+  g.rotation.x=-Math.PI/2;g.position.set(x,.15,z);scene.add(g);
+  wells.push({g,x,z,t:3.2,T:3.2,R:6,pull:14,dmg:14*dmgMul(owner),owner});
+  sfx.magic();shake=Math.max(shake,1);
+}
+/* ---------- SUPER SUPER: hold super with 5 stacks ---------- */
+function superSuper(p,ang){
+  p.usedPow=true;p.inv=Math.max(p.inv,1.2);sfx.evolve();sfx.power();shake=Math.max(shake,1);hitstop(.1);punch=Math.max(punch,.06);rumble(p,400,1,1);
+  flashScreen('#ffd23f');pop(p.x,1.4,p.z,0xffd23f,7,.4);addRing(p.x,p.z,8,.5,0xffd23f);
+  const D=dmgMul(p),x=p.x,z=p.z,k=p.f.key;
+  banner('⚡⚡ '+tr('SUPER SUPER!')+' ⚡⚡',tr(SS_NAME[k]||'Super Super'));
+  switch(k){
+    case'burger':for(let w=0;w<3;w++)later(w*.45,()=>shotRing(p,18,{sp:14,dmg:3.5,life:1.6,pierce:99,col:0x6dbb3e,sx:.35,sy:.35,sz:.85,r:.8,spin:6},w*.17));break;
+    case'pizza':shot(p,ang,{sp:13,dmg:7,life:2.6,col:0xffc447,sx:1.6,sy:.25,sz:1.6,pierce:99,r:1.8,ret:true});shot(p,ang+Math.PI,{sp:13,dmg:7,life:2.6,col:0xffc447,sx:1.6,sy:.25,sz:1.6,pierce:99,r:1.8,ret:true});break;
+    case'sushi':for(let n=0;n<6;n++)later(n*.3,()=>{const t=nearestEnemy(p.x,p.z,30);const a=t?Math.atan2(t.x-p.x,t.z-p.z):p.face+n;p.ddx=Math.sin(a);p.ddz=Math.cos(a);p.dashT=.3;p.dashHit=new Set();p.inv=Math.max(p.inv,.5);});break;
+    case'donut':p.quakeT=.6;p.inv=Math.max(p.inv,1.5);later(.65,()=>{explode(p.x,p.z,11,9*D,p,0xff7eb6,false);splat(p.x,p.z,5,0xff7eb6);shotRing(p,16,{sp:20,dmg:2.5,life:1,pierce:4,col:0xff7eb6,sx:.3,sy:.2,sz:.45});});break;
+    case'hotdog':p.powT=5;p.sawR=4.8;p.sawFx.visible=true;p.sawFx.scale.setScalar(1.4);p.slurpT=5;p.rageT=5;later(5,()=>{p.sawR=3.4;p.sawFx.scale.setScalar(1);});break;
+    case'taco':for(let v=0;v<5;v++){const vx=rnd(-HX*.8,HX*.8),vz=rnd(-HZ*.8,HZ*.8);zoneAt(p,vx,vz,{r:2.4,t:5,col:0xff5a2e,dmg:1.4});for(let n=0;n<4;n++)later(.3+n*.9,()=>explode(vx,vz,3.4,3*D,p,0xff7a3d,false));}break;
+    case'icecream':freezeAround(x,z,80,3*D,p,4);setArena('ice',4,0xaee9ff,{owner:p});break;
+    case'egg':skyDrop(p,x+Math.sin(ang)*6,z+Math.cos(ang)*6,14*D,8,0xffd23f,1.6,1.2);later(1.3,()=>dropCoins(clamp(x+Math.sin(ang)*6,-HX,HX),clamp(z+Math.cos(ang)*6,-HZ,HZ),10,3));break;
+    case'cupcake':for(const q of players)if(!q.downed)healP(q,2,2);for(let w=0;w<5;w++)later(w*.4,()=>{const t=randomTarget(p.x,p.z,30);if(t)explode(t.x,t.z,3.2,3*D,p,[0xff6fa5,0xffd23f,0x46cfa8,0x9b6bdf][w%4],false);shotRing(p,10,{sp:18,dmg:1.6,life:1,pierce:3,col:0xff8fcf,sx:.25,sy:.25,sz:.25},w*.3);});break;
+    case'melon':for(let n=0;n<8;n++)shot(p,n/8*TAU,{sp:14,dmg:4,life:1.1,col:0xff5a6e,sx:.6,sy:.2,sz:.6,boom:{r:3.2},r:.8});break;
+    case'chili':p.infT=3;p.tick=0;break;
+    case'ramen':stunAll(3,3*D,p,0xf5d36a);for(const e of enemies)if(!e.dead)addRing(e.x,e.z,1.4,.5,0xf5d36a);break;
+    case'falafel':rainOn(p,5,{rate:.1,col:0xc98a45,r:2.2,dmg:2.4,size:.35});break;
+    case'shawarma':p.powT=5;p.sawR=5.2;p.sawFx.visible=true;p.sawFx.scale.setScalar(1.6);later(5,()=>{p.sawR=3.4;p.sawFx.scale.setScalar(1);});break;
+    case'banana':setArena('slip',6,0xffe066,{owner:p});for(let n=0;n<10;n++)zoneAt(p,rnd(-HX,HX),rnd(-HZ,HZ),{r:1.3,t:6,col:0xffe066,dmg:.3,stun:1.2});break;
+    case'pineapple':rainOn(p,8,{rate:.06,col:0xf2c94c,r:1.6,dmg:1.8,size:.25});break;
+    case'grapes':for(let n=0;n<12;n++)addHelper(p,'roamer',x+rnd(-2,2),z+rnd(-2,2),{t:8,fi:FI.grapes,scale:.45,col:0x8e44ad,dmg:1.2,speed:10});break;
+    case'coconut':for(const o of[-.35,0,.35])shot(p,ang+o,{sp:11,dmg:6,life:3,col:0x8b5a2b,sx:1.2,sy:1.2,sz:1.2,pierce:99,r:1.4,bounce:3,spin:8});break;
+    case'popcorn':rainOn(p,10,{rate:.08,col:0xfff6d5,r:1.8,dmg:1.6,size:.3});break;
+    case'fries':p.bigT=6;break;
+    case'pretzel':stunAll(3,2*D,p,0xc98a45);for(const e of enemies)if(!e.dead)addRing(e.x,e.z,1.3,.6,0xc98a45);break;
+    case'chips':{const l=enemies.filter(e=>!e.dead&&e.born<=0).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z)).slice(0,15);l.forEach((e,n)=>later(n*.08,()=>{if(!e.dead){addRing(e.x,e.z,1.2,.3,0xffd23f);damageEnemy(e,8*D,p,0,0,true,e.x,e.z);}}));}break;
+    case'soda':explode(x,z,9,7*D,p,0x8fd3ff,false);for(let n=0;n<8;n++){const a=n/8*TAU;zoneAt(p,x+Math.sin(a)*5,z+Math.cos(a)*5,{r:2,t:6,col:0x8fd3ff,dmg:.4,slow:true});}break;
+    case'milkshake':zoneAt(p,x,z,{r:4,t:6,col:0xffc4e1,dmg:.3,heal:true});for(const q of players){if(q.downed)revive(q,q.maxHp,true);else healP(q,2,2);}break;
+    case'broccoli':for(const e of enemies)if(!e.dead&&!e.boss){e.fear=5;later(rnd(.2,3),()=>{if(!e.dead)dropCoins(e.x,e.z,1,2);});}toast(tr('Vegetable Day! Everyone runs from the broccoli!'),'#7bd88f');break;
   }
 }
+const who=(a,b,k)=>a.f.key===k?a:b;
+const other=(a,b,k)=>a.f.key===k?b:a;
+const MIXES={
+  'broccoli+icecream':{n:1,name:'Black Sweet Hole',col:0x9b6bdf,myth:true,type:'Mythic',desc:'Shoot a bomb that opens a black sweet hole. It sucks every enemy in, then explodes them all.',go(a,b,x,z){const ang=a.face,tx=clamp(x+Math.sin(ang)*7,-HX+2,HX-2),tz=clamp(z+Math.cos(ang)*7,-HZ+2,HZ-2);shot(a,ang,{sp:12,dmg:0,life:.55,col:0x120018,sx:.7,r:.1,pierce:99});later(.6,()=>blackHole(a,tx,tz));}},
+  'donut+icecream':{n:2,name:'Frozen Donut Quake',col:0xff9fd6,type:'Blast',desc:'Freezes everyone, then a sugar shockwave and a ring of sprinkles.',go(a,b,x,z){freezeAround(x,z,15,4*dmgMul(a),a);explode(x,z,6,8*dmgMul(b),b,0xff7eb6,false);shotRing(a,24,{sp:18,dmg:2,life:1.2,pierce:99,col:0xff7eb6,sx:.35,sy:.25,sz:.5,r:.7});}},
+  'burger+hotdog':{n:3,name:'BBQ Party',col:0xffb347,type:'Team buff',desc:'Both get rage for 6 seconds and fire a huge ring of pickles.',go(a,b,x,z){for(const p of[a,b])p.rageT=Math.max(p.rageT,6);shotRing(a,28,{sp:16,dmg:3.5,life:1.4,pierce:99,col:0x6dbb3e,sx:.35,sy:.35,sz:.8,r:.8});explode(x,z,5,6*dmgMul(b),b,0xffd23f,false);}},
+  'pizza+taco':{n:4,name:'Fiesta Spin',col:0xff7a3d,type:'Trap',desc:'A circle of fire around you plus 3 waves of spinning shells.',go(a,b,x,z){for(let i=0;i<12;i++){const t=i/12*TAU;zoneAt(a,x+Math.sin(t)*5,z+Math.cos(t)*5,{r:1.6,t:4,col:0xff7a3d,dmg:1.1});}for(let k=0;k<3;k++)later(k*.35,()=>shotRing(b,16,{sp:19,dmg:2.2,life:1.3,pierce:99,col:0xf2b84b,sx:.5,sy:.08,sz:.5,r:.75,spin:12},k*.2));}},
+  'egg+ramen':{n:5,name:'Egg Noodle Bomb',col:0xf5d36a,type:'Blast',desc:'Noodles pull everyone in, then a double egg rain.',go(a,b,x,z){const r=who(a,b,'ramen'),e=other(a,b,'ramen');r.slurpT=Math.max(r.slurpT,1.4);addRing(x,z,13,1.4,0xf5d36a);eggRain(e);later(.5,()=>eggRain(e));}},
+  'cupcake+icecream':{n:6,name:'Sundae Party',col:0xffc4e1,type:'Team buff',desc:'Both heal to full, get a shield, and everything nearby freezes.',go(a,b,x,z){for(const p of[a,b]){healP(p,9,3);}freezeAround(x,z,12,3*dmgMul(a),a);shotRing(b,24,{sp:17,dmg:1.8,life:1,pierce:99,col:0xff8fcf,sx:.3,sy:.3,sz:.3,r:.6});}},
+  'chili+sushi':{n:7,name:'Spicy Sushi Storm',col:0xff5a2e,type:'Blast',desc:'Four rings of rice and fire, plus a ring of flames on the floor.',go(a,b,x,z){for(let k=0;k<4;k++)later(k*.18,()=>shotRing(k%2?a:b,18,{sp:24,dmg:2.4,life:1.1,pierce:4,col:k%2?0xffffff:0xff5a2e,sx:.22,sy:.22,sz:.55},k*.17));for(let i=0;i<8;i++){const t=i/8*TAU;zoneAt(a,x+Math.sin(t)*3,z+Math.cos(t)*3,{r:1.5,t:3.5,col:0xff5a2e,dmg:1});}}},
+  'burger+fries':{n:8,name:'Combo Meal',col:0xffd23f,type:'Helper',desc:'Summons a waiter robot that throws trays at the crowd for 8 seconds.',go(a,b,x,z){addHelper(a,'turret',x,z,{t:8,col:0xd0d0d0,rate:.28,dmg:2.4,shot:{sx:.55,sy:.06,sz:.55,pierce:3,col:0xd0d0d0,spin:14,sp:22}});}},
+  'falafel+shawarma':{n:9,name:'Arab Feast',col:0xd9a14a,type:'Merge',desc:'You fuse into a giant wrap that rolls through the crowd. Steer it together!',go(a,b,x,z){startMerge(a,b,'roll',6,0xd9a14a);}},
+  'hotdog+pretzel':{n:10,name:'Stadium Snack',col:0x46cfa8,type:'Arena',desc:'A stadium crowd appears and throws pretzels at every hungry person.',go(a,b,x,z){setArena('stadium',7,0x46cfa8,{owner:a});}},
+  'popcorn+soda':{n:11,name:'Movie Night',col:0x2a1a40,type:'Arena',desc:'The lights go out. Enemies get lost in the dark and wander around.',go(a,b,x,z){setArena('dark',7,0x1a1030,{owner:a});arenaM.material.opacity=.45;}},
+  'fries+milkshake':{n:12,name:'Dip Combo',col:0xffc4e1,type:'Team buff',desc:'Both shoot faster and run faster for 6 seconds, and heal 1 bite.',go(a,b,x,z){for(const p of[a,b]){p.hot=Math.max(p.hot,6);healP(p,1);}}},
+  'banana+icecream':{n:13,name:'Banana Split',col:0xffe066,type:'Blast',desc:'Three giant banana slices cut through the whole arena.',go(a,b,x,z){for(const p of[a,b])for(const o of[-.45,0,.45])shot(p,p.face+o,{sp:20,dmg:5,life:1.6,pierce:99,col:0xffe066,sx:1.4,sy:.12,sz:.5,r:1.3});freezeAround(x,z,6,2*dmgMul(a),a,1.5);}},
+  'burger+soda':{n:14,name:'The Big Burp',col:0x8fd3ff,fun:true,type:'Funny',desc:'Both do a giant BURP. The shockwave blows everyone to the walls.',go(a,b,x,z){sfx.boom();sfx.boom();toast('BUUUURRRP!','#8fd3ff');hitArea(x,z,12,3*dmgMul(a),a,38,0x8fd3ff);later(.15,()=>addRing(x,z,16,.6,0xbfe9ff));for(let k=0;k<20;k++)burst(x+rnd(-3,3),1.5,z+rnd(-3,3),0xbfe9ff,2,8,.4,.8);}},
+  'pineapple+pizza':{n:15,name:'Hawaiian Shock',col:0xf2c94c,fun:true,type:'Funny',desc:'Every hungry person turns into a tiny pineapple pizza and runs away scared.',go(a,b,x,z){foodFormAll(FI.pizza,6);toast(tr('Pineapple on pizza?! They run!'),'#f2c94c');}},
+  'broccoli+cupcake':{n:16,name:'Broccoli Surprise',col:0x3aa84a,fun:true,type:'Funny',desc:'Every hungry person turns into broccoli and runs away crying.',go(a,b,x,z){foodFormAll(FI.broccoli,6);toast(tr('Nobody wants to eat broccoli!'),'#7bd88f');}},
+  'grapes+soda':{n:17,name:'Grape Soda Burp',col:0x9b59b6,fun:true,type:'Funny',desc:'A purple burp makes bubbles that float enemies up into the air.',go(a,b,x,z){toast('BURP!','#c39bd3');for(const e of enemiesNear(x,z,16))if(!e.boss){e.floatT=3.5;later(3.5,()=>{if(!e.dead)damageEnemy(e,5*dmgMul(a),a,0,0,true,e.x,e.z);});}addRing(x,z,16,.6,0x9b59b6);}},
+  'egg+popcorn':{n:18,name:'Chick Pop',col:0xfff6d5,fun:true,type:'Funny',desc:'Every hungry person turns into a baby chick and runs away cheeping.',go(a,b,x,z){foodFormAll(FI.egg,6);toast(tr('Cheep cheep!'),'#ffe08a');}},
+  'coconut+pineapple':{n:19,name:'Tropical Storm',col:0x2e8b3a,type:'Arena',desc:'Strong wind blows enemies away and coconuts fall from the sky.',go(a,b,x,z){const ang=rnd(0,TAU);setArena('wind',6,0x7fd6a0,{owner:a,dx:Math.sin(ang),dz:Math.cos(ang)});}},
+  'banana+melon':{n:20,name:'Fruit Salad',col:0xff5a6e,type:'Helper',desc:'Summons a fruit bowl turret that shoots fruit for 10 seconds.',go(a,b,x,z){addHelper(a,'turret',x,z,{t:10,fi:FI.melon,scale:.8,col:0xff5a6e,rate:.22,dmg:1.8,shot:{col:0xff5a6e,sx:.3,pierce:2}});}},
+  'grapes+melon':{n:21,name:'Vineyard',col:0x5cc45e,type:'Trap',desc:'Vines grow out of the floor and tie up every enemy that walks in.',go(a,b,x,z){for(let i=0;i<12;i++){const t=i/12*TAU,r=3+(i%3)*2;zoneAt(a,x+Math.sin(t)*r,z+Math.cos(t)*r,{r:1.5,t:7,col:0x5cc45e,dmg:.5,stun:1.5});}}},
+  'ramen+sushi':{n:22,name:'Tokyo Rush',col:0xff7b54,type:'Team buff',desc:'Both get super speed, fast shooting and double damage for a short time.',go(a,b,x,z){for(const p of[a,b]){p.hot=Math.max(p.hot,6);p.rageT=Math.max(p.rageT,3);}}},
+  'chili+taco':{n:23,name:'Hot Hot Fiesta',col:0xff5a2e,type:'Arena',desc:'The floor turns into lava. It burns hungry people only.',go(a,b,x,z){setArena('lava',6,0xff5a2e,{owner:a});}},
+  'chili+shawarma':{n:24,name:'Spicy Grill',col:0xc0392b,type:'Trap',desc:'A ring of grill fire around you while the shawarma spins.',go(a,b,x,z){for(let i=0;i<14;i++){const t=i/14*TAU;zoneAt(a,x+Math.sin(t)*4.5,z+Math.cos(t)*4.5,{r:1.4,t:5,col:0xc0392b,dmg:1.3});}const s=who(a,b,'shawarma');s.powT=3;s.sawFx.visible=true;}},
+  'falafel+fries':{n:25,name:'Street Food Cart',col:0xe67e22,type:'Helper',desc:'A food cart drives around running over hungry people.',go(a,b,x,z){addHelper(a,'roamer',x,z,{t:9,col:0xe67e22,dmg:2.6,speed:12,scale:1});}},
+  'pizza+shawarma':{n:26,name:'Doner Spin',col:0xc0703a,type:'Merge',desc:'You fuse into a giant spinning spit. Steer it into the crowd!',go(a,b,x,z){startMerge(a,b,'spin',5,0xc0703a);}},
+  'coconut+milkshake':{n:27,name:'Coconut Cream Dome',col:0xfdf6e3,type:'Team buff',desc:'A shield dome: nobody can bite you for 5 seconds, and you heal inside it.',go(a,b,x,z){for(const p of[a,b])p.shieldT=Math.max(p.shieldT,5);zoneAt(a,x,z,{r:4,t:5,col:0xfdf6e3,dmg:.2,heal:true});}},
+  'chips+popcorn':{n:28,name:'Snack Attack',col:0xffe08a,type:'Blast',desc:'Cluster bombs of chips and popcorn explode all over the arena.',go(a,b,x,z){for(let i=0;i<16;i++)later(i*.07,()=>{const t=randomTarget(x,z,40);explode(t?t.x:x+rnd(-8,8),t?t.z:z+rnd(-8,8),2.6,3*dmgMul(a),a,i%2?0xffe08a:0xf7c948,false);});}},
+  'fries+pretzel':{n:29,name:'Salt Storm',col:0xffffff,type:'Arena',desc:'A salty blizzard. All enemies move super slowly for 7 seconds.',go(a,b,x,z){setArena('salt',7,0xf3f3f3,{owner:a});}},
+  'chili+soda':{n:30,name:'Fizz Rocket',col:0xff7a3d,type:'Blast',desc:'Both blast off and crash down in a fire and fizz explosion.',go(a,b,x,z){for(const p of[a,b]){p.quakeT=.6;p.inv=Math.max(p.inv,.8);}later(.65,()=>{explode(x,z,8,7*dmgMul(a),a,0xff7a3d,false);for(let i=0;i<8;i++){const t=i/8*TAU;zoneAt(a,x+Math.sin(t)*4,z+Math.cos(t)*4,{r:1.6,t:4,col:0xff7a3d,dmg:1});}});}},
+  'broccoli+falafel':{n:31,name:'Green Team',col:0x3aa84a,type:'Helper',desc:'Plants a broccoli tree turret. Enemies are scared to go near it.',go(a,b,x,z){addHelper(a,'turret',x,z,{t:10,fi:FI.broccoli,scale:1,col:0x3aa84a,rate:.3,dmg:1.8,shot:{col:0x3aa84a,sx:.3,fear:1}});fearAll(x,z,8,3);}},
+  'donut+milkshake':{n:32,name:'Diner Classic',col:0xff7eb6,type:'Merge',desc:'You fuse into a giant donut wheel that rolls over everything.',go(a,b,x,z){startMerge(a,b,'roll',6,0xff7eb6);}},
+  'cupcake+donut':{n:33,name:'Bakery Party',col:0xff8fcf,type:'Helper',desc:'Summons an oven turret that spits sprinkles for 9 seconds.',go(a,b,x,z){addHelper(a,'turret',x,z,{t:9,fi:FI.cupcake,scale:1.1,col:0xff8fcf,rate:.12,dmg:1,shot:{col:0xff8fcf,sx:.18}});}},
+  'egg+taco':{n:34,name:'Breakfast Taco',col:0xffb703,type:'Trap',desc:'Sticky yolk puddles trap hungry people in place.',go(a,b,x,z){for(let i=0;i<9;i++){const t=randomTarget(x,z,30);zoneAt(a,t?t.x:x+rnd(-7,7),t?t.z:z+rnd(-7,7),{r:1.8,t:6,col:0xffb703,dmg:.6,stun:1.6});}}},
+  'banana+milkshake':{n:35,name:'Banana Smoothie',col:0xfff3b0,type:'Team buff',desc:'Both get faster for 6 seconds and heal 1 bite.',go(a,b,x,z){for(const p of[a,b]){p.hot=Math.max(p.hot,6);healP(p,1);}}},
+  'pineapple+taco':{n:36,name:'Al Pastor',col:0xf2b632,type:'Trap',desc:'A spinning pineapple spit drops hot pieces everywhere.',go(a,b,x,z){zoneAt(a,x,z,{r:3.4,t:6,col:0xf2b632,dmg:1.4});rainOn(a,3,{rate:.12,col:0xf2b632,r:2,dmg:2,size:.3});}},
+  'coconut+sushi':{n:37,name:'Island Roll',col:0x3d8bfd,type:'Arena',desc:'Big ocean waves push every enemy to the walls.',go(a,b,x,z){setArena('wave',5,0x3d8bfd,{owner:a,cx:x,cz:z});}},
+  'melon+soda':{n:38,name:'Melon Splash',col:0xff5a6e,type:'Blast',desc:'A huge wave of melon juice soaks and blasts the crowd.',go(a,b,x,z){explode(x,z,6,6*dmgMul(a),a,0xff5a6e,false);shotRing(a,20,{sp:16,dmg:2.6,life:1.2,pierce:99,col:0xff5a6e,sx:.6,sy:.2,sz:.6,r:.9,slow:true});}},
+  'ramen+shawarma':{n:39,name:'Noodle Wrap',col:0xf5d36a,type:'Trap',desc:'Noodles wrap up everyone nearby, then the shawarma spins them.',go(a,b,x,z){for(const e of enemiesNear(x,z,11)){if(!e.boss)e.stun=Math.max(e.stun,3);addRing(e.x,e.z,1.2,.5,0xf5d36a);}const s=who(a,b,'shawarma');s.powT=3;s.sawFx.visible=true;}},
+  'fries+hotdog':{n:40,name:'Ballpark Combo',col:0xc4452d,type:'Helper',desc:'Summons a stadium mascot that throws hot dogs for 9 seconds.',go(a,b,x,z){addHelper(a,'thrower',x,z,{t:9,col:0xc4452d,rate:.4,dmg:3});}}
+};
+const MIX_ANY={name:'Food Fusion',col:0xffd23f,type:'Blast',desc:'Any other pair: a big blast in both colours.',go(a,b,x,z){explode(x,z,7,7*(dmgMul(a)+dmgMul(b))/2,a,0xffd23f,false);shotRing(a,12,{sp:18,dmg:2.5,life:1.2,pierce:99,col:PCOL[0],sx:.32,r:.7});shotRing(b,12,{sp:18,dmg:2.5,life:1.2,pierce:99,col:PCOL[1],sx:.32,r:.7},TAU/24);}};
+const MIX_LIST=Object.entries(MIXES).map(([k,v])=>Object.assign({k,pair:k.split('+')},v)).sort((a,b)=>a.n-b.n);
+/* ---------- fusions: merge mixes and the MEGA MIX giant robot ---------- */
+const RS=1.3; // MEGA robot size
+function buildRobot(a,b){
+  const g=new THREE.Group(),c1=PCOL[a.i],c2=PCOL[b.i];
+  const body=part(gBox,M(0xffb3d1),0,3.1,0,2.6,2.4,1.6);g.add(body);
+  g.add(part(gBox,M(0xffe27a),0,3.1,.82,1.6,1.4,.05,false));
+  g.add(part(gSph,M(0xffd23f),0,3.1,.86,.35,.35,.08,false));
+  const head=new THREE.Group();head.position.y=5;g.add(head);
+  head.add(part(gBox,M(0xb6f2df),0,0,0,1.6,1.2,1.3));
+  head.add(part(gBox,M(0x1b1226),0,.1,.66,1.3,.42,.05,false));
+  for(const sx of[-1,1])head.add(part(gSph,BM(0x46cfa8),sx*.35,.1,.7,.14,.14,.05,false));
+  head.add(part(gCyl,M(0x9b6bdf),0,.85,0,.06,.5,.06,false));head.add(part(gSph,BM(0xff6fa5),0,1.15,0,.18));
+  for(const sx of[-1,1]){g.add(part(gBox,M(0xd8c3cf),sx*.7,1,0,.8,2,1));g.add(part(gBox,M(0x4a2a3a),sx*.7,.1,.15,1,.3,1.3));}
+  const arms=[];
+  [a,b].forEach((p,k)=>{
+    const sx=k?1:-1,piv=new THREE.Group();piv.position.set(sx*1.75,3.9,0);g.add(piv);
+    const sh=part(gSph,M(k?c2:c1),0,0,0,.55);piv.add(sh);
+    const arm=part(gCyl,M(0xd8c3cf),0,-.2,1.2,.32,2.2,.32);arm.rotation.x=Math.PI/2;piv.add(arm);
+    const fist=outline(p.f.build(),.08);fist.scale.setScalar(1.05);fist.position.set(0,-1.2,2.5);piv.add(fist);
+    const glow=new THREE.Mesh(new THREE.TorusGeometry(1,.08,6,24),BM(k?c2:c1));glow.position.set(0,-.2,2.5);piv.add(glow);
+    arms.push({p,piv,fist,sx,cd:0,held:null,slamCd:0,ang:0});
+  });
+  outline(body,.1);
+  return{g,arms,head};
+}
+function startMega(a,b){
+  const x=(a.x+b.x)/2,z=(a.z+b.z)/2,R=buildRobot(a,b);
+  R.g.position.set(x,0,z);R.g.scale.setScalar(.01);scene.add(R.g);
+  fusion={kind:'mega',a,b,t:TUNING.mega.time,T:TUNING.mega.time,x,z,vx:0,vz:0,yaw:0,av:0,g:R.g,arms:R.arms,tick:0};
+  for(const p of[a,b]){p.g.visible=false;p.inv=99;p.hold=-1;p.usedPow=true;}
+  flashScreen('#ffd23f');hitstop(.15);shake=Math.max(shake,1.2);punch=Math.max(punch,.08);sfx.evolve();sfx.boom();
+  banner('🤖 '+tr('MEGA MIX!')+' 🤖',tr('Pull your arm to drag the robot together! Roll = grab and throw, Super = slam'));
+  confettiAt(x,z);
+}
+function startMerge(a,b,style,t,col){
+  const x=(a.x+b.x)/2,z=(a.z+b.z)/2,g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
+  const fa=outline(a.f.build(),.08),fb=outline(b.f.build(),.08);
+  if(style==='spin'){fa.scale.setScalar(2.1);fb.scale.setScalar(1.6);fb.position.y=3.8;inner.add(fa);inner.add(fb);const saw=new THREE.Mesh(new THREE.TorusGeometry(4.4,.18,6,40),BM(col));saw.rotation.x=Math.PI/2;saw.position.y=.6;g.add(saw);}
+  else{fa.scale.setScalar(2);fb.scale.setScalar(2);fa.position.x=-1.6;fb.position.x=1.6;inner.add(fa);inner.add(fb);inner.position.y=0;}
+  g.position.set(x,0,z);scene.add(g);
+  fusion={kind:'merge',style,a,b,t,T:t,x,z,vx:0,vz:0,yaw:0,g,inner,col,tick:0};
+  for(const p of[a,b]){p.g.visible=false;p.inv=99;}
+  pop(x,2,z,col,8,.4);sfx.evolve();
+}
+function updateFusion(dt){
+  const F=fusion,a=F.a,b=F.b,ia=a.inp||{mx:0,mz:0},ib=b.inp||{mx:0,mz:0};
+  F.t-=dt;F.tick-=dt;
+  const grow=Math.min(1,(F.T-F.t)*3);
+  if(F.kind==='mega'){
+    F.g.scale.setScalar(Math.max(.01,grow*RS));
+    const MG=TUNING.mega,ca=Math.cos(F.yaw),sa=Math.sin(F.yaw);
+    let fx=0,fz=0,tq=0;
+    F.arms.forEach((A,k)=>{const s=k?ib:ia;const rx=A.sx*1.75*RS*ca,rz=-A.sx*1.75*RS*sa;fx+=s.mx;fz+=s.mz;tq+=rz*s.mx-rx*s.mz;});
+    F.vx=lerp(F.vx,fx*.5*MG.speed,Math.min(1,dt*4));F.vz=lerp(F.vz,fz*.5*MG.speed,Math.min(1,dt*4));
+    F.av=lerp(F.av,tq*MG.turn,Math.min(1,dt*4));F.yaw+=F.av*dt;
+    F.x=clamp(F.x+F.vx*dt,-HX+1.5,HX-1.5);F.z=clamp(F.z+F.vz*dt,-HZ+1.5,HZ-1.5);
+    F.g.position.set(F.x,Math.abs(Math.sin(time*8))*.15*Math.min(1,Math.hypot(F.vx,F.vz)/3),F.z);F.g.rotation.y=F.yaw;
+    F.arms.forEach((A,k)=>{
+      const p=A.p,s=k?ib:ia;A.cd-=dt;A.slamCd-=dt;
+      const sxw=F.x+A.sx*1.75*RS*Math.cos(F.yaw),szw=F.z-A.sx*1.75*RS*Math.sin(F.yaw);
+      let aim=null;if(Math.hypot(s.ax||0,s.az||0)>.4)aim=Math.atan2(s.ax,s.az);else if(Math.hypot(s.mx,s.mz)>.3)aim=Math.atan2(s.mx,s.mz);
+      else{const t=nearestEnemy(sxw,szw,22);aim=t?Math.atan2(t.x-sxw,t.z-szw):F.yaw;}
+      A.ang=angLerp(A.ang,aim,Math.min(1,dt*10));A.piv.rotation.y=A.ang-F.yaw;
+      const fx2=sxw+Math.sin(A.ang)*2.5*RS,fz2=szw+Math.cos(A.ang)*2.5*RS;A.fist.rotation.y+=dt*3;
+      if(A.cd<=0){A.cd=Math.max(.12,p.f.rate*.9);const ox=p.x,oz=p.z,ob=p.bigT;p.x=fx2;p.z=fz2;p.bigT=1;try{fireBasic(p,A.ang);}finally{p.x=ox;p.z=oz;p.bigT=ob;}}
+      if(A.held){if(A.held.dead){A.held=null;}else A.held.held={x:fx2,z:fz2};}
+      if(s.rollP){
+        if(A.held){const e=A.held;e.held=null;A.held=null;e.thrown={vx:Math.sin(A.ang)*24,vz:Math.cos(A.ang)*24,t:.75,d:.75,dmg:6*dmgMul(p),owner:p,hit:new Set()};sfx.swing();}
+        else{let best=null,bd=4.5;for(const e of enemies){if(e.dead||e.boss||e.born>0||e.thrown)continue;const d=Math.hypot(e.x-fx2,e.z-fz2);if(d<bd){bd=d;best=e;}}if(best){A.held=best;best.held={x:fx2,z:fz2};sfx.pick();pop(fx2,1.5,fz2,0xffffff,2,.2);}}
+      }
+      if(s.powerP&&A.slamCd<=0){A.slamCd=.9;explode(fx2,fz2,4.5,6*dmgMul(p),p,PCOL[p.i],false);}
+    });
+    if(F.tick<=0){F.tick=.2;for(const e of enemiesNear(F.x,F.z,3.4)){const dx=e.x-F.x,dz=e.z-F.z,d=Math.hypot(dx,dz)||1;damageEnemy(e,2*dmgMul(a),a,dx/d*18,dz/d*18,false,e.x,e.z);}}
+  }else{
+    const mx=(ia.mx+ib.mx)/2,mz=(ia.mz+ib.mz)/2,sp=F.style==='spin'?8:11;
+    F.vx=lerp(F.vx,mx*sp,Math.min(1,dt*5));F.vz=lerp(F.vz,mz*sp,Math.min(1,dt*5));
+    F.x=clamp(F.x+F.vx*dt,-HX+1,HX-1);F.z=clamp(F.z+F.vz*dt,-HZ+1,HZ-1);
+    F.g.position.set(F.x,0,F.z);F.g.scale.setScalar(Math.max(.01,grow));
+    if(F.style==='spin'){F.g.rotation.y+=dt*14;}
+    else{if(Math.hypot(F.vx,F.vz)>.5)F.g.rotation.y=Math.atan2(F.vx,F.vz)+Math.PI/2;F.inner.rotation.x-=dt*Math.hypot(F.vx,F.vz)*.8;F.inner.position.y=1.2;}
+    const R=F.style==='spin'?4.6:3.2;
+    if(F.tick<=0){F.tick=.15;for(const e of enemiesNear(F.x,F.z,R)){const dx=e.x-F.x,dz=e.z-F.z,d=Math.hypot(dx,dz)||1;damageEnemy(e,2.2*(dmgMul(a)+dmgMul(b))/2,a,dx/d*16,dz/d*16,false,e.x,e.z);}burst(F.x+rnd(-R,R),.5,F.z+rnd(-R,R),F.col,3,4,.2,.4);}
+  }
+  for(const p of[a,b]){p.x=F.x;p.z=F.z;p.g.position.x=p.x;p.g.position.z=p.z;}
+  if(F.t<=0)endFusion(false);
+}
+function endFusion(silent){
+  const F=fusion;if(!F)return;fusion=null;
+  if(F.arms)for(const A of F.arms)if(A.held){A.held.held=null;A.held=null;}
+  scene.remove(F.g);
+  [F.a,F.b].forEach((p,k)=>{p.x=clamp(F.x+(k?2:-2),-HX,HX);p.z=F.z;p.g.visible=true;p.inv=silent?0:2;p.g.position.set(p.x,0,p.z);p.vx=p.vz=0;});
+  if(!silent){pop(F.x,2,F.z,0xffffff,8,.4);burst(F.x,2,F.z,0xffd23f,30,9,.25,.8);sfx.pick();}
+}
 function hurt(p){
-  if(p.inv>0||p.downed||p.dashT>0||p.rollT>0||p.shieldT>0)return false;
+  if(p.inv>0||p.downed||p.dashT>0||p.rollT>0||p.shieldT>0||fusion)return false;
+  const fk=p.f.key;
+  if(fk==='falafel'&&Math.random()<.18){p.inv=.6;toast(tr('Dodged!'),'#7bd88f');pop(p.x,1.2,p.z,0xc98a45,2,.2);return false;}
+  if(fk==='shawarma'&&Math.random()<.25){p.inv=.8;sfx.block();addRing(p.x,p.z,2.2,.3,0xd9a14a);return false;}
+  if(fk==='melon'){p.melonN=(p.melonN||0)+1;if(p.melonN%3===0){p.inv=.8;sfx.block();pop(p.x,1.2,p.z,0x2e9e4f,2.4,.25);return false;}}
+  if(fk==='pineapple'){for(const e of enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.z-p.z)<3)damageEnemy(e,3*dmgMul(p),p,(e.x-p.x)*3,(e.z-p.z)*3,false,e.x,e.z);addRing(p.x,p.z,3,.3,0xf2c94c);}
   if(p.lunch){p.lunch=false;p.inv=1;sfx.block();addRing(p.x,p.z,2.6,.4,0x9fe8ff);pop(p.x,1.2,p.z,0x9fe8ff,3,.3);burst(p.x,1.2,p.z,0x9fe8ff,14,6,.18,.5);toast(tr('Lunch Box blocked a bite!'),'#7bd88f');return false;}
   p.hp--;waveHit=true;chBites++;p.inv=TUNING.invAfterBite+.2*PL('inv');sfx.bite();shake=Math.max(shake,.6);hitstop(.1);punch=Math.max(punch,.04);rumble(p,260,1,.8);flashScreen('#ff4d6d');hudBump(p.i);
   burst(p.x,1,p.z,0xff4d6d,16,6,.2,.55);splat(p.x,p.z,1.2,0xff4d6d);pop(p.x,1.2,p.z,0xff4d6d,3,.25);
@@ -1777,7 +2278,7 @@ function applyCurse(p,type){
   toast(tr(msg,p.i+1),{red:'#ff4d6d',green:'#7bd88f',blue:'#9fc8ff'}[type]);hudKey[p.i]=null;return true;
 }
 function updatePlayer(p,dt,s){
-  p.inv=Math.max(0,p.inv-dt);p.fireCd-=dt;p.rollCd-=dt;p.powCd-=dt;p.hot=Math.max(0,p.hot-dt);p.sq=Math.max(0,p.sq-dt*1.2);
+  p.inv=Math.max(0,p.inv-dt);p.fireCd-=dt;p.rollCd-=dt;if(p.stk<TUNING.stack.max){p.powCd-=dt;if(p.powCd<=0){p.stk++;sfx.tick();p.powCd=p.stk<TUNING.stack.max?p.pcd+TUNING.stack.gap:0;if(p.stk===TUNING.stack.max)toast(tr('P%1: 5 supers! Hold super for SUPER SUPER',p.i+1),'#ffd23f');}}p.hot=Math.max(0,p.hot-dt);p.sq=Math.max(0,p.sq-dt*1.2);
   p.rageT=Math.max(0,p.rageT-dt);p.shieldT=Math.max(0,p.shieldT-dt);p.hugT-=dt;
   if(p.curse){p.curse.t-=dt;if(p.curse.t<=0){p.curse=null;hudKey[p.i]=null;}}
   p.halo.visible=p.tier>=2||p.rageT>0||p.hugT>0;
@@ -1823,7 +2324,13 @@ function updatePlayer(p,dt,s){
     if(ml>.2){p.rdx=mx/ml;p.rdz=mz/ml;}else{p.rdx=Math.sin(p.face);p.rdz=Math.cos(p.face);}
     p.rollT=.28;p.rollCd=1.1*(1-.08*PL('roll'));p.rolled=true;sfx.roll();burst(p.x,.3,p.z,0xffffff,6,3,.14,.3);
   }
-  if(s.powerP&&p.powCd<=0&&!busy&&p.powT<=0)usePower(p,shotAng);
+  p.lastAng=shotAng;
+  if(s.powerP&&p.stk>0&&!busy){if(p.stk>=TUNING.stack.max)p.hold=0;else pressPower(p);}
+  if(p.hold>=0){
+    if(s.power){p.hold+=dt;p.holdFx=(p.holdFx||0)-dt;if(p.holdFx<=0){p.holdFx=.12;addRing(p.x,p.z,1+p.hold*1.6,.2,0xffd23f);}
+      if(p.hold>=TUNING.stack.hold){p.hold=-1;holdDone(p);}}
+    else{p.hold=-1;if(!busy)pressPower(p);}
+  }
   let sp=p.f.speed*(1+.05*(p.tier-1))*(1+.08*p.up.spd)*(1+.03*PL('spd'))*(p.hot>0?1.12:1)*(p.rageT>0?1.25:1);
   if(p.dashT>0){
     p.dashT-=dt;p.vx=p.ddx*32;p.vz=p.ddz*32;p.inv=Math.max(p.inv,.1);
@@ -1840,7 +2347,7 @@ function updatePlayer(p,dt,s){
     p.g.position.y=Math.sin((1-Math.max(0,p.quakeT)/.6)*Math.PI)*3.2;
     if(p.quakeT<=0){
       p.g.position.y=0;sfx.boom();shake=Math.max(shake,1);hitstop(.09);punch=Math.max(punch,.06);rumble(p,300,1,1);
-      addRing(p.x,p.z,8,.4,0xff7eb6);burst(p.x,.4,p.z,0xff7eb6,30,9,.22,.8);splat(p.x,p.z,3,0xff7eb6);
+      const qc=p.f.key==='soda'?0x8fd3ff:p.f.key==='coconut'?0xfdf6e3:0xff7eb6;addRing(p.x,p.z,8,.4,qc);burst(p.x,.4,p.z,qc,30,9,.22,.8);splat(p.x,p.z,3,qc);
       for(const e of enemies){
         if(e.dead)continue;const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);
         if(d<8+e.r)damageEnemy(e,3.5*dmgMul(p),p,dx/(d||1)*17,dz/(d||1)*17,false,e.x,e.z);
@@ -1853,7 +2360,7 @@ function updatePlayer(p,dt,s){
         p.tick=.12;
         for(const e of enemies){
           if(e.dead)continue;const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);
-          if(d<3.4+e.r)damageEnemy(e,1.3*dmgMul(p),p,dx/(d||1)*8,dz/(d||1)*8,false,e.x,e.z);
+          if(d<p.sawR+e.r)damageEnemy(e,1.3*dmgMul(p),p,dx/(d||1)*8,dz/(d||1)*8,false,e.x,e.z);
         }
         burst(p.x+rnd(-2.5,2.5),.8,p.z+rnd(-2.5,2.5),0xff7a3d,2,3,.16,.3);
       }
@@ -1962,6 +2469,7 @@ function damageEnemy(e,d,owner,kx,kz,crit,ix,iz){
     if(kx*fx+kz*fz<0){d*=.3;crit=false;sfx.block();burst(ix===undefined?e.x:ix,1.4,iz===undefined?e.z:iz,0xffffff,4,5,.12,.25);}
   }
   e.hp-=d;e.flash=.12;e.lastKx=kx;e.lastKz=kz;
+  if(owner&&owner.stk!==undefined&&owner.stk<TUNING.stack.max)owner.powCd-=TUNING.stack.hitCharge;
   const px=ix===undefined?e.x:ix,pz=iz===undefined?e.z:iz;
   if(!e.boss){e.kx+=kx*.7;e.kz+=kz*.7;if(e.sc<1.4&&!e.d.charger)e.stun=Math.max(e.stun,.16);}
   burst(px,1.2,pz,crit?0xffd23f:0xffe0a0,crit?7:3,crit?6:4,.14,.3);if(Math.random()<.6)pop(px,1.3,pz,crit?0xffd23f:0xfff1c9,crit?2.2:1.3,.16);
@@ -2017,8 +2525,14 @@ function updateEnemies(dt){
     if(e.born>0){e.born-=dt;e.g.scale.setScalar(Math.max(.01,e.sc*(1-Math.max(0,e.born)/(e.boss?.8:.45))));}
     else e.g.scale.setScalar(e.sc);
     let tgt=null,bd=1e9;
-    for(const p of players){if(p.downed)continue;const d=(p.x-e.x)**2+(p.z-e.z)**2;if(d<bd){bd=d;tgt=p;}}
+    for(const p of players){if(p.downed)continue;const d=((p.x-e.x)**2+(p.z-e.z)**2)*(p.f.key==='broccoli'&&players.length>1?3:1);if(d<bd){bd=d;tgt=p;}}
     const ud=e.g.userData;
+    if(e.held){e.x=e.held.x;e.z=e.held.z;e.g.position.set(e.x,1.5,e.z);e.g.rotation.z=Math.sin(e.t*12)*.4;continue;}
+    if(e.thrown){const T=e.thrown;T.t-=dt;e.x+=T.vx*dt;e.z+=T.vz*dt;e.g.position.set(e.x,.6+Math.sin(Math.max(0,T.t)/T.d*Math.PI)*2.5,e.z);e.g.rotation.x+=dt*14;
+      for(const o of enemies)if(o!==e&&!o.dead&&!T.hit.has(o)&&Math.hypot(o.x-e.x,o.z-e.z)<o.r+1.2){T.hit.add(o);damageEnemy(o,T.dmg,T.owner,T.vx*.4,T.vz*.4,false,o.x,o.z);}
+      if(T.t<=0||blocked(e.x,e.z)){e.x=clamp(e.x,-HX+1,HX-1);e.z=clamp(e.z,-HZ+1,HZ-1);e.thrown=null;e.g.rotation.x=0;e.g.rotation.z=0;explode(e.x,e.z,3.2,T.dmg,T.owner,0xffd23f,false);damageEnemy(e,T.dmg*1.5,T.owner,0,0,true,e.x,e.z);}
+      continue;}
+    if(e.foodT>0){e.foodT-=dt;if(e.foodT<=0)setFoodForm(e,null);}
     if(e.d.thief&&!e.loot){let rb=null;for(const p of players)if(!p.downed&&p.coins>0&&(!rb||p.coins>rb.coins))rb=p;if(rb)tgt=rb;}
     if(!tgt)continue;
     const dx=tgt.x-e.x,dz=tgt.z-e.z,d=Math.hypot(dx,dz)||1;
@@ -2027,6 +2541,14 @@ function updateEnemies(dt){
     if(e.born>0)speed=0;
     if(e.stun>0){e.stun-=dt;speed=0;}
     else if(e.slow>0){e.slow-=dt;speed*=.45;}
+    if(e.fear>0){e.fear-=dt;mx=-mx;mz=-mz;speed*=1.15;}
+    if(e.floatT>0){e.floatT-=dt;speed=0;ud.inner.position.y=2+Math.sin(e.t*5)*.3;}
+    if(arena&&!e.boss&&e.born<=0){const A=arena.type;
+      if(A==='ice'||A==='salt')speed*=.4;
+      else if(A==='dark'){const a=Math.sin(e.t*1.3+e.dir*3)*2.4,c=Math.cos(a),sn=Math.sin(a),t0=mx;mx=t0*c-mz*sn;mz=t0*sn+mz*c;speed*=.7;}
+      else if(A==='slip'){speed*=.55;if(Math.random()<dt*.6)e.stun=Math.max(e.stun,.8);}
+      else if(A==='wind'){e.kx+=arena.dx*dt*14;e.kz+=arena.dz*dt*14;}
+      else if(A==='wave'){const wx=e.x-arena.cx,wz=e.z-arena.cz,wd=Math.hypot(wx,wz)||1;e.kx+=wx/wd*dt*22;e.kz+=wz/wd*dt*22;if(Math.random()<dt*3)burst(e.x,.5,e.z,0x8fd3ff,2,3,.2,.4);}}
     if(e.d.ranged&&e.born<=0&&e.stun<=0){
       if(d<8){mx=-mx;mz=-mz;}else if(d<12){const tx=mx;mx=-mz*e.dir;mz=tx*e.dir;speed*=.6;}
       e.shoot-=dt;
@@ -2126,7 +2648,7 @@ function updateEnemies(dt){
     e.flash=Math.max(0,e.flash-dt);
     const fl=e.flash>0?0xbbbbbb:((e.stun>0||e.slow>0)?0x1a4a88:0);ud.bm.emissive.setHex(fl);ud.hm.emissive.setHex(fl);
     e.bite-=dt;
-    if(e.born<=0&&e.bite<=0)for(const p of players){
+    if(e.born<=0&&e.bite<=0&&!(e.fear>0)&&!(e.foodT>0)&&!(e.floatT>0)&&!fusion)for(const p of players){
       if(p.downed)continue;
       if(Math.hypot(p.x-e.x,p.z-e.z)<e.r+.85){
         if(e.d.thief){
@@ -2169,6 +2691,9 @@ function updateBullets(dt){
     {const o=b.owner;if(o&&o.curse&&o.curse.type==='blue'&&b.age>.08){const m=players.find(q=>q!==o&&!q.downed);if(m&&Math.hypot(m.x-b.x,m.z-b.z)<.9){hurt(m);b.dead=true;scene.remove(b.m);continue;}}}
     if(twist.bell&&Math.hypot(b.x-twist.bell.x,b.z-twist.bell.z)<.95){ringBell();b.dead=true;scene.remove(b.m);continue;}
     if(Math.random()<.35)burst(b.x,.95,b.z,b.col,1,0,.1,.18);
+    if(b.spin)b.m.rotation.y+=dt*b.spin;
+    if(b.bounce>0&&b.life>0&&blocked(b.x,b.z)){const px=b.x-b.vx*dt,pz=b.z-b.vz*dt;if(blocked(b.x,pz))b.vx=-b.vx;else b.vz=-b.vz;b.x=px;b.z=pz;b.bounce--;b.hit.clear();continue;}
+    if(b.healer){const m=players.find(q=>q!==b.owner&&!q.downed);if(m&&m.hp<m.maxHp&&m.healCd<=0&&Math.hypot(m.x-b.x,m.z-b.z)<1.1){m.hp++;m.healCd=2.5;floatHeart(m.x,1.6,m.z);sfx.pick();b.dead=true;scene.remove(b.m);continue;}}
     if(b.life<=0||blocked(b.x,b.z)){
       if(b.boom)explode(b.x,b.z,b.boom.r,b.dmg,b.owner,0xffd9a0,false);
       b.dead=true;scene.remove(b.m);continue;
@@ -2179,6 +2704,8 @@ function updateBullets(dt){
         if(b.boom){explode(b.x,b.z,b.boom.r,b.dmg,b.owner,0xffd9a0,false);b.dead=true;scene.remove(b.m);break;}
         b.hit.add(e);damageEnemy(e,b.dmg,b.owner,b.vx*.25,b.vz*.25,b.crit,b.x,b.z);
         if(b.slow&&!e.dead)e.slow=2.5;
+        if(b.stun&&!e.dead&&!e.boss)e.stun=Math.max(e.stun,b.stun);
+        if(b.fear&&!e.dead&&!e.boss)e.fear=Math.max(e.fear||0,b.fear);
         if(b.crit)rumble(b.owner,50,.2,.5);
         b.pierce--;
         if(b.pierce<=0){b.dead=true;scene.remove(b.m);break;}
@@ -2278,7 +2805,7 @@ function composeWave(n){
   return q;
 }
 function clearWorld(){
-  mixSt.charge=0;mixSt.cd=0;
+  clearFx();
   for(const e of enemies){scene.remove(e.g);if(e.tele)clearTele(e);}
   for(const d of dying)scene.remove(d.g);
   for(const b of pB)scene.remove(b.m);for(const b of eB)scene.remove(b.g);
@@ -2464,9 +2991,11 @@ function updateHud(){
       h.querySelector('.pname').textContent=tr(p.f.power);
       h.classList.toggle('down',p.downed);
     }
-    const ring=h.querySelector('.pring');
-    const k=clamp(1-p.powCd/p.pcd,0,1);ring.style.setProperty('--a',(k*360)+'deg');
-    ring.classList.toggle('ready',p.powCd<=0&&!p.downed);
+    const ring=h.querySelector('.pring'),full=p.stk>=TUNING.stack.max;
+    const k=full?1:clamp(1-p.powCd/(p.pcd+(p.stk?TUNING.stack.gap:0)),0,1);ring.style.setProperty('--a',(k*360)+'deg');
+    ring.classList.toggle('ready',p.stk>0&&!p.downed);ring.classList.toggle('mix',mixReady&&!p.downed);ring.classList.toggle('max',full&&!p.downed);
+    let pp=h.querySelector('.pips');if(!pp){pp=elx('div','pips');for(let q=0;q<TUNING.stack.max;q++)pp.appendChild(elx('i'));ring.parentNode.insertBefore(pp,ring.nextSibling);}
+    if(pp._n!==p.stk){pp._n=p.stk;[...pp.children].forEach((c,q)=>c.classList.toggle('on',q<p.stk));}
   }
   {const story=gameType==='story',C=CHAPTERS[curCh];
    $('stg').textContent=(story?(curCh?tr('Chapter %1',curCh):tr('Tutorial')):tr(STAGES[Math.max(0,stageIdx)].name))+' · '+diffLabel();
@@ -2509,9 +3038,10 @@ function updateCamera(dt){
 
 /* ---------- menu ---------- */
 const showroom=new THREE.Group();scene.add(showroom);
-const showFoods=FOODS.map((f,i)=>{const g=outline(f.build(),.08);g.position.set(-16.5+i*3,0,4);g.scale.setScalar(1.15);showroom.add(g);return g;});
-const PRICE=[0,0,0,0,150,200,250,300,350,400,450,500];
-const lockLbl=FOODS.map((f,i)=>{const s=labelSprite(String(PRICE[i]),'#ffd23f');s.position.set(-16.5+i*3,3.6,4);s.scale.set(2.4,1.1,1);showroom.add(s);return s;});
+const showPos=i=>i<13?[-18+i*3,0,2.2]:[-16.5+(i-13)*3,0,6.2];
+const showFoods=FOODS.map((f,i)=>{const g=outline(f.build(),.08);g.position.set(...showPos(i));g.scale.setScalar(1.15);showroom.add(g);return g;});
+const PRICE=[0,0,0,0,150,200,250,300,350,400,450,500,300,400,250,350,350,400,300,300,350,400,350,450,600];
+const lockLbl=FOODS.map((f,i)=>{const s=labelSprite(String(PRICE[i]),'#ffd23f');{const q=showPos(i);s.position.set(q[0],3.6,q[2]);}s.scale.set(2.4,1.1,1);showroom.add(s);return s;});
 function refreshLocks(){lockLbl.forEach((s,i)=>{s.visible=!save.un[i]&&showFoods[0].visible;});showFoods.forEach((g,i)=>g.scale.setScalar(save.un[i]?1.15:.8));}
 refreshLocks();
 const selRings=[0,1].map(i=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.5+i*.3,.09,8,36),BM(PCOL[i]));r.rotation.x=Math.PI/2;r.position.set(0,.12,4);r.visible=false;showroom.add(r);return r;});
@@ -2624,12 +3154,12 @@ function renderSlots(){
     const nav=elx('div','selnav');
     const l=elx('button','arrow','◀');l.type='button';l.onclick=()=>slotMove(i,-1);
     const r=elx('button','arrow','▶');r.type='button';r.onclick=()=>slotMove(i,1);
-    const nm=elx('div','selname');nm.appendChild(elx('div','fname',FOOD_EMO[s.fi]+' '+tr(f.name)));nm.appendChild(elx('div','fsub',un?tr(f.style):'🔒 '+tr('LOCKED')));
+    const nm=elx('div','selname');nm.appendChild(elx('div','fname',FOOD_EMO[s.fi]+' '+tr(f.name)));nm.appendChild(elx('div','fsub',un?tr(f.role)+' · '+tr(f.style):'🔒 '+tr('LOCKED')));
     nav.appendChild(l);nav.appendChild(nm);nav.appendChild(r);el.appendChild(nav);
     const lr=elx('div','lvrow',tr('Lv %1',lv));lr.appendChild(xpBar(s.fi));el.appendChild(lr);
     const spd=clamp(Math.round((f.speed-5)/3.6*4+1),1,5),pw=clamp(Math.round(6.2-(f.cd-4)*.55),1,5);
     [['Speed',spd],['Damage',FOOD_DMG[s.fi]],['Power',pw]].forEach(([k,v])=>{const row=elx('div','srow');row.appendChild(elx('span','',tr(k)));row.appendChild(bars(v));el.appendChild(row);});
-    const pb=elx('div','pwr');pb.appendChild(elx('b','','⚡ '+tr(f.power)+': '));pb.appendChild(document.createTextNode(tr(f.pdesc)));el.appendChild(pb);
+    const pb=elx('div','pwr');pb.appendChild(elx('b','','⚡ '+tr(f.power)+': '));pb.appendChild(document.createTextNode(tr(f.pdesc)));pb.appendChild(elx('div','ssl','⚡⚡ '+tr('SUPER SUPER')+': '+tr(SS_NAME[f.key])));el.appendChild(pb);
     const act=elx('div','selact');
     const b=elx('button','btn');b.type='button';
     if(!un){
@@ -2741,7 +3271,7 @@ function tutorialStep(){
   else if(tutStep===2)ok=P.some(p=>p.rolled);
   else if(tutStep===3)ok=P.some(p=>p.usedPow);
   else if(tutStep===4)ok=wave>=2;
-  if(ok&&tutStep<5){tutStep++;sfx.ok();if(tutStep===3)for(const p of P){p.powCd=0;p.usedPow=false;}if(tutStep===2)for(const p of P)p.rolled=false;}
+  if(ok&&tutStep<5){tutStep++;sfx.ok();if(tutStep===3)for(const p of P){p.stk=Math.max(1,p.stk);p.usedPow=false;}if(tutStep===2)for(const p of P)p.rolled=false;}
   setTutTip(tutStep);
 }
 function skipTutorial(){
@@ -2886,7 +3416,7 @@ function toSelect(){
   menuKey[0]=menuKey[1]=null;goKey='';refreshLocks();
   if(!slots[0]&&!slots[1])joinSlot(0);
 }
-function toTitle(){mode='title';$('menu').hidden=true;$('title').hidden=false;tView='main';tKey='';showRow(true);}
+function toTitle(){if(window.__demUpd){location.reload();return;}mode='title';$('menu').hidden=true;$('title').hidden=false;tView='main';tKey='';showRow(true);}
 /* ---------- accounts (talk to the Render server) ---------- */
 const API=(location.hostname.endsWith('github.io')||location.protocol==='file:')?'https://dont-eat-me.onrender.com':'';
 let token=null,acct=null;
@@ -2903,7 +3433,7 @@ async function api(path,body){
   }finally{clearTimeout(t);}
 }
 function applyProfile(p){
-  acct=p;save.bank=p.bank;save.chap=p.chap||0;save.un=p.un.slice();save.perm=Object.assign({},p.perm);
+  acct=p;try{localStorage.setItem('dem-prof',JSON.stringify(p));}catch(e){}save.bank=p.bank;save.chap=p.chap||0;save.un=p.un.slice();for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;save.perm=Object.assign({},p.perm);
   save.xp=p.xp||{};save.best=p.best;save.wins=p.wins;best=p.best;
   save.ach={};(p.ach||[]).forEach(i=>{save.ach[i]=1;});
   try{const st=JSON.parse(localStorage.getItem('dem-settings')||'null');if(st){save.vol=st.vol;save.shake=st.shake;if(st.music!==undefined)save.music=st.music;if(st.diff&&TUNING.diff[st.diff])save.diff=st.diff;if(st.gfx)save.gfx=st.gfx;}}catch(e){}
@@ -3023,16 +3553,22 @@ async function doAuth(kind){
   setLoginBusy(false);
 }
 function bootLogin(){
+  $('mixBack').onclick=()=>{sfx.tick();closeMixes();};$('mixClose').onclick=()=>{mCard=false;$('mixCard').hidden=true;mixKey2='';renderMixes();};$('mixCard').onclick=e=>{if(e.target.id==='mixCard'){mCard=false;$('mixCard').hidden=true;mixKey2='';renderMixes();}};
   applyLang();initSparkles();
   const wait=ms=>new Promise(r=>setTimeout(r,ms)),t0=performance.now();
-  const minWait=async()=>{const el=performance.now()-t0;if(el<1800)await wait(1800-el);};
+  const minWait=async()=>{const el=performance.now()-t0;if(el<600)await wait(600-el);};
   showLoading('Waking up the kitchen...');
-  const health=Promise.race([fetch(API+'/api/health',{cache:'no-store'}).catch(()=>{}),wait(7000)]);
+  const health=Promise.race([fetch(API+'/api/health',{cache:'no-store'}).catch(()=>{}),wait(1200)]);
+  let cached=null;try{cached=JSON.parse(localStorage.getItem('dem-prof')||'null');}catch(e){}
   $('lform').addEventListener('submit',e=>{e.preventDefault();doAuth('login');});
   $('rbtn').onclick=()=>doAuth('register');
   $('gbtn').onclick=()=>{acct=null;enterTitle();};
   $('skipBtn').onclick=()=>{acct=null;enterTitle();};
-  if(token){
+  if(token&&cached&&cached.un){
+    // open right away with the last saved profile, refresh it when the server wakes up
+    applyProfile(cached);minWait().then(()=>{if(mode==='login'&&!$('loading').hidden)enterTitle();});
+    api('/api/me').then(r=>{if(r&&r.profile&&mode!=='play')applyProfile(r.profile);}).catch(e=>{if(e.status===401){token=null;acct=null;try{localStorage.removeItem('dem-token');localStorage.removeItem('dem-prof');}catch(x){}if(mode==='title')showLogin();}});
+  }else if(token){
     api('/api/me').then(async r=>{await minWait();if(mode!=='login'||$('loading').hidden)return;applyProfile(r.profile);enterTitle();}).catch(async e=>{
       await minWait();if($('loading').hidden)return;
       hideLoading();showLogin();
@@ -3043,10 +3579,10 @@ function bootLogin(){
 }
 function logout(){
   if(acct){
-    acct=null;token=null;try{localStorage.removeItem('dem-token');}catch(e){}
-    Object.assign(save,{bank:0,un:[1,1,1,1,0,0,0,0,0,0,0,0],best:0,wins:0,perm:{},xp:{},ach:{},chap:0});
+    acct=null;token=null;try{localStorage.removeItem('dem-token');localStorage.removeItem('dem-prof');}catch(e){}
+    Object.assign(save,{bank:0,un:FOODS.map((f,i)=>i<4?1:0),best:0,wins:0,perm:{},xp:{},ach:{},chap:0});
     try{const r=JSON.parse(localStorage.getItem('dem-save2')||'null');if(r)Object.assign(save,r);}catch(e){}
-    for(let i=0;i<12;i++)if(save.un[i]===undefined)save.un[i]=0;
+    for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;
     best=save.best;refreshLocks();
   }
   showLogin();
@@ -3078,19 +3614,72 @@ function finishTut(){
   tView='main';tKey='';
   if(tutPending){tutPending=false;toSelect();}
 }
+/* ---------- mixes page ---------- */
+let mCur=0,mCard=false,mFocus=-1,mixKey2='';
+function mixSeen(){try{return JSON.parse(localStorage.getItem('dem-mixes')||'{}');}catch(e){return{};}}
+function openMixes(){tView='mixes';mCard=false;mFocus=-1;mixKey2='';$('title').hidden=true;$('mixes').hidden=false;renderMixes();}
+function closeMixes(){$('mixes').hidden=true;$('mixCard').hidden=true;$('title').hidden=false;tView='main';tKey='';}
+function showMixCard(i){
+  const X=MIX_LIST[i];if(!X)return;mCur=i;mCard=true;
+  const c=$('mixCard'),a=FI[X.pair[0]],b=FI[X.pair[1]];
+  c.hidden=false;const st=c.querySelector('.mcstage');
+  st.innerHTML='';[['ea',FOOD_EMO[a]],['boomx',X.myth?'🌌':X.fun?'😂':'💥'],['eb',FOOD_EMO[b]]].forEach(([k,t])=>st.appendChild(elx('span',k,t)));
+  c.querySelector('.mctype').textContent=(X.myth?'🌌 ':X.fun?'😂 ':'')+tr(X.type)+' · '+tr(FOODS[a].name)+' + '+tr(FOODS[b].name);
+  c.querySelector('h3').textContent=tr(X.name);c.querySelector('p').textContent=tr(X.desc);
+  $('mixClose').textContent=tr('Close');sfx.evolve();
+  mixKey2='';renderMixes();
+}
+function renderMixes(){
+  const seen=mixSeen(),key=[mCur,mFocus,mCard,LANG,Object.keys(seen).length].join('|');if(key===mixKey2)return;mixKey2=key;
+  $('mixTitle').textContent='🍹 '+tr('Mixes');$('mixBack').textContent='↩️ '+tr('Back');
+  $('mixCount').textContent=tr('Found %1 / %2',MIX_LIST.filter(x=>seen[x.k]).length,MIX_LIST.length);
+  $('mixHelp').textContent=tr('Stand close to your partner. When both super buttons glow, both press super = MIX! Tap a line or a food to see a mix.');
+  $('mixMega').textContent='🤖 '+tr('MEGA MIX: both have 5 supers, stand close and both HOLD super for 2 seconds. You become a giant robot for 10 seconds! Each player pulls one arm.');
+  const svg=$('mixSvg'),W=560,RH=34,top=16,H=top*2+NF*RH,LX=8,RX=W-8,CW=170;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height='';svg.innerHTML='';
+  const NS='http://www.w3.org/2000/svg',mk=(t,at,par)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e;};
+  const y=i=>top+i*RH+RH/2;
+  const lines=mk('g',{class:mFocus>=0||mCard?'dim':''});
+  MIX_LIST.forEach((X,i)=>{
+    let a=FI[X.pair[0]],b=FI[X.pair[1]];
+    const g=mk('g',{class:(mCur===i&&(mCard||mFocus<0))||(mFocus>=0&&(a===mFocus||b===mFocus))?'on':''},lines);
+    const x1=LX+CW,x2=RX-CW,y1=y(a),y2=y(b),d='M'+x1+' '+y1+' C'+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2;
+    const col='#'+X.col.toString(16).padStart(6,'0');
+    mk('path',{d,class:'ln',stroke:col==='#ffffff'||col==='#fdf6e3'||col==='#fff6d5'?'#c9b6a6':col,'stroke-dasharray':seen[X.k]?'':'7 5'},g);
+    const h=mk('path',{d,class:'hit'},g);h.addEventListener('click',()=>{ensureAudio();showMixCard(i);});
+  });
+  for(const side of[0,1])FOODS.forEach((f,i)=>{
+    const x=side?RX-CW:LX,g=mk('g',{});g.style.cursor='pointer';
+    mk('rect',{x,y:y(i)-13,width:CW,height:26,rx:13,class:'row'+(mFocus===i?' on':'')},g);
+    const t=mk('text',{x:x+10,y:y(i)+5},g);t.textContent=FOOD_EMO[i]+' '+tr(f.name);
+    g.addEventListener('click',()=>{ensureAudio();mFocus=mFocus===i?-1:i;mixKey2='';sfx.tick();renderMixes();});
+  });
+}
+function mixesStep(){
+  let up=0,dn=0,ok=false,bk=false;
+  for(const d of titleDevs()){const p=poll(d);if(p.upP)up=1;if(p.downP)dn=1;if(p.confirmP||p.startP)ok=true;if(p.backP||p.powerP)bk=true;}
+  if(reqPause){reqPause=false;bk=true;}
+  if(mCard){if(ok||bk){mCard=false;$('mixCard').hidden=true;mixKey2='';sfx.tick();}}
+  else{
+    if(up||dn){mFocus=-1;mCur=(mCur+(dn?1:MIX_LIST.length-1))%MIX_LIST.length;sfx.tick();}
+    if(ok)showMixCard(mCur);else if(bk){closeMixes();return;}
+  }
+  renderMixes();
+}
 /* ---------- title screen: the menu board ---------- */
 function titleOk(){
   sfx.pick();
   if(tView==='main'){
     if(tCur===0){gameType='story';tView='chap';cCur=!tutSeen()?0:Math.min(5,chapDone()+1);}
     else if(tCur===1){gameType='endless';if(!tutSeen()){tutPending=true;tView='how';tPage=0;}else toSelect();}
-    else if(tCur===2)tView='prof';
-    else if(tCur===3)tView='ach';
-    else if(tCur===4){tView='upg';uCur=0;}
-    else if(tCur===5)claimDaily();
-    else if(tCur===6){tView='lead';leadRows=null;api('/api/leaderboard').then(r=>{leadRows=r.rows;tKey='';}).catch(()=>{leadRows=[];tKey='';});}
-    else if(tCur===7){tView='how';tPage=0;tutPending=false;}
-    else if(tCur===8){tView='set';sCur=0;}
+    else if(tCur===2){openMixes();return;}
+    else if(tCur===3)tView='prof';
+    else if(tCur===4)tView='ach';
+    else if(tCur===5){tView='upg';uCur=0;}
+    else if(tCur===6)claimDaily();
+    else if(tCur===7){tView='lead';leadRows=null;api('/api/leaderboard').then(r=>{leadRows=r.rows;tKey='';}).catch(()=>{leadRows=[];tKey='';});}
+    else if(tCur===8){tView='how';tPage=0;tutPending=false;}
+    else if(tCur===9){tView='set';sCur=0;}
     else logout();
   }else if(tView==='how'){if(tPage<TUT.length-1)tPage++;else finishTut();}
   else if(tView==='lead'||tView==='prof'||tView==='ach'||tView==='about')tView=tView==='about'?'set':'main';
@@ -3139,6 +3728,7 @@ function renderTitle(){
     const items=[
       ['🍔',tr('Story Mode'),tr('5 chapters, 100 waves, 8 bosses'),chapDone()+'/5'],
       ['♾️',tr('Endless Mode'),tr('How many waves can you survive?'),'∞'],
+      ['🍹',tr('Mixes'),tr('All 40 super mixes and the MEGA MIX'),Object.keys(mixSeen()).length+'/'+MIX_LIST.length],
       ['👤',tr('Profile'),tr('Your stats and foods'),''],
       ['🏅',tr('Achievements'),tr('Collect all the badges'),nA+'/'+ACH.length],
       ['⬆️',tr('Upgrades'),tr('Permanent boosts for every run'),permOwned()+'/'+PERM_TOTAL],
@@ -3230,6 +3820,7 @@ function renderTitle(){
 }
 let lastTView='',tNavMoved=false;
 function titleStep(dt){
+  if(tView==='mixes'){for(const g of showFoods)g.rotation.y+=dt*.9;mixesStep();return;}
   let up=0,dn=0,lf=0,rt=0,ok=reqStart,bk=reqPause;
   for(const d of titleDevs()){
     const p=poll(d);
@@ -3239,7 +3830,7 @@ function titleStep(dt){
   for(const g of showFoods)g.rotation.y+=dt*.9;
   for(const l of lockLbl)l.visible=false;
   const nav=(v,n)=>(up?(v+n-1)%n:dn?(v+1)%n:v);
-  if(tView==='main'){const o=tCur;tCur=nav(tCur,10);if(o!==tCur){sfx.tick();tNavMoved=true;}}
+  if(tView==='main'){const o=tCur;tCur=nav(tCur,11);if(o!==tCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='upg'){
     const o=uCur,n=PERM_INFO.length,C=window.innerWidth<700?2:4,lr=LANG==='ar'?-1:1;
     if(uCur===n){if(up)uCur=n-1;else if(dn)uCur=0;}
@@ -3269,7 +3860,7 @@ function titleStep(dt){
 }
 function startGame(){
   ensureAudio();runAch=[];
-  mode='play';$('menu').hidden=true;$('hud').hidden=false;showroom.visible=false;
+  mode='play';$('menu').hidden=true;$('over').hidden=true;$('shop').hidden=true;$('pause').hidden=true;$('hud').hidden=false;showroom.visible=false;
   clearWorld();for(const p of players)scene.remove(p.g);players=[];
   hudEls.forEach(h=>{h.hidden=true;});hudKey[0]=hudKey[1]=null;
   slots.forEach((s,i)=>{if(s)players.push(makePlayer(i,s.fi,s.dev));});
@@ -3347,13 +3938,14 @@ function playStep(dt){
     const s=poll(p.dev);
     if(s.startP)reqPause=true;
     if(s.backP&&tut)reqSkip=true;
-    updatePlayer(p,dt,s);
+    p.inp=s;
+    if(fusion){p.fireCd-=dt;p.rollCd-=dt;p.inv=Math.max(p.inv,.2);}else updatePlayer(p,dt,s);
   }
   if(reqSkip){reqSkip=false;if(tut){skipTutorial();return;}}
   if(reqPause){setPause(true);return;}
   updateTwist(dt);if(tut)tutorialStep();
   comboT-=dt;if(comboT<=0)combo=0;
-  updateMix(dt);updateEnemies(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);waveStep(dt);updateHud();
+  updateMix(dt);updateFx(dt);updateEnemies(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);waveStep(dt);updateHud();
   if(mode==='play'&&players.length&&!players.some(p=>!p.downed||p.autoRev>0))endGame();
 }
 function pauseStep(){
@@ -3379,7 +3971,11 @@ let last=performance.now();
 let installEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('installBtn').hidden=false;});
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installEv=null;});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  // the game opens from the cache instantly; when a newer version is downloaded in the background, refresh (right away on menus, or offer it)
+  navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.type!=='dem-update')return;if(mode==='login'||mode==='title'||mode==='menu')location.reload();else{const t=$('toast');toast(tr('New version ready! It loads next time you open the menu.'),'#46cfa8');window.__demUpd=true;}});
+}
 try{if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('installBtn').hidden=false;}catch(e){}
 function bindUi(){
   $('installBtn').onclick=()=>{
@@ -3424,7 +4020,7 @@ function frame(now){
 }
 fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
-if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,step:dt=>playStep(dt),get mix(){return mixSt;},mixName:()=>players.length>1?mixFor(players[0],players[1]).name:null,shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
+if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
   killAll(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);spawnQ=[];},
   setWave(n){wave=n-1;startWave(n);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
 })();
