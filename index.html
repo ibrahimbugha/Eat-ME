@@ -280,6 +280,8 @@ button.chip:hover{transform:translateY(-2px)}
 /* ---------- pause / over ---------- */
 #pause,#over{background:rgba(255,200,225,.72);backdrop-filter:blur(3px)}
 #reveal{background:radial-gradient(circle at 30% 45%,rgba(255,230,140,.55),rgba(42,20,36,.92) 55%);z-index:31}
+.pdev{margin:12px 0 4px;font:800 18px var(--display);color:var(--cocoa)}.pdevl{display:flex;flex-direction:column;gap:6px}.pdevr{display:flex;gap:6px;align-items:center;background:#fff;border:3px solid var(--cocoa);border-radius:14px;padding:4px 8px;font:800 14px var(--body)}.pdevr span{flex:1}
+.whochip{display:block;width:100%;margin:2px 0 4px;font:800 13px var(--body)}
 .rvwrap{max-width:980px;width:100%;text-align:center}
 .rvtag{display:inline-block;background:var(--butter);border:4px solid var(--cocoa);border-radius:999px;padding:2px 18px;font:800 20px var(--display);color:var(--cocoa);animation:eipop .5s cubic-bezier(.3,1.6,.5,1) both}
 .rvmain{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
@@ -659,7 +661,7 @@ const AR={
 'Unlock for %1':'افتح مقابل %1','Needs %1 (you have %2)':'يحتاج %1 (لديك %2)','Lock in':'تأكيد','Ready! (tap to change)':'جاهز! (المس للتغيير)',
 'Start!':'ابدأ!','Pick your food first':'اختر طعامك أولاً','Start SOLO (+2 bites)':'ابدأ منفرداً (+٢ قضمات)','Waiting for everyone':'ننتظر الجميع',
 'Controller':'ذراع','Keyboard':'لوحة مفاتيح','Touch':'لمس',
-'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','NEW CHARACTER!':'شخصية جديدة!','Super mixes with a partner':'خلطات سوبر مع شريك','with %1':'مع %1','with anyone else':'مع أي شخص آخر','Try her now':'جرّبها الآن','Later':'لاحقاً','Finishing Move':'الضربة القاضية','+12% damage to enemies under 30% health':'+١٢٪ ضرر للأعداء تحت ٣٠٪ صحة','Tray Breaker':'كاسر الصواني','your shots push through tray shields':'ضرباتك تخترق صواني الحماية','Slow Cooker':'الطنجرة البطيئة','slowly heal 1 bite over time':'تستعيد قضمة ببطء مع الوقت','Battery Pack':'حزمة البطارية','start every wave with +1 super':'ابدأ كل موجة مع +١ سوبر','Gold Hunter':'صائد الذهب','+15% damage to gold and big enemies':'+١٥٪ ضرر للأعداء الذهبيين والضخام','Thick Apron':'المريلة السميكة','+6% chance to block a bite':'+٦٪ فرصة لصد قضمة','Kitchen Fury':'غضب المطبخ','+3% damage for every 10 combo':'+٣٪ ضرر لكل ١٠ كومبو','Boss Carver':'نحّات الزعماء','+10% damage to bosses':'+١٠٪ ضرر للزعماء','+5% damage to enemies under 30% health':'+٥٪ ضرر للأعداء تحت ٣٠٪ صحة','15% chance to start a wave with +1 super':'١٥٪ فرصة لبدء الموجة مع +١ سوبر','+4% chance to block a bite':'+٤٪ فرصة لصد قضمة','+2% damage for every 10 combo':'+٢٪ ضرر لكل ١٠ كومبو','Blocked!':'تم الصد!','NEW':'جديد','New items in the shop this chapter!':'أغراض جديدة في المتجر هذا الفصل!','Beat chapter %1 to unlock this':'اهزم الفصل %1 لفتح هذا','New hungry people!':'جائعون جدد!','△ / Y / Enter / tap to start':'△ / Y / Enter / المس للبدء','Hungry Dog':'الكلب الجائع','Very fast. Runs straight at you.':'سريع جداً. يركض نحوك مباشرة.','Roll to the side at the last moment.':'تدحرج جانباً في آخر لحظة.','Big Eater':'الأكول الضخم','Slow but has lots of health.':'بطيء لكن صحته كثيرة.','Keep running and shoot from far away.':'استمر بالركض واضرب من بعيد.','Food Critic':'ناقد الطعام','Stays back and throws food at you.':'يبقى بعيداً ويرمي عليك الطعام.','Rush him. He is weak up close.':'اهجم عليه. هو ضعيف من قريب.','Tray Guard':'حارس الصينية','His tray blocks shots from the front.':'صينيته تصد الضربات من الأمام.','Go around him and hit his back.':'دُر حوله واضرب ظهره.','Magic Waiter':'النادل الساحر','Casts red, green or blue magic on you.':'يلقي عليك سحراً أحمر أو أخضر أو أزرق.','Dodge the glowing orb and hit him first.':'تفادَ الكرة المضيئة واضربه أولاً.','Party Popper':'المفرقع','Runs at you and explodes.':'يركض نحوك وينفجر.','Shoot him early or roll away.':'اضربه مبكراً أو تدحرج بعيداً.','Nurse':'الممرضة','Heals the other hungry people.':'تعالج الجائعين الآخرين.','Kill her first!':'تخلّص منها أولاً!','Blinker':'المتنقّل','Teleports next to you.':'ينتقل فجأة بجانبك.','Stay moving and watch for the flash.':'ابقَ متحركاً وانتبه للوميض.','Party Host':'مضيف الحفلة','Calls more hungry kids.':'ينادي المزيد من الأطفال الجائعين.','Focus him before the crowd grows.':'ركّز عليه قبل أن يكبر الحشد.','Coin Thief':'سارق العملات','Steals your coins and runs.':'يسرق عملاتك ويهرب.','Catch him to get your coins back.':'امسكه لتستعيد عملاتك.','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
+'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Guest (no save)':'ضيف (بلا حفظ)','Players on this device':'اللاعبون على هذا الجهاز','Make main':'اجعله الرئيسي','Add another account':'أضف حساباً آخر','Log in the second player. Press guest to cancel.':'سجّل دخول اللاعب الثاني. اضغط ضيف للإلغاء.','%1 added to this device':'تمت إضافة %1 لهذا الجهاز','Guests cannot buy. Pick another food or an account.':'الضيف لا يستطيع الشراء. اختر طعاماً آخر أو حساباً.','Who is playing? (power button)':'من يلعب؟ (زر القوة)','%1 banked %2 coins':'%1 حفظ %2 عملة','NEW CHARACTER!':'شخصية جديدة!','Super mixes with a partner':'خلطات سوبر مع شريك','with %1':'مع %1','with anyone else':'مع أي شخص آخر','Try her now':'جرّبها الآن','Later':'لاحقاً','Finishing Move':'الضربة القاضية','+12% damage to enemies under 30% health':'+١٢٪ ضرر للأعداء تحت ٣٠٪ صحة','Tray Breaker':'كاسر الصواني','your shots push through tray shields':'ضرباتك تخترق صواني الحماية','Slow Cooker':'الطنجرة البطيئة','slowly heal 1 bite over time':'تستعيد قضمة ببطء مع الوقت','Battery Pack':'حزمة البطارية','start every wave with +1 super':'ابدأ كل موجة مع +١ سوبر','Gold Hunter':'صائد الذهب','+15% damage to gold and big enemies':'+١٥٪ ضرر للأعداء الذهبيين والضخام','Thick Apron':'المريلة السميكة','+6% chance to block a bite':'+٦٪ فرصة لصد قضمة','Kitchen Fury':'غضب المطبخ','+3% damage for every 10 combo':'+٣٪ ضرر لكل ١٠ كومبو','Boss Carver':'نحّات الزعماء','+10% damage to bosses':'+١٠٪ ضرر للزعماء','+5% damage to enemies under 30% health':'+٥٪ ضرر للأعداء تحت ٣٠٪ صحة','15% chance to start a wave with +1 super':'١٥٪ فرصة لبدء الموجة مع +١ سوبر','+4% chance to block a bite':'+٤٪ فرصة لصد قضمة','+2% damage for every 10 combo':'+٢٪ ضرر لكل ١٠ كومبو','Blocked!':'تم الصد!','NEW':'جديد','New items in the shop this chapter!':'أغراض جديدة في المتجر هذا الفصل!','Beat chapter %1 to unlock this':'اهزم الفصل %1 لفتح هذا','New hungry people!':'جائعون جدد!','△ / Y / Enter / tap to start':'△ / Y / Enter / المس للبدء','Hungry Dog':'الكلب الجائع','Very fast. Runs straight at you.':'سريع جداً. يركض نحوك مباشرة.','Roll to the side at the last moment.':'تدحرج جانباً في آخر لحظة.','Big Eater':'الأكول الضخم','Slow but has lots of health.':'بطيء لكن صحته كثيرة.','Keep running and shoot from far away.':'استمر بالركض واضرب من بعيد.','Food Critic':'ناقد الطعام','Stays back and throws food at you.':'يبقى بعيداً ويرمي عليك الطعام.','Rush him. He is weak up close.':'اهجم عليه. هو ضعيف من قريب.','Tray Guard':'حارس الصينية','His tray blocks shots from the front.':'صينيته تصد الضربات من الأمام.','Go around him and hit his back.':'دُر حوله واضرب ظهره.','Magic Waiter':'النادل الساحر','Casts red, green or blue magic on you.':'يلقي عليك سحراً أحمر أو أخضر أو أزرق.','Dodge the glowing orb and hit him first.':'تفادَ الكرة المضيئة واضربه أولاً.','Party Popper':'المفرقع','Runs at you and explodes.':'يركض نحوك وينفجر.','Shoot him early or roll away.':'اضربه مبكراً أو تدحرج بعيداً.','Nurse':'الممرضة','Heals the other hungry people.':'تعالج الجائعين الآخرين.','Kill her first!':'تخلّص منها أولاً!','Blinker':'المتنقّل','Teleports next to you.':'ينتقل فجأة بجانبك.','Stay moving and watch for the flash.':'ابقَ متحركاً وانتبه للوميض.','Party Host':'مضيف الحفلة','Calls more hungry kids.':'ينادي المزيد من الأطفال الجائعين.','Focus him before the crowd grows.':'ركّز عليه قبل أن يكبر الحشد.','Coin Thief':'سارق العملات','Steals your coins and runs.':'يسرق عملاتك ويهرب.','Catch him to get your coins back.':'امسكه لتستعيد عملاتك.','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
 'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','📌 always here · 3 new picks every shop · A buys · B ready · %1s':'📌 موجود دائماً · ٣ خيارات جديدة كل متجر · A للشراء · B جاهز · %1ث','READY! (tap to undo)':'جاهز! (المس للتراجع)',
 'Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.':'الأسهم تختار، A تشتري، اختر جاهز (أو اضغط B) عند الانتهاء. الموجة التالية بعد %1ث أو عندما يجهز الجميع.',
 'You saved the food!':'لقد أنقذت الطعام!','You got eaten!':'لقد تم أكلك!','The Grand Chef is beaten. The restaurant is closed for good... until tomorrow.':'هُزم الشيف الأعظم. أُغلق المطعم للأبد... حتى الغد.',
@@ -1876,17 +1878,18 @@ function makePlayer(i,fi,dev){
     rollT:0,rollCd:0,rdx:0,rdz:1,fireCd:0,powCd:0,pcd:f.cd,powT:0,tick:0,dashT:0,ddx:0,ddz:1,dashHit:null,quakeT:0,
     stormT:0,stormCd:0,breathT:0,slurpT:0,kills:0,tier:1,hot:0,anim:0,sq:0,spin:0,rageT:0,fireT:0,zoneCd:0,coins:0,coinsEarned:0,crit:.05,
     up:Object.fromEntries(UPG.filter(u=>!u.repeat).map(u=>[u.k,0])),stkBuys:0,vampN:0,shop:{cur:0,ready:false,gift:false},shieldT:0,stk:0,hold:-1,mixPress:-9,critB:0,sawR:3.4,rainT:0,rainCd:0,rain:null,infT:0,fryT:0,bigT:0,healCd:0,lunch:false,lives:PL('life'),autoRev:0,revBy:null,beat:0,hugT:0,curse:null};
+  p.who=slots[i]&&slots[i].who||'main';p.perm=slotPerm(i);p.lives=PL('life',p);
   g.position.set(p.x,0,p.z);scene.add(g);recalc(p);return p;
 }
 function recalc(p){
   p.critB=p.f.key==='chips'?.75:0;
-  p.maxHp=3+p.up.hp+(p.solo?2:0)+PL('hp')+(p.f.key==='coconut'?1:0);
-  p.pcd=p.f.cd*TUNING.stack.cdMul*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd'));
-  p.crit=.05+.08*p.up.crit+.02*PL('crit');
+  p.maxHp=3+p.up.hp+(p.solo?2:0)+PL('hp',p)+(p.f.key==='coconut'?1:0);
+  p.pcd=p.f.cd*TUNING.stack.cdMul*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd',p));
+  p.crit=.05+.08*p.up.crit+.02*PL('crit',p);
 }
 function vampEvery(l){return Math.max(10,34-6*l);}
-function magnetR(p){return players.length>1?5:5+2.5*p.up.mag+PL('mag');}
-function dmgMul(p){return Math.min(TUNING.dmgCap,(1+.35*(p.tier-1))*(1+.1*p.up.dmg)*(p.rageT>0?2:1)*(1+.05*PL('dmg'))*(1+.04*(foodLevel(p.fi)-1)));}
+function magnetR(p){return players.length>1?5:5+2.5*p.up.mag+PL('mag',p);}
+function dmgMul(p){return Math.min(TUNING.dmgCap,(1+.35*(p.tier-1))*(1+.1*p.up.dmg)*(p.rageT>0?2:1)*(1+.05*PL('dmg',p))*(1+.04*(foodLevel(p.fi)-1)));}
 function critMul(){return 2+.15*PL('critd');}
 function comboMul(){return Math.min(TUNING.comboMax,1+Math.floor(combo/TUNING.comboStep));}
 function DF(){return TUNING.diff[save.diff]||TUNING.diff.normal;}
@@ -1908,7 +1911,7 @@ function shot(p,ang,o){
   if(p.bigT>0)o=Object.assign({},o,{sx:o.sx*2.2,sy:(o.sy||o.sx)*2.2,sz:(o.sz||o.sx)*2.2,dmg:o.dmg*2,r:(o.r||.5)*2,pierce:(o.pierce||1)+2});
   {const U=p.up||{};if(U.size||U.range||U.pierce||U.boom||U.freeze){const k=1+.12*(U.size||0);o=Object.assign({},o,{sx:o.sx*k,sy:o.sy&&o.sy*k,sz:o.sz&&o.sz*k,r:(o.r||.5)*k,life:o.life*(1+.15*(U.range||0)),pierce:(o.pierce||1)+(U.pierce||0)});
     if(!o.boom&&U.boom&&o.dmg>0&&Math.random()<.07*U.boom)o.boom={r:1.9};if(!o.slow&&U.freeze&&Math.random()<.08*U.freeze)o.slow=true;}}
-  const dx=Math.sin(ang),dz=Math.cos(ang),crit=Math.random()<(p.spOn==='lucky'?.5:p.crit),bg=1+.06*PL('big');
+  const dx=Math.sin(ang),dz=Math.cos(ang),crit=Math.random()<(p.spOn==='lucky'?.5:p.crit),bg=1+.06*PL('big',p);
   const m=new THREE.Group();m.position.set(p.x+dx,.95,p.z+dz);m.rotation.y=ang;
   m.add(part(gSph,BM(o.col),0,0,0,o.sx*bg,(o.sy||o.sx)*bg,(o.sz||o.sx)*bg,false));
   m.add(part(gSph,SHOT_EDGE,0,0,0,o.sx*bg*1.32+.05,(o.sy||o.sx)*bg*1.32+.05,(o.sz||o.sx)*bg*1.32+.05,false));
@@ -2395,14 +2398,14 @@ function hurt(p){
   if(p.inv>0||p.downed||p.dashT>0||p.rollT>0||p.shieldT>0||fusion)return false;
   const fk=p.f.key;
   if(p.up.dodge&&Math.random()<.05*p.up.dodge){p.inv=.6;toast(tr('Dodged!'),'#7bd88f');pop(p.x,1.2,p.z,0x8fd3ff,2,.2);return false;}
-  {const g=.06*(p.up.guard||0)+.04*PL('guard');if(g&&Math.random()<g){p.inv=.6;toast(tr('Blocked!'),'#7bd88f');pop(p.x,1.2,p.z,0xffd23f,2,.2);return false;}}
+  {const g=.06*(p.up.guard||0)+.04*PL('guard',p);if(g&&Math.random()<g){p.inv=.6;toast(tr('Blocked!'),'#7bd88f');pop(p.x,1.2,p.z,0xffd23f,2,.2);return false;}}
   if(fk==='falafel'&&Math.random()<.18){p.inv=.6;toast(tr('Dodged!'),'#7bd88f');pop(p.x,1.2,p.z,0xc98a45,2,.2);return false;}
   if(fk==='shawarma'&&Math.random()<.25){p.inv=.8;sfx.block();addRing(p.x,p.z,2.2,.3,0xd9a14a);return false;}
   if(fk==='melon'){p.melonN=(p.melonN||0)+1;if(p.melonN%3===0){p.inv=.8;sfx.block();pop(p.x,1.2,p.z,0x2e9e4f,2.4,.25);return false;}}
   if(fk==='pineapple'){for(const e of enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.z-p.z)<3)damageEnemy(e,3*dmgMul(p),p,(e.x-p.x)*3,(e.z-p.z)*3,false,e.x,e.z);addRing(p.x,p.z,3,.3,0xf2c94c);}
   if(p.lunch){if(p.lunchN>1){p.lunchN--;}else{p.lunch=false;p.lunchN=0;}p.inv=1;sfx.block();addRing(p.x,p.z,2.6,.4,0x9fe8ff);pop(p.x,1.2,p.z,0x9fe8ff,3,.3);burst(p.x,1.2,p.z,0x9fe8ff,14,6,.18,.5);toast(tr('Lunch Box blocked a bite!'),'#7bd88f');return false;}
   if(p.up.thorn){hitArea(p.x,p.z,3.6,2*p.up.thorn*dmgMul(p),p,12,0xff5a2e);burst(p.x,1,p.z,0xff5a2e,14,6,.2,.5);}
-  p.hp--;waveHit=true;chBites++;p.inv=TUNING.invAfterBite+.2*PL('inv')+.3*(p.up.coat||0);sfx.bite();shake=Math.max(shake,.6);hitstop(.1);punch=Math.max(punch,.04);rumble(p,260,1,.8);flashScreen('#ff4d6d');hudBump(p.i);
+  p.hp--;waveHit=true;chBites++;p.inv=TUNING.invAfterBite+.2*PL('inv',p)+.3*(p.up.coat||0);sfx.bite();shake=Math.max(shake,.6);hitstop(.1);punch=Math.max(punch,.04);rumble(p,260,1,.8);flashScreen('#ff4d6d');hudBump(p.i);
   burst(p.x,1,p.z,0xff4d6d,16,6,.2,.55);splat(p.x,p.z,1.2,0xff4d6d);pop(p.x,1.2,p.z,0xff4d6d,3,.25);
   comboT=Math.min(comboT,1);
   for(const o of players)if(o.downed&&o.revBy===p&&o.rev>0){o.rev=0;o.revBy=null;toast(tr('Revive interrupted!'),'#ff4d6d');}
@@ -2432,7 +2435,7 @@ function applyCurse(p,type){
 function updatePlayer(p,dt,s){
   p.inv=Math.max(0,p.inv-dt);p.fireCd-=dt;p.rollCd-=dt;if(p.stk<TUNING.stack.max&&!netGuest()){p.powCd-=dt*(p.spOn==='super'?3:1);if(p.powCd<=0){p.stk++;sfx.tick();p.powCd=p.stk<TUNING.stack.max?p.pcd+TUNING.stack.gap:0;if(p.stk===TUNING.stack.max)toast(tr('P%1: 5 supers! Hold super for SUPER SUPER',p.i+1),'#ffd23f');}}p.hot=Math.max(0,p.hot-dt);p.sq=p.sq>0?Math.max(0,p.sq-dt*1.4):Math.min(0,p.sq+dt*1.4);
   p.rageT=Math.max(0,p.rageT-dt);p.shieldT=Math.max(0,p.shieldT-dt);p.hugT-=dt;
-  {const rl=(p.up.regen||0)+PL('regen');if(rl&&!p.downed&&p.hp<p.maxHp&&mode==='play'&&!netGuest()){p.regT=(p.regT||0)+dt;if(p.regT>=Math.max(20,60-10*rl)){p.regT=0;p.hp++;floatHeart(p.x,2,p.z);hudKey[p.i]=null;}}else p.regT=0;}
+  {const rl=(p.up.regen||0)+PL('regen',p);if(rl&&!p.downed&&p.hp<p.maxHp&&mode==='play'&&!netGuest()){p.regT=(p.regT||0)+dt;if(p.regT>=Math.max(20,60-10*rl)){p.regT=0;p.hp++;floatHeart(p.x,2,p.z);hudKey[p.i]=null;}}else p.regT=0;}
   if(p.curse){p.curse.t-=dt;if(p.curse.t<=0){p.curse=null;hudKey[p.i]=null;}}
   p.halo.visible=p.tier>=2||p.rageT>0||p.hugT>0;
   p.light.intensity=p.hugT>0?1.25+Math.sin(time*12)*.3:.8;
@@ -2446,7 +2449,7 @@ function updatePlayer(p,dt,s){
     else{
       const mate=players.find(q=>q!==p&&!q.downed);
       if(mate&&Math.hypot(mate.x-p.x,mate.z-p.z)<R.range){
-        p.rev+=dt/(R.time*Math.pow(.88,PL('rev')));p.revBy=mate;mate.hugT=.2;
+        p.rev+=dt/(R.time*Math.pow(.88,PL('rev',p)));p.revBy=mate;mate.hugT=.2;
         p.beat-=dt;if(p.beat<=0){p.beat=lerp(.8,.24,p.rev);sfx.heart();shake=Math.max(shake,.1+.15*p.rev);vigPulse=1;rumble(mate,60,.3,.2);}
         if(Math.random()<dt*(6+10*p.rev))floatHeart(p.x+rnd(-1.2,1.2),1,p.z+rnd(-1.2,1.2));
       }else{p.rev=Math.max(0,p.rev-dt*.35);p.revBy=null;}
@@ -2475,7 +2478,7 @@ function updatePlayer(p,dt,s){
   let shotAng=aim!==null?aim:p.face;if(p.curse&&p.curse.type==='blue'&&players.length<2)shotAng+=Math.sin(time*9)*.5;
   if(s.rollP&&p.rollCd<=0&&!busy&&p.powT<=0){
     if(ml>.2){p.rdx=mx/ml;p.rdz=mz/ml;}else{p.rdx=Math.sin(p.face);p.rdz=Math.cos(p.face);}
-    p.sq=.28;p.rollT=.28;p.rollCd=1.1*(1-.08*PL('roll'))*(1-.12*(p.up.roll||0));p.rolled=true;sfx.roll();burst(p.x,.3,p.z,0xffffff,6,3,.14,.3);
+    p.sq=.28;p.rollT=.28;p.rollCd=1.1*(1-.08*PL('roll',p))*(1-.12*(p.up.roll||0));p.rolled=true;sfx.roll();burst(p.x,.3,p.z,0xffffff,6,3,.14,.3);
   }
   p.lastAng=shotAng;
   if(!netGuest()&&s.powerP&&p.stk>0&&!busy){if(p.stk>=TUNING.stack.max)p.hold=0;else pressPower(p);}
@@ -2484,7 +2487,7 @@ function updatePlayer(p,dt,s){
       if(p.hold>=TUNING.stack.hold){p.hold=-1;holdDone(p);}}
     else{p.hold=-1;if(!busy)pressPower(p);}
   }
-  let sp=p.f.speed*(1+.05*(p.tier-1))*(1+.08*p.up.spd)*(1+.03*PL('spd'))*(p.hot>0?1.12:1)*(p.rageT>0?1.25:1);
+  let sp=p.f.speed*(1+.05*(p.tier-1))*(1+.08*p.up.spd)*(1+.03*PL('spd',p))*(p.hot>0?1.12:1)*(p.rageT>0?1.25:1);
   if(p.dashT>0){
     p.dashT-=dt;p.vx=p.ddx*32;p.vz=p.ddz*32;p.inv=Math.max(p.inv,.1);
     for(const e of enemies){
@@ -2551,7 +2554,7 @@ function updatePlayer(p,dt,s){
     p.vx=lerp(p.vx,mx*sp,Math.min(1,dt*24));p.vz=lerp(p.vz,mz*sp,Math.min(1,dt*24));
     if(s.fire&&p.fireCd<=0&&p.powT<=0&&p.stormT<=0&&p.breathT<=0){
       NET.basic=p;fireBasic(p,shotAng);NET.basic=null;
-      p.fireCd=p.f.rate/((1+.08*p.up.rate)*(1+.04*PL('rate'))*(p.hot>0?1.6:1)*(p.rageT>0?2:1));
+      p.fireCd=p.f.rate/((1+.08*p.up.rate)*(1+.04*PL('rate',p))*(p.hot>0?1.6:1)*(p.rageT>0?2:1));
     }
   }
   p.x+=p.vx*dt;p.z+=p.vz*dt;pushOut(p,.85);p.moved=(p.moved||0)+Math.hypot(p.vx,p.vz)*dt;
@@ -2650,12 +2653,12 @@ function damageEnemy(e,d,owner,kx,kz,crit,ix,iz){
   if(e.dead)return;
   if(netGuest()){e.flash=.1;e.hitSq=.14;return;}
   if(owner&&owner.curse&&owner.curse.type==='green'&&!e.boss&&d<500){e.hp=Math.min(e.maxHp,e.hp+d*.5);e.flash=.1;burst(e.x,1.6,e.z,0x7bd88f,2,3,.14,.3);return;}
-  if(e.boss&&owner)d*=1+.1*PL('boss');
+  if(e.boss&&owner)d*=1+.1*PL('boss',owner);
   if(owner&&owner.up){const U=owner.up;
-    if(e.hp<e.maxHp*.3)d*=1+.12*(U.exec||0)+.05*PL('exec');
+    if(e.hp<e.maxHp*.3)d*=1+.12*(U.exec||0)+.05*PL('exec',owner);
     if(e.elite||e.kind==='big')d*=1+.15*(U.elite||0);
     if(e.boss)d*=1+.1*(U.bossc||0);
-    if(combo>=10)d*=1+(.03*(U.fury||0)+.02*PL('fury'))*Math.min(5,Math.floor(combo/10));}
+    if(combo>=10)d*=1+(.03*(U.fury||0)+.02*PL('fury',owner))*Math.min(5,Math.floor(combo/10));}
   if(e.d.shield&&e.born<=0){
     const fx=Math.sin(e.face),fz=Math.cos(e.face);
     if(kx*fx+kz*fz<0){d*=Math.min(1,.3+.25*((owner&&owner.up&&owner.up.tray)||0));crit=false;sfx.block();burst(ix===undefined?e.x:ix,1.4,iz===undefined?e.z:iz,0xffffff,4,5,.12,.25);}
@@ -3036,7 +3039,7 @@ function startWave(n){
     clearWorld();buildStage(st);
     players.forEach((p,i)=>{p.x=players.length>1?(i?4:-4):0;p.z=8;p.vx=p.vz=0;p.g.position.set(p.x,0,p.z);if(p.downed)revive(p,1);});
   }
-  waveHit=false;for(const p of players){p.lunch=PL('lunch')>0||p.up.bubble>0;const b=(p.up.stkw||0)+(Math.random()<.15*PL('stkw')?1:0);if(b){p.stk=Math.min(TUNING.stack.max,p.stk+b);hudKey[p.i]=null;}}startSpecials();gapT=0;spawnQ=composeWave(n);spawnCd=story&&n===1?3.4:1.2;wstate='fight';sfx.wave();punch=Math.max(punch,.05);flashScreen('#fff6ea');
+  waveHit=false;for(const p of players){p.lunch=PL('lunch',p)>0||p.up.bubble>0;const b=(p.up.stkw||0)+(Math.random()<.15*PL('stkw',p)?1:0);if(b){p.stk=Math.min(TUNING.stack.max,p.stk+b);hudKey[p.i]=null;}}startSpecials();gapT=0;spawnQ=composeWave(n);spawnCd=story&&n===1?3.4:1.2;wstate='fight';sfx.wave();punch=Math.max(punch,.05);flashScreen('#fff6ea');
   if(story){
     const bw=spawnQ.length&&spawnQ[0].k==='boss';
     if(n>1)banner(bw?(n===C.waves&&curCh===5?tr('FINAL BOSS!'):(n===10?tr('MINI BOSS!'):tr('BOSS WAVE!'))):tr('Wave %1',n),n===C.waves-1?tr('Next wave: the boss!'):tr(C.name));
@@ -3059,7 +3062,7 @@ function waveStep(dt){
       if(gameType==='story'&&wave>=CHAPTERS[curCh].waves){wstate='won';winGame();return;}
       wstate='inter';inter=2.4;endSpecials();
       for(const p of players)if(p.downed)revive(p,1);
-      for(const p of players)if(!p.downed&&p.hp<p.maxHp&&Math.random()<.2*PL('left')){p.hp++;floatHeart(p.x,2,p.z);toast(tr('Leftovers! P%1 got a bite back',p.i+1),'#7bd88f');}
+      for(const p of players)if(!p.downed&&p.hp<p.maxHp&&Math.random()<.2*PL('left',p)){p.hp++;floatHeart(p.x,2,p.z);toast(tr('Leftovers! P%1 got a bite back',p.i+1),'#7bd88f');}
       sfx.clear();
       if(!waveHit){const fb=Math.round((TUNING.flawlessBase+wave*TUNING.flawlessPer)*DF().coin);for(const p of players)if(!p.downed){p.coins+=fb;p.coinsEarned+=fb;}banner(tr('Wave %1 cleared! FLAWLESS',wave),tr('No bites taken: +%1 coins each',fb));award('flawless');}
       else banner(tr('Wave %1 cleared!',wave),tr('Grab your coins'));
@@ -3112,9 +3115,9 @@ function shopItem(i){return players.length>1&&UPG[i].k==='mag'?HEART_ITEM:UPG[i]
 function chPrice(){return gameType==='story'&&curCh>1?1+TUNING.chapPrice*(curCh-1):1;}
 function upCost(p,i){
   if(shopItem(i)===HEART_ITEM)return TUNING.heartGift;
-  if(UPG[i].k==='stk')return Math.round(UPG[i].base*(1+.5*(p.stkBuys||0))*(1-.05*PL('coupon')));
+  if(UPG[i].k==='stk')return Math.round(UPG[i].base*(1+.5*(p.stkBuys||0))*(1-.05*PL('coupon',p)));
   const u=UPG[i],c=u.repeat?u.base*(1+TUNING.healGrow*wave):u.base*(1+TUNING.shopGrow*p.up[u.k]);
-  return Math.max(1,Math.round(c*(1-.05*PL('coupon'))*chPrice()));
+  return Math.max(1,Math.round(c*(1-.05*PL('coupon',p))*chPrice()));
 }
 function upStat(p,u){
   const l=p.up[u.k]||0;
@@ -3144,7 +3147,7 @@ function upStat(p,u){
     case'coat':return['+'+(.3*l).toFixed(1)+'s','+'+(.3*(l+1)).toFixed(1)+'s'];
     case'exec':return['+'+12*l+'%','+'+12*(l+1)+'%'];
     case'tray':return[Math.round(30+25*l)+'%',Math.min(100,Math.round(30+25*(l+1)))+'%'];
-    case'regen':return[l?Math.max(20,60-10*(l+PL('regen')))+'s':'-',Math.max(20,60-10*(l+1+PL('regen')))+'s'];
+    case'regen':return[l?Math.max(20,60-10*(l+PL('regen',p)))+'s':'-',Math.max(20,60-10*(l+1+PL('regen',p)))+'s'];
     case'stkw':return['+'+l+'🔋','+'+(l+1)+'🔋'];
     case'elite':return['+'+15*l+'%','+'+15*(l+1)+'%'];
     case'guard':return[6*l+'%',6*(l+1)+'%'];
@@ -3379,7 +3382,10 @@ function slotMove(i,d){const s=slots[i];if(!s||s.ready||s.dev.type==='net'||s.de
 function slotConfirm(i){
   const s=slots[i];if(!s||s.dev.type==='net'||s.dev.type==='remote')return;
   if(s.ready)return;
-  if(save.un[s.fi]){s.ready=true;sfx.evolve();menuKey[i]=null;}
+  const O=ownerOf(s.who);
+  if(O.un[s.fi]){s.ready=true;sfx.evolve();menuKey[i]=null;}
+  else if(O.guest){sfx.block();toast(tr('Guests cannot buy. Pick another food or an account.'),'#ff4d6d');}
+  else if(O.a){if(O.bank>=PRICE[s.fi]&&!busy){busy=true;const fi=s.fi,a=O.a;apiT('/api/unlock',{food:fi},a.t).then(r=>{a.prof=r.profile;saveAccts();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey[0]=menuKey[1]=null;});}else sfx.block();}
   else if(save.bank>=PRICE[s.fi]){
     if(acct){if(!busy){busy=true;const fi=s.fi;api('/api/unlock',{food:fi}).then(r=>{applyProfile(r.profile);refreshLocks();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey[0]=menuKey[1]=null;});}}
     else{save.bank-=PRICE[s.fi];save.un[s.fi]=1;saveGame();refreshLocks();checkMeta();menuKey[0]=menuKey[1]=null;showReveal(s.fi);}
@@ -3400,7 +3406,7 @@ function joinSlot(i,dev){
   }
   if(hasDev(dev.id))return;
   const other=slots[1-i];
-  slots[i]={dev,fi:other?(other.fi+1)%NF:0,ready:false,auto};
+  slots[i]={dev,fi:other?(other.fi+1)%NF:0,ready:false,auto,who:i===0||!other||(other.who||'main')!=='main'?'main':'g'};
   poll(dev);sfx.pick();menuKey[0]=menuKey[1]=null;
 }
 /* a controller shows up: any auto-picked keyboard/touch player switches to it */
@@ -3423,13 +3429,15 @@ function xpBar(fi){
 function renderSlots(){
   for(let i=0;i<2;i++){
     const s=slots[i],el=$('slot'+i);
-    const key=s?[s.fi,s.ready,s.dev.id,save.un[s.fi],save.bank,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey();
+    const O=s?ownerOf(s.who):null;
+    const key=s?[s.fi,s.ready,s.dev.id,s.who,O.un[s.fi],O.bank,accts.length,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey();
     if(key===menuKey[i])continue;menuKey[i]=key;
     el.className='selcard s'+i+(s&&s.ready?' ready':'');
     el.textContent='';
     const hd=elx('div','selhd');hd.appendChild(elx('span','pbadge','P'+(i+1)));hd.appendChild(elx('span','dev',s?devLabel(s.dev):''));
     if(s){const lv=elx('button','chip','✖ '+(LANG==='ar'?'تغيير':'Change'));lv.type='button';lv.style.padding='0 10px';lv.style.fontSize='13px';lv.onclick=()=>leaveSlot(i);hd.appendChild(lv);}
     el.appendChild(hd);
+    if(s&&s.dev.type!=='net'&&s.dev.type!=='remote'){const w=elx('button','chip whochip','👤 '+O.name+' ▾');w.type='button';w.title=tr('Who is playing? (power button)');w.onclick=()=>cycleWho(i);el.appendChild(w);}
     if(!s){
       el.appendChild(elx('div','small',LANG==='ar'?'اختر طريقة اللعب:':'How will this player play?'));
       const opt=(label,dev)=>{const o=elx('button','btn small',label);o.type='button';o.style.margin='3px 0';o.style.width='100%';o.onclick=()=>joinSlot(i,dev);el.appendChild(o);};
@@ -3442,7 +3450,7 @@ function renderSlots(){
       if(i)el.appendChild(elx('div','small',LANG==='ar'?'اللاعب ٢ اختياري. الوضع المنفرد يعطيك +٢ قضمات.':'Player 2 is optional. Solo gets +2 bites.'));
       continue;
     }
-    const f=FOODS[s.fi],un=save.un[s.fi],lv=foodLevel(s.fi);
+    const f=FOODS[s.fi],un=O.un[s.fi],lv=foodLevel(s.fi);
     const nav=elx('div','selnav');
     const l=elx('button','arrow','◀');l.type='button';l.onclick=()=>slotMove(i,-1);
     const r=elx('button','arrow','▶');r.type='button';r.onclick=()=>slotMove(i,1);
@@ -3455,8 +3463,9 @@ function renderSlots(){
     const act=elx('div','selact');
     const b=elx('button','btn');b.type='button';
     if(!un){
-      if(save.bank>=PRICE[s.fi]){b.className='btn butter';b.textContent='🔓 '+tr('Unlock for %1',PRICE[s.fi]+' 🪙');}
-      else{b.className='btn dim';b.textContent='🔒 '+tr('Needs %1 (you have %2)',PRICE[s.fi]+' 🪙',save.bank);}
+      if(O.guest){b.className='btn dim';b.textContent='🔒 '+tr('LOCKED');}
+      else if(O.bank>=PRICE[s.fi]){b.className='btn butter';b.textContent='🔓 '+tr('Unlock for %1',PRICE[s.fi]+' 🪙');}
+      else{b.className='btn dim';b.textContent='🔒 '+tr('Needs %1 (you have %2)',PRICE[s.fi]+' 🪙',O.bank);}
       b.onclick=()=>slotConfirm(i);
     }else if(s.ready){b.className='btn mint';b.textContent='✔ '+tr('Ready! (tap to change)');b.onclick=()=>slotUndo(i);}
     else{b.className='btn pink';b.textContent=tr('Lock in');b.onclick=()=>slotConfirm(i);}
@@ -3475,6 +3484,7 @@ function menuStep(dt){
       if(p.leftP)slotMove(i,-1);
       if(p.rightP)slotMove(i,1);
       if(p.confirmP)slotConfirm(i);
+      if(p.powerP)cycleWho(i);
     }else if(p.powerP)slotUndo(i);
     if(p.startP)reqStart=true;if(p.backP){toTitle();return;}
     if(p.upP||p.downP){const i0=DIFFS.findIndex(x=>x[0]===save.diff);setDiff(DIFFS[(i0+(p.downP?1:2))%3][0]);}
@@ -3487,7 +3497,7 @@ function menuStep(dt){
     r.visible=show;
     if(show){
       const g=getSel(i,s.fi);g.visible=true;g.position.x=slotX(i);g.rotation.y+=dt*(s.ready?3:1.1);
-      g.scale.setScalar(save.un[s.fi]?2:1.6);
+      g.scale.setScalar(ownerOf(s.who).un[s.fi]?2:1.6);
       g.position.y=s.ready?Math.abs(Math.sin(time*7))*.5:0;
       r.position.set(slotX(i),.12,3);r.scale.setScalar(1.7);r.rotation.z+=dt*(s.ready?4:1.2);
     }
@@ -3720,7 +3730,7 @@ function startChapter(ch){
   clearWorld();clearTwist();buildStage(C.stage);introT=0;introBoss=null;
   players.forEach((p,i)=>{
     p.x=players.length>1?(i?4:-4):0;p.z=8;p.vx=p.vz=0;p.g.position.set(p.x,0,p.z);p.g.visible=true;
-    if(p.downed)revive(p,p.maxHp);p.hp=p.maxHp;p.coinsEarned=0;p.lives=PL('life');p.curse=null;p.shieldT=0;p.autoRev=0;p.moved=0;p.rolled=false;p.usedPow=false;
+    if(p.downed)revive(p,p.maxHp);p.hp=p.maxHp;p.coinsEarned=0;p.lives=PL('life',p);p.curse=null;p.shieldT=0;p.autoRev=0;p.moved=0;p.rolled=false;p.usedPow=false;
   });
   chBites=0;chDowns=0;tutStep=0;
   chSnap=players.map(p=>({up:Object.assign({},p.up),coins:p.coins,kills:p.kills,tier:p.tier}));
@@ -3775,7 +3785,12 @@ function refreshOverText(){
   bpRef.textContent=runErr?tr('Could not save to the server: %1',runErr):(runSaved?tr('+%1 coins added to your bank (total %2). Best wave: %3. Wins: %4',runGain,save.bank,best,save.wins):tr('Saving your progress...'));
 }
 function bankRun(win){
-  const mine=NET.on?players.filter(p=>p.dev.type!=='net'&&p.dev.type!=='remote'):players;
+  const local=NET.on?players.filter(p=>p.dev.type!=='net'&&p.dev.type!=='remote'):players;
+  const mine=local.filter(p=>!p.who||p.who==='main');
+  const story0=gameType==='story';
+  for(const a of accts){const ps=local.filter(p=>p.who===a.u);if(!ps.length||(acct&&a.u===acct.username))continue;
+    const b={mode:gameType,won:!!win,wave,chapter:story0?curCh:0,coins:ps.reduce((x,p)=>x+p.coinsEarned,0),kills:ps.reduce((x,p)=>x+p.kills,0),foods:ps.map(p=>p.fi),secs:Math.round((performance.now()-runStart)/1000)};
+    apiT('/api/run',b,a.t).then(r=>{a.prof=r.profile;saveAccts();toast(tr('%1 banked %2 coins',a.u,r.gain),'#ffd23f');}).catch(e=>toast(a.u+': '+e.message,'#ff4d6d'));}
   let g=0,kills=0;for(const p of mine){g+=p.coinsEarned;kills+=p.kills;}
   const story=gameType==='story',prog=story&&curCh>=1?(curCh-1)*20+wave:(story?0:wave),bonus=win&&story&&curCh>=1?200:0;
   g+=bonus;
@@ -3818,9 +3833,29 @@ function toTitle(){if(window.__demUpd){location.reload();return;}mode='title';$(
 const API=(location.hostname.endsWith('github.io')||location.protocol==='file:')?'https://dont-eat-me.onrender.com':'';
 let token=null,acct=null;
 try{token=localStorage.getItem('dem-token');}catch(e){}
-async function api(path,body){
-  const o={method:body?'POST':'GET',headers:{'Content-Type':'application/json'}};
-  if(token)o.headers.Authorization='Bearer '+token;
+/* ---------- several accounts on one device ---------- */
+let accts=[],addMode=false;try{accts=JSON.parse(localStorage.getItem('dem-accts')||'[]')||[];}catch(e){accts=[];}
+function saveAccts(){try{localStorage.setItem('dem-accts',JSON.stringify(accts));}catch(e){}}
+function rememberMain(){if(!acct||!token)return;const i=accts.findIndex(a=>a.u===acct.username),r={u:acct.username,t:token,prof:acct};if(i<0)accts.push(r);else accts[i]=r;saveAccts();}
+function others(){return accts.filter(a=>!acct||a.u!==acct.username);}
+function whoList(){return['main'].concat(others().map(a=>a.u),['g']);}
+function ownerOf(who){
+  if(!who||who==='main')return{name:acct?acct.username:tr('Guest'),un:save.un,perm:save.perm,bank:save.bank,main:true};
+  if(who==='g')return{name:tr('Guest (no save)'),un:save.un,perm:{},bank:0,guest:true};
+  const a=accts.find(x=>x.u===who);if(!a)return ownerOf('main');
+  return{name:a.u,un:a.prof.un,perm:a.prof.perm||{},bank:a.prof.bank,a};
+}
+function slotPerm(i){const s0=slots[i];return s0?ownerOf(s0.who).perm:save.perm;}
+function cycleWho(i){
+  const s0=slots[i];if(!s0||s0.ready||s0.dev.type==='net'||s0.dev.type==='remote')return;
+  const L=whoList(),o=slots[1-i];let k=L.indexOf(s0.who||'main');
+  for(let n=0;n<L.length;n++){k=(k+1)%L.length;if(L[k]==='g'||!o||(o.who||'main')!==L[k])break;}
+  s0.who=L[k];sfx.pick();menuKey[0]=menuKey[1]=null;
+}
+function apiT(path,body,tok){return api(path,body,tok);}
+async function api(path,body,tok){
+  const o={method:body?'POST':'GET',headers:{'Content-Type':'application/json'}},tk=tok||token;
+  if(tk)o.headers.Authorization='Bearer '+tk;
   if(body)o.body=JSON.stringify(body);
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),70000);o.signal=ctl.signal;
   try{
@@ -3830,7 +3865,7 @@ async function api(path,body){
   }finally{clearTimeout(t);}
 }
 function applyProfile(p){
-  acct=p;try{localStorage.setItem('dem-prof',JSON.stringify(p));}catch(e){}save.bank=p.bank;save.chap=p.chap||0;save.un=p.un.slice();for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;save.perm=Object.assign({},p.perm);
+  acct=p;setTimeout(rememberMain,0);try{localStorage.setItem('dem-prof',JSON.stringify(p));}catch(e){}save.bank=p.bank;save.chap=p.chap||0;save.un=p.un.slice();for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;save.perm=Object.assign({},p.perm);
   save.xp=p.xp||{};save.best=p.best;save.wins=p.wins;best=p.best;
   save.ach={};(p.ach||[]).forEach(i=>{save.ach[i]=1;});
   try{const st=JSON.parse(localStorage.getItem('dem-settings')||'null');if(st){save.vol=st.vol;save.shake=st.shake;if(st.music!==undefined)save.music=st.music;if(st.diff&&TUNING.diff[st.diff])save.diff=st.diff;if(st.gfx)save.gfx=st.gfx;if(st.nums!==undefined)save.nums=st.nums;}}catch(e){}
@@ -3866,7 +3901,7 @@ const PERM_INFO=[
 ];
 const PERM_CATS=['Attack','Defense','Money','Team & tricks'],CATCOL=['#ffb3d1','#b6f2df','#ffe27a','#cfe0ff'];
 const PERM_TOTAL=PERM_INFO.reduce((a,u)=>a+u.max,0);
-const PL=k=>save.perm[k]||0;
+const PL=(k,p)=>((p&&p.perm)||save.perm)[k]||0;
 function permPrice(u){const lv=PL(u.k);return acct&&acct.costs&&acct.costs[u.k]!==undefined?acct.costs[u.k]:Math.round(u.b*(1+.6*lv));}
 function permOwned(){return PERM_INFO.reduce((a,u)=>a+Math.min(u.max,PL(u.k)),0);}
 const DIFFS=[['easy','🙂','Easy'],['normal','😋','Normal'],['hard','😈','Hard']];
@@ -3940,7 +3975,7 @@ function loginPadStep(){
   const lp=$('loginPad');if(lp.hidden===!!pads.length)lp.hidden=!pads.length;
   if(!pads.length)return;
   const t=LANG==='ar'?'🎮 اضغط A للعب كضيف':'🎮 Press A to play as guest';if(lp.textContent!==t)lp.textContent=t;
-  for(const g of pads){const d=devFor('pad'+g.index,'pad',g.index),s=poll(d);if(s.confirmP||s.startP){ensureAudio();acct=null;enterTitle();return;}}
+  for(const g of pads){const d=devFor('pad'+g.index,'pad',g.index),s=poll(d);if(s.confirmP||s.startP){ensureAudio();if(addMode){addMode=false;enterTitle();return;}acct=null;enterTitle();return;}}
 }
 function setLoginBusy(b){$('lbtn').disabled=$('rbtn').disabled=b;}
 async function doAuth(kind){
@@ -3949,6 +3984,7 @@ async function doAuth(kind){
   setLoginBusy(true);
   try{
     const r=await api('/api/'+kind,{username:u,password:p});
+    if(addMode){addMode=false;const i=accts.findIndex(a=>a.u===r.profile.username),rec={u:r.profile.username,t:r.token,prof:r.profile};if(i<0)accts.push(rec);else accts[i]=rec;saveAccts();$('lp').value='';$('lu').value='';enterTitle();tView='prof';tKey='';toast(tr('%1 added to this device',r.profile.username),'#b6f2df');setLoginBusy(false);return;}
     token=r.token;try{localStorage.setItem('dem-token',token);}catch(e){}
     applyProfile(r.profile);$('lp').value='';enterTitle();
   }catch(e){$('lmsg').textContent=e.name==='AbortError'?tr('The server did not answer. Try again, or play as guest.'):(e.message==='Failed to fetch'?tr('Cannot reach the server. Check your internet, or play as guest.'):e.message);}
@@ -3964,7 +4000,7 @@ function bootLogin(){
   let cached=null;try{cached=JSON.parse(localStorage.getItem('dem-prof')||'null');}catch(e){}
   $('lform').addEventListener('submit',e=>{e.preventDefault();doAuth('login');});
   $('rbtn').onclick=()=>doAuth('register');
-  $('gbtn').onclick=()=>{acct=null;enterTitle();};
+  $('gbtn').onclick=()=>{if(addMode){addMode=false;enterTitle();tView='prof';tKey='';return;}acct=null;enterTitle();};
   $('skipBtn').onclick=()=>{acct=null;enterTitle();};
   if(token&&cached&&cached.un){
     // open right away with the last saved profile, refresh it when the server wakes up
@@ -4205,7 +4241,14 @@ function renderTitle(){
       const c=elx('div','fcard'+(save.un[i]?'':' lock'));c.appendChild(elx('div','e',FOOD_EMO[i]));c.appendChild(elx('b','',tr(FOODS[i].name)));
       c.appendChild(elx('small','',save.un[i]?tr('Lv %1',foodLevel(i)):'🔒 '+PRICE[i]));if(save.un[i])c.appendChild(xpBar(i));g.appendChild(c);
     }
-    el.appendChild(g);back(true);
+    el.appendChild(g);
+    el.appendChild(elx('h3','pdev','👥 '+tr('Players on this device')));
+    const pl=elx('div','pdevl');
+    others().forEach(a=>{const r=elx('div','pdevr');r.appendChild(elx('span','',('👤 '+a.u+'  ·  🪙 '+fmt(a.prof.bank||0))));
+      if(acct||true){const m=elx('button','chip',tr('Make main'));m.type='button';m.onclick=()=>{const cur=acct&&token?{u:acct.username,t:token,prof:acct}:null;token=a.t;try{localStorage.setItem('dem-token',token);}catch(e){}applyProfile(a.prof);api('/api/me').then(r2=>applyProfile(r2.profile)).catch(()=>{});if(cur)rememberMain();tKey='';};r.appendChild(m);}
+      const x=elx('button','chip','✖');x.type='button';x.onclick=()=>{accts=accts.filter(b=>b!==a);saveAccts();tKey='';};r.appendChild(x);pl.appendChild(r);});
+    const ad=elx('button','btn mint small','➕ '+tr('Add another account'));ad.type='button';ad.onclick=()=>{addMode=true;showLogin();$('lmsg').textContent=tr('Log in the second player. Press guest to cancel.');};pl.appendChild(ad);
+    el.appendChild(pl);back(true);
   }else if(tView==='ach'){
     head('🏅 '+tr('Achievements'));
     line(tr('Badges: %1 / %2',Object.keys(save.ach).length,ACH.length));
@@ -4275,7 +4318,7 @@ function startGame(){
   clearWorld();for(const p of players)scene.remove(p.g);players=[];
   hudEls.forEach(h=>{h.hidden=true;});hudKey[0]=hudKey[1]=null;
   slots.forEach((s,i)=>{if(s)players.push(makePlayer(i,s.fi,s.dev));});
-  players.forEach(p=>{p.hp=p.maxHp;p.coins=20*PL('start');});
+  players.forEach(p=>{p.hp=p.maxHp;p.coins=20*PL('start',p);});
   runStart=performance.now();
   if(players.length===1){const s=players[0];s.x=0;s.solo=true;recalc(s);s.hp=s.maxHp;}
   won=false;wave=0;overT=0;camTarget.set(0,0,0);chDowns=0;
