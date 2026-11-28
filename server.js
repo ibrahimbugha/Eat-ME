@@ -8,14 +8,16 @@ const zlib = require('zlib');
 /* ---------- game economy rules (the server is the boss) ---------- */
 // 25 foods: the 12 originals + falafel, shawarma, banana, pineapple, grapes, coconut, popcorn, fries, pretzel, chips, soda, milkshake, broccoli
 const FOOD_PRICE = [0, 0, 0, 0, 500, 600, 650, 800, 900, 1050, 1250, 1450, 1650, 1950, 2250, 2600, 3000, 3500, 4050, 4750, 5500, 6400, 7400, 8600, 10000];
-// 20 permanent upgrades (same list as PERM_INFO in public/index.html)
+// 25 permanent upgrades (same list as PERM_INFO in public/index.html)
 const PERMS = {
   dmg: { base: 150, max: 10 }, rate: { base: 160, max: 6 }, crit: { base: 140, max: 8 }, critd: { base: 170, max: 5 },
   cd: { base: 150, max: 10 }, boss: { base: 160, max: 5 }, big: { base: 130, max: 5 },
   hp: { base: 200, max: 3 }, inv: { base: 150, max: 4 }, roll: { base: 110, max: 5 }, lunch: { base: 700, max: 1 },
   left: { base: 140, max: 5 }, life: { base: 1200, max: 1 },
   coin: { base: 150, max: 10 }, start: { base: 120, max: 5 }, mag: { base: 90, max: 5 }, coupon: { base: 130, max: 5 },
-  spd: { base: 140, max: 5 }, drop: { base: 120, max: 5 }, rev: { base: 100, max: 5 }
+  spd: { base: 140, max: 5 }, drop: { base: 120, max: 5 }, rev: { base: 100, max: 5 },
+  // unlocked by finishing a chapter (ch)
+  exec: { base: 220, max: 5, ch: 1 }, stkw: { base: 260, max: 4, ch: 2 }, regen: { base: 320, max: 3, ch: 3 }, guard: { base: 300, max: 5, ch: 4 }, fury: { base: 350, max: 5, ch: 5 }
 };
 // beating a chapter unlocks a food for free (Frank, Tito, Coco, Eggbert, Cleo)
 const CH_FOOD = [null, 4, 5, 6, 7, 8];
@@ -198,6 +200,7 @@ app.post('/api/perm', auth(async (req, res, id) => {
   const r = await store.mutate(id, u => {
     const d = u.data, lvl = d.perm[k] || 0;
     if (lvl >= PERMS[k].max) return { err: 'Already maxed' };
+    if (PERMS[k].ch && (d.chap || 0) < PERMS[k].ch) return { err: 'Beat chapter ' + PERMS[k].ch + ' first' };
     const c = permCost(k, lvl);
     if (d.bank < c) return { err: 'Not enough coins' };
     d.bank -= c; d.perm[k] = lvl + 1; return {};
