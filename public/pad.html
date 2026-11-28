@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ff6fa5">
+<title>Don't Eat Me! - phone controller</title>
+<style>
+:root{--cocoa:#4a2a3a;--cream:#fff7e8;--pink:#ff6fa5;--mint:#46cfa8;--butter:#ffd23f;--berry:#e0457b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:repeating-linear-gradient(45deg,#ffe1ec 0 22px,#fff2f7 22px 44px);font-family:system-ui,sans-serif;color:var(--cocoa)}
+#join{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+h1{margin:0;font-size:30px;color:var(--berry);-webkit-text-stroke:1px var(--cocoa)}
+input{font:800 26px system-ui;text-align:center;width:min(280px,80vw);padding:8px;border:4px solid var(--cocoa);border-radius:16px;background:var(--cream);text-transform:uppercase;touch-action:auto;user-select:text;-webkit-user-select:text}
+#name{font-size:18px;text-transform:none}
+button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;background:var(--pink);color:#fff;padding:10px 26px;box-shadow:0 5px 0 var(--cocoa)}
+#msg{min-height:22px;font-weight:700}
+#pad{position:fixed;inset:0;display:none}
+#stick{position:absolute;left:0;top:0;width:50%;height:100%}
+#base{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:5px solid var(--cocoa);background:rgba(255,255,255,.55);left:25%;top:60%;pointer-events:none}
+#knob{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--butter);border:5px solid var(--cocoa);left:50%;top:50%}
+.b{position:absolute;border-radius:50%;border:5px solid var(--cocoa);display:grid;place-items:center;font:900 16px system-ui;color:#fff;box-shadow:0 6px 0 var(--cocoa);text-align:center;line-height:1.1}
+.b.on{transform:translateY(4px);box-shadow:0 2px 0 var(--cocoa);filter:brightness(1.15)}
+#fire{right:9vw;bottom:14vh;width:28vmin;height:28vmin;background:var(--pink);font-size:20px}
+#roll{right:calc(9vw + 30vmin);bottom:8vh;width:18vmin;height:18vmin;background:var(--mint)}
+#power{right:12vw;bottom:calc(14vh + 31vmin);width:20vmin;height:20vmin;background:#9b6bdf}
+#start{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:14px;padding:4px 14px;border-radius:999px;background:var(--cream);color:var(--cocoa)}
+#who{position:absolute;top:12px;left:12px;font:800 15px system-ui;background:var(--cream);border:3px solid var(--cocoa);border-radius:999px;padding:3px 12px}
+#rot{display:none;position:fixed;inset:0;background:var(--cream);align-items:center;justify-content:center;font:800 22px system-ui;text-align:center;padding:20px}
+@media (orientation:portrait){#pad.live~#rot{display:flex}}
+</style></head><body>
+<div id="join">
+  <h1>📱 Don't Eat Me!</h1>
+  <div>Use your phone as a controller</div>
+  <input id="code" maxlength="4" placeholder="CODE" autocomplete="off">
+  <input id="name" maxlength="12" placeholder="Your name">
+  <button id="go">Join</button>
+  <div id="msg"></div>
+</div>
+<div id="pad">
+  <div id="who"></div>
+  <button id="start">⏸ Start</button>
+  <div id="stick"><div id="base"><div id="knob"></div></div></div>
+  <div class="b" id="power">⚡<br>POWER</div>
+  <div class="b" id="roll">🌀<br>ROLL</div>
+  <div class="b" id="fire">🔥<br>FIRE</div>
+</div>
+<div id="rot">🔄 Turn your phone sideways</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const st={mx:0,mz:0,fire:0,roll:0,power:0,start:0};
+let ws=null,code='',lastSent='',lastT=0,pid=-1,alive=false;
+const q=new URLSearchParams(location.search);
+if(q.get('c'))$('code').value=q.get('c').toUpperCase();
+try{$('name').value=localStorage.getItem('dem-padname')||'';}catch(e){}
+function msg(t){$('msg').textContent=t;}
+function connect(){
+  code=$('code').value.trim().toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+  const name=($('name').value.trim()||'Phone').slice(0,12);
+  try{localStorage.setItem('dem-padname',name);}catch(e){}
+  if(code.length!==4){msg('Type the 4-letter code from the big screen');return;}
+  msg('Connecting...');
+  ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');
+  ws.onopen=()=>ws.send(JSON.stringify({t:'padjoin',code,name}));
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
+    if(m.t==='padok'){pid=m.id;alive=true;$('join').style.display='none';$('pad').style.display='block';$('pad').classList.add('live');$('who').textContent='📱 '+name;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(x){}}
+    else if(m.t==='pv'){if(navigator.vibrate)navigator.vibrate(m.ms||90);}
+    else if(m.t==='padlabel'){$('who').textContent='📱 '+m.txt;}
+    else if(m.t==='err'||m.t==='padgone'){alive=false;msg(m.e||'The game closed');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}
+  };
+  ws.onclose=()=>{if(alive){alive=false;msg('Lost connection. Tap Join again.');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}};
+}
+$('go').onclick=connect;
+$('code').onkeydown=e=>{if(e.key==='Enter')connect();};
+function send(force){
+  if(!ws||ws.readyState!==1||!alive)return;
+  const s=[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start].join(',');
+  const now=performance.now();
+  if(s===lastSent&&!force&&now-lastT<250)return;
+  if(now-lastT<33&&!force)return;
+  lastSent=s;lastT=now;ws.send('{"t":"pi","s":['+s+']}');
+}
+setInterval(()=>send(false),34);
+/* joystick */
+let sid=null,ox=0,oy=0;const R=65;
+const base=$('base'),knob=$('knob');
+$('stick').addEventListener('pointerdown',e=>{sid=e.pointerId;ox=e.clientX;oy=e.clientY;base.style.left=ox+'px';base.style.top=oy+'px';$('stick').setPointerCapture(sid);mv(e);});
+$('stick').addEventListener('pointermove',e=>{if(e.pointerId===sid)mv(e);});
+const up=e=>{if(e.pointerId!==sid)return;sid=null;st.mx=st.mz=0;knob.style.left='50%';knob.style.top='50%';send(true);};
+$('stick').addEventListener('pointerup',up);$('stick').addEventListener('pointercancel',up);
+function mv(e){let dx=e.clientX-ox,dy=e.clientY-oy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}st.mx=dx/R;st.mz=dy/R;knob.style.left=(50+dx/1.5)+'%';knob.style.top=(50+dy/1.5)+'%';send(false);}
+/* buttons */
+for(const [id,k] of [['fire','fire'],['roll','roll'],['power','power'],['start','start']]){
+  const el=$(id);
+  const on=e=>{e.preventDefault();st[k]=1;el.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);send(true);};
+  const off=e=>{e.preventDefault();st[k]=0;el.classList.remove('on');send(true);};
+  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);
+}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+</script>
+</body></html>

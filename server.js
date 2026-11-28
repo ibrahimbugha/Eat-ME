@@ -277,12 +277,36 @@ function leaveRoom(c, why) {
   if (o) wsSend(o, J({ t: 'peer', on: 0, why: why || '' }));
   if (!r.h && !r.g) { clearTimeout(r.timer); r.timer = setTimeout(() => { const x = rooms.get(r.code); if (x && !x.h && !x.g) rooms.delete(r.code); }, 90000); }
 }
+/* phones as controllers: the big screen opens a pad room, phones join with its code and send their buttons */
+const padRooms = new Map();
+function padLeave(c) {
+  if (c.padHost) { const r = padRooms.get(c.padHost); if (r && r.h === c) { for (const ph of r.pads.values()) { wsSend(ph, J({ t: 'padgone', e: 'The game closed' })); ph.pad = null; } padRooms.delete(c.padHost); } c.padHost = null; }
+  if (c.pad) { const r = padRooms.get(c.pad); if (r) { r.pads.delete(c.pid); if (r.h) wsSend(r.h, J({ t: 'padout', id: c.pid })); } c.pad = null; }
+}
 function onMsg(c, str) {
   // rate limit: 90 messages a second is plenty for a game
   const now = Date.now(); if (now - c.win > 1000) { c.win = now; c.n = 0; } if (++c.n > 90) return;
   if (str.startsWith('{"t":"m"')) { const o = otherOf(c); if (o) wsSend(o, str); return; }
+  if (str.startsWith('{"t":"pi"')) { const r = c.pad && padRooms.get(c.pad); if (r && r.h && str.length < 120) wsSend(r.h, '{"t":"pi","id":' + c.pid + str.slice(9)); return; }
   let m; try { m = JSON.parse(str); } catch (e) { return; }
   if (m.t === 'ping') return wsSend(c, J({ t: 'pong', n: m.n }));
+  if (m.t === 'padhost') {
+    padLeave(c); if (padRooms.size > 2000) return wsSend(c, J({ t: 'err', e: 'Server is full' }));
+    let code = null; for (let t = 0; t < 50 && !code; t++) { let k = ''; for (let i = 0; i < 4; i++) k += CODE_ABC[crypto.randomInt(CODE_ABC.length)]; if (!padRooms.has(k) && !rooms.has(k)) code = k; }
+    if (!code) return wsSend(c, J({ t: 'err', e: 'Try again' }));
+    padRooms.set(code, { h: c, pads: new Map(), n: 0 }); c.padHost = code;
+    return wsSend(c, J({ t: 'padroom', code }));
+  }
+  if (m.t === 'padjoin') {
+    const code = String(m.code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), r = padRooms.get(code);
+    if (!r || !r.h) return wsSend(c, J({ t: 'err', e: 'No game with that code' }));
+    if (r.pads.size >= 4) return wsSend(c, J({ t: 'err', e: 'That game already has 4 phones' }));
+    padLeave(c); const id = ++r.n; r.pads.set(id, c); c.pad = code; c.pid = id;
+    const name = String(m.name || 'Phone').replace(/[<>]/g, '').slice(0, 12);
+    wsSend(c, J({ t: 'padok', id }));
+    return wsSend(r.h, J({ t: 'padin', id, name }));
+  }
+  if (m.t === 'pv' || m.t === 'padlabel') { const r = c.padHost && padRooms.get(c.padHost), ph = r && r.pads.get(+m.id); if (ph) wsSend(ph, J(m)); return; }
   if (m.t === 'host') {
     if (rooms.size > 2000) return wsSend(c, J({ t: 'err', e: 'Server is full, try again later' }));
     leaveRoom(c); const code = newCode(); if (!code) return wsSend(c, J({ t: 'err', e: 'Try again' }));
@@ -346,7 +370,7 @@ function attachSockets(server) {
     const c = { socket, buf: Buffer.alloc(0), frag: [], room: null, role: null, alive: true, closed: false, win: 0, n: 0 };
     conns.add(c);
     socket.on('data', d => onData(c, d));
-    const gone = () => { if (c.closed) return; c.closed = true; conns.delete(c); leaveRoom(c, 'lost'); };
+    const gone = () => { if (c.closed) return; c.closed = true; conns.delete(c); leaveRoom(c, 'lost'); padLeave(c); };
     socket.on('close', gone); socket.on('error', gone);
   });
   // keep connections (and the free server) awake, drop dead ones
