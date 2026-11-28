@@ -168,7 +168,8 @@ app.post('/api/run', limit(20, 60000), auth(async (req, res, id) => {
     let food = -1;
     const chapWon = won && chapter >= 1 && chapter <= (d.chap || 0) + 1;
     if (chapWon) { d.chap = Math.max(d.chap || 0, chapter); const f = CH_FOOD[chapter]; if (!d.un[f]) { d.un[f] = 1; food = f; } }
-    const gain = Math.max(0, Math.min(Math.floor(+b.coins || 0), wave * 210 + 300, secs * 15 + 100)) + (chapWon ? 200 : 0);
+    const chalWon = b.mode === 'challenge' && !!b.won && secs >= 60;
+    const gain = Math.max(0, Math.min(Math.floor(+b.coins || 0), wave * 210 + 300 + (chalWon ? 1200 : 0), secs * 15 + 100 + (chalWon ? 600 : 0))) + (chapWon ? 200 : 0);
     d.bank += gain; d.lastRun = now;
     const xp = Math.min(400, kills + wave * 5);
     for (const fi of foods) { if (!d.un[fi]) continue; const key = String(fi); d.xp[key] = (d.xp[key] || 0) + xp; }
@@ -223,7 +224,7 @@ app.post('/api/daily', auth(async (req, res, id) => {
   res.json({ reward: r.out.reward, streak: r.out.streak, profile: profile(r.user) });
 }));
 
-const ACH_IDS = ['first_win', 'flawless', 'boss', 'combo20', 'coop', 'rich', 'half', 'all', 'lvl5', 'wave10', 'tasty', 'daily', 'tut', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'stars3'];
+const ACH_IDS = ['first_win', 'flawless', 'boss', 'combo20', 'coop', 'rich', 'half', 'all', 'lvl5', 'wave10', 'tasty', 'daily', 'tut', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'stars3', 'chal_jungle', 'chal_sea'];
 app.post('/api/ach', limit(30, 60000), auth(async (req, res, id) => {
   const ids = Array.isArray((req.body || {}).ids) ? req.body.ids.filter(i => ACH_IDS.includes(i)).slice(0, 20) : [];
   const r = await store.mutate(id, u => { const d = u.data; d.ach = [...new Set([...(d.ach || []), ...ids])]; return {}; });
