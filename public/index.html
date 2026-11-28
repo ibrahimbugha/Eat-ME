@@ -278,6 +278,17 @@ button.chip:hover{transform:translateY(-2px)}
 .rdy{margin-top:8px;width:100%}
 /* ---------- pause / over ---------- */
 #pause,#over{background:rgba(255,200,225,.72);backdrop-filter:blur(3px)}
+#eintro{background:rgba(42,20,36,.78);backdrop-filter:blur(4px);z-index:30;cursor:pointer}
+.eiwrap{text-align:center;max-width:1000px;width:100%}
+#eiTitle{margin:0 0 12px;font:800 clamp(26px,5vw,44px) var(--display);color:var(--butter);-webkit-text-stroke:8px var(--cocoa);paint-order:stroke fill}
+.eicards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.eicard{background:var(--cream);border:5px solid var(--cocoa);border-radius:24px;box-shadow:0 7px 0 var(--cocoa);padding:8px 12px 12px;width:min(290px,44vw);animation:eipop .45s cubic-bezier(.3,1.6,.5,1) both}
+.eicard canvas{width:100%;height:auto;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle,#fff6e0 0 45%,#ffd9e6 100%)}
+.eicard b{display:block;font:800 22px var(--display);color:var(--berry)}
+.eicard p{margin:6px 0 0;font:700 13.5px/1.3 var(--body);color:var(--cocoa);text-align:start}
+.eicard p span{font-weight:800}
+.eiskip{margin:14px 0 0;color:var(--cream);font:800 16px var(--body);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes eipop{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 #pause .btn,#over .btn{margin:6px 4px 0}
 #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
 #confetti i{position:absolute;top:-24px;border-radius:3px;animation:fall linear forwards}
@@ -511,6 +522,9 @@ html[dir=rtl] #center{direction:rtl}
   <div class="shoptop"><h2 id="shoph"></h2><p id="shopp"></p></div>
   <div class="shopgrid"><div class="sp s0" id="sp0"></div><div class="sp s1" id="sp1"></div></div>
 </div>
+<div id="eintro" class="overlay" hidden>
+  <div class="eiwrap"><h2 id="eiTitle"></h2><div class="eicards" id="eiCards"></div><p class="eiskip" id="eiSkip"></p></div>
+</div>
 <div id="pause" class="overlay" hidden>
   <div class="card"><div class="bigemo">&#9208;&#65039;</div><h2 data-i18n="Paused"></h2><p data-i18n="Press START (or P) to keep fighting."></p>
     <button type="button" class="btn pink" id="resumeBtn" data-i18n="Resume"></button><button type="button" class="btn mint" id="musBtn"></button><button type="button" class="btn" id="quitBtn" data-i18n="Quit to menu"></button><div class="padhint" id="pauseHint"></div></div>
@@ -624,7 +638,7 @@ const AR={
 'Unlock for %1':'افتح مقابل %1','Needs %1 (you have %2)':'يحتاج %1 (لديك %2)','Lock in':'تأكيد','Ready! (tap to change)':'جاهز! (المس للتغيير)',
 'Start!':'ابدأ!','Pick your food first':'اختر طعامك أولاً','Start SOLO (+2 bites)':'ابدأ منفرداً (+٢ قضمات)','Waiting for everyone':'ننتظر الجميع',
 'Controller':'ذراع','Keyboard':'لوحة مفاتيح','Touch':'لمس',
-'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
+'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','New hungry people!':'جائعون جدد!','△ / Y / Enter / tap to start':'△ / Y / Enter / المس للبدء','Hungry Dog':'الكلب الجائع','Very fast. Runs straight at you.':'سريع جداً. يركض نحوك مباشرة.','Roll to the side at the last moment.':'تدحرج جانباً في آخر لحظة.','Big Eater':'الأكول الضخم','Slow but has lots of health.':'بطيء لكن صحته كثيرة.','Keep running and shoot from far away.':'استمر بالركض واضرب من بعيد.','Food Critic':'ناقد الطعام','Stays back and throws food at you.':'يبقى بعيداً ويرمي عليك الطعام.','Rush him. He is weak up close.':'اهجم عليه. هو ضعيف من قريب.','Tray Guard':'حارس الصينية','His tray blocks shots from the front.':'صينيته تصد الضربات من الأمام.','Go around him and hit his back.':'دُر حوله واضرب ظهره.','Magic Waiter':'النادل الساحر','Casts red, green or blue magic on you.':'يلقي عليك سحراً أحمر أو أخضر أو أزرق.','Dodge the glowing orb and hit him first.':'تفادَ الكرة المضيئة واضربه أولاً.','Party Popper':'المفرقع','Runs at you and explodes.':'يركض نحوك وينفجر.','Shoot him early or roll away.':'اضربه مبكراً أو تدحرج بعيداً.','Nurse':'الممرضة','Heals the other hungry people.':'تعالج الجائعين الآخرين.','Kill her first!':'تخلّص منها أولاً!','Blinker':'المتنقّل','Teleports next to you.':'ينتقل فجأة بجانبك.','Stay moving and watch for the flash.':'ابقَ متحركاً وانتبه للوميض.','Party Host':'مضيف الحفلة','Calls more hungry kids.':'ينادي المزيد من الأطفال الجائعين.','Focus him before the crowd grows.':'ركّز عليه قبل أن يكبر الحشد.','Coin Thief':'سارق العملات','Steals your coins and runs.':'يسرق عملاتك ويهرب.','Catch him to get your coins back.':'امسكه لتستعيد عملاتك.','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
 'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','📌 always here · 3 new picks every shop · A buys · B ready · %1s':'📌 موجود دائماً · ٣ خيارات جديدة كل متجر · A للشراء · B جاهز · %1ث','READY! (tap to undo)':'جاهز! (المس للتراجع)',
 'Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.':'الأسهم تختار، A تشتري، اختر جاهز (أو اضغط B) عند الانتهاء. الموجة التالية بعد %1ث أو عندما يجهز الجميع.',
 'You saved the food!':'لقد أنقذت الطعام!','You got eaten!':'لقد تم أكلك!','The Grand Chef is beaten. The restaurant is closed for good... until tomorrow.':'هُزم الشيف الأعظم. أُغلق المطعم للأبد... حتى الغد.',
@@ -3554,6 +3568,60 @@ function updateTwist(dt){
   if(twist.rushT>0)twist.rushT-=dt;
 }
 /* ----- start, continue, retry ----- */
+/* ---------- new enemies screen: shows the new hungry people at the start of every chapter ---------- */
+const ENEMY_INFO={
+  dog:{n:'Hungry Dog',d:'Very fast. Runs straight at you.',b:'Roll to the side at the last moment.'},
+  big:{n:'Big Eater',d:'Slow but has lots of health.',b:'Keep running and shoot from far away.'},
+  critic:{n:'Food Critic',d:'Stays back and throws food at you.',b:'Rush him. He is weak up close.'},
+  shield:{n:'Tray Guard',d:'His tray blocks shots from the front.',b:'Go around him and hit his back.'},
+  mage:{n:'Magic Waiter',d:'Casts red, green or blue magic on you.',b:'Dodge the glowing orb and hit him first.'},
+  bomber:{n:'Party Popper',d:'Runs at you and explodes.',b:'Shoot him early or roll away.'},
+  healer:{n:'Nurse',d:'Heals the other hungry people.',b:'Kill her first!'},
+  teleporter:{n:'Blinker',d:'Teleports next to you.',b:'Stay moving and watch for the flash.'},
+  summoner:{n:'Party Host',d:'Calls more hungry kids.',b:'Focus him before the crowd grows.'},
+  thief:{n:'Coin Thief',d:'Steals your coins and runs.',b:'Catch him to get your coins back.'}
+};
+let eIntro=null;
+function showEnemyIntro(C,after){
+  const list=(C.fresh||[]).filter(k=>ENEMY_INFO[k]);
+  if(!list.length||NET.peer)return false;
+  mode='intro';
+  if(!eIntro){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(1);r.setSize(256,256);const sc=new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xffffff,0x8a6a78,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,6,5);sc.add(dl);
+    const cam=new THREE.PerspectiveCamera(30,1,.1,100);eIntro={r,sc,cam,items:[]};}
+  for(const it of eIntro.items)eIntro.sc.remove(it.g);eIntro.items=[];eIntro.after=after;eIntro.grace=.7;
+  $('eiTitle').textContent=tr('New hungry people!');
+  $('eiSkip').textContent=tr('△ / Y / Enter / tap to start');
+  const box=$('eiCards');box.textContent='';
+  list.forEach((k,i)=>{
+    const I=ENEMY_INFO[k],c=elx('div','eicard'),cv=document.createElement('canvas');cv.width=cv.height=256;c.style.animationDelay=(i*.15)+'s';
+    c.appendChild(cv);c.appendChild(elx('b','',tr(I.n)));
+    const p1=elx('p');p1.appendChild(elx('span','','⚠️ '));p1.appendChild(document.createTextNode(tr(I.d)));c.appendChild(p1);
+    const p2=elx('p');p2.appendChild(elx('span','','💡 '));p2.appendChild(document.createTextNode(tr(I.b)));c.appendChild(p2);
+    box.appendChild(c);
+    const g=k==='dog'?buildDog():buildPerson(k);outline(g.userData.inner,.09);const sc=EK[k].sc||1;g.scale.setScalar(sc);eIntro.sc.add(g);g.visible=false;
+    eIntro.items.push({g,cv,sc});
+  });
+  $('eintro').hidden=false;sfx.bossIntro();
+  return true;
+}
+function enemyIntroStep(dt){
+  const E=eIntro;E.grace-=dt;
+  for(const it of E.items){
+    for(const o of E.items)o.g.visible=o===it;
+    it.g.rotation.y+=dt*1.2;const h=2.4*it.sc;E.cam.position.set(0,h*.75,h*2.4+2);E.cam.lookAt(0,h*.42,0);
+    E.r.render(E.sc,E.cam);const x=it.cv.getContext('2d');x.clearRect(0,0,256,256);x.drawImage(E.r.domElement,0,0);
+  }
+  let go=false;
+  for(const p of players){const s=poll(p.dev);if(s.confirmP||s.powerP||s.startP)go=true;}
+  if(reqStart){reqStart=false;go=true;}
+  if(go&&E.grace<=0)closeEnemyIntro();
+}
+function closeEnemyIntro(){
+  if(mode!=='intro')return;
+  $('eintro').hidden=true;mode='play';sfx.pick();
+  const f=eIntro.after;eIntro.after=null;if(f)f();
+}
 function startChapter(ch){
   curCh=ch;const C=CHAPTERS[ch];
   clearWorld();clearTwist();buildStage(C.stage);introT=0;introBoss=null;
@@ -3564,7 +3632,8 @@ function startChapter(ch){
   chBites=0;chDowns=0;tutStep=0;
   chSnap=players.map(p=>({up:Object.assign({},p.up),coins:p.coins,kills:p.kills,tier:p.tier}));
   wave=0;startWave(1);setupTwist();hudKey[0]=hudKey[1]=null;
-  bigCard(C.e,ch?tr('Chapter %1',ch):tr('Story Mode'),tr(C.name),tr(C.intro),3.4,'');sfx.chapter();
+  const card=()=>{bigCard(C.e,ch?tr('Chapter %1',ch):tr('Story Mode'),tr(C.name),tr(C.intro),3.4,'');sfx.chapter();};
+  if(!showEnemyIntro(C,card))card();
 }
 function restoreSnap(){
   if(!chSnap)return;
@@ -4707,6 +4776,7 @@ function frame(now){
     else if(mode==='play'){if(netGuest())guestStep(dt);else playStep(dt);}
     else if(mode==='shop'){if(netGuest())guestShopStep(dt);else shopStep(dt);}
     else if(mode==='pause'){if(netGuest())guestPauseStep(dt);else pauseStep();}
+    else if(mode==='intro')enemyIntroStep(dt);
     else if(mode==='over')overStep(dt);
     netTick(dt);
     if(mode!=='pause'){updateFx(dt);if(snow.length)updateSnow(dt);}
@@ -4719,6 +4789,7 @@ function frame(now){
   renderer.render(scene,camera);
   reqPause=false;reqStart=false;
 }
+$('eintro').addEventListener('click',()=>{if(eIntro&&eIntro.grace<=0)closeEnemyIntro();});
 fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
 if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
