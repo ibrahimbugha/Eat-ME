@@ -249,4 +249,105 @@ app.use((req, res, next) => {
 app.use(express.static(PUB, { maxAge: '1h' }));
 
 const PORT = process.env.PORT || 3000;
-store.init().then(() => app.listen(PORT, () => console.log('Don\'t Eat Me server on ' + PORT))).catch(e => { console.error(e); process.exit(1); });
+/* ---------- online play: tiny WebSocket rooms (no extra packages) ----------
+   The host's browser runs the game. This server only pairs two players with a 4-letter code
+   and passes their messages along. */
+const rooms = new Map();
+const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+function newCode() { for (let t = 0; t < 50; t++) { let c = ''; for (let i = 0; i < 4; i++) c += CODE_ABC[crypto.randomInt(CODE_ABC.length)]; if (!rooms.has(c)) return c; } return null; }
+function wsSend(c, str) {
+  if (!c || c.closed) return;
+  const p = Buffer.from(str), n = p.length;
+  let h;
+  if (n < 126) h = Buffer.from([0x81, n]);
+  else if (n < 65536) { h = Buffer.alloc(4); h[0] = 0x81; h[1] = 126; h.writeUInt16BE(n, 2); }
+  else { h = Buffer.alloc(10); h[0] = 0x81; h[1] = 127; h.writeBigUInt64BE(BigInt(n), 2); }
+  try { c.socket.write(Buffer.concat([h, p])); } catch (e) { /* closed */ }
+}
+function wsCtrl(c, op, data) { try { const d = data || Buffer.alloc(0); c.socket.write(Buffer.concat([Buffer.from([0x80 | op, d.length]), d])); } catch (e) { /* closed */ } }
+const J = o => JSON.stringify(o);
+function otherOf(c) { const r = c.room && rooms.get(c.room); if (!r) return null; return c.role === 'h' ? r.g : r.h; }
+function leaveRoom(c, why) {
+  const r = c.room && rooms.get(c.room); if (!r) return;
+  if (r[c.role] === c) r[c.role] = null;
+  const o = c.role === 'h' ? r.g : r.h;
+  if (o) wsSend(o, J({ t: 'peer', on: 0, why: why || '' }));
+  if (!r.h && !r.g) { clearTimeout(r.timer); r.timer = setTimeout(() => { const x = rooms.get(r.code); if (x && !x.h && !x.g) rooms.delete(r.code); }, 90000); }
+}
+function onMsg(c, str) {
+  // rate limit: 90 messages a second is plenty for a game
+  const now = Date.now(); if (now - c.win > 1000) { c.win = now; c.n = 0; } if (++c.n > 90) return;
+  if (str.startsWith('{"t":"m"')) { const o = otherOf(c); if (o) wsSend(o, str); return; }
+  let m; try { m = JSON.parse(str); } catch (e) { return; }
+  if (m.t === 'ping') return wsSend(c, J({ t: 'pong', n: m.n }));
+  if (m.t === 'host') {
+    if (rooms.size > 2000) return wsSend(c, J({ t: 'err', e: 'Server is full, try again later' }));
+    leaveRoom(c); const code = newCode(); if (!code) return wsSend(c, J({ t: 'err', e: 'Try again' }));
+    const r = { code, h: c, g: null, sec: { h: crypto.randomBytes(8).toString('hex'), g: crypto.randomBytes(8).toString('hex') }, timer: null };
+    rooms.set(code, r); c.room = code; c.role = 'h';
+    return wsSend(c, J({ t: 'room', code, role: 'h', sec: r.sec.h }));
+  }
+  if (m.t === 'join') {
+    const code = String(m.code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), r = rooms.get(code);
+    if (!r || !r.h) return wsSend(c, J({ t: 'err', e: 'No game with that code' }));
+    if (r.g && r.g !== c) return wsSend(c, J({ t: 'err', e: 'That game is already full' }));
+    leaveRoom(c); r.g = c; c.room = code; c.role = 'g'; clearTimeout(r.timer);
+    wsSend(c, J({ t: 'room', code, role: 'g', sec: r.sec.g }));
+    return wsSend(r.h, J({ t: 'peer', on: 1 }));
+  }
+  if (m.t === 'rejoin') {
+    const r = rooms.get(String(m.code || '')), role = m.role === 'g' ? 'g' : 'h';
+    if (!r || r.sec[role] !== m.sec) return wsSend(c, J({ t: 'err', e: 'That game has ended', gone: 1 }));
+    if (r[role] && r[role] !== c) { const old = r[role]; old.room = null; try { old.socket.destroy(); } catch (e) { /* gone */ } }
+    leaveRoom(c); r[role] = c; c.room = r.code; c.role = role; clearTimeout(r.timer);
+    wsSend(c, J({ t: 'room', code: r.code, role, sec: r.sec[role], re: 1 }));
+    const o = otherOf(c); if (o) { wsSend(o, J({ t: 'peer', on: 1, re: 1 })); wsSend(c, J({ t: 'peer', on: 1, re: 1 })); }
+    return;
+  }
+  if (m.t === 'leave') {
+    const r = c.room && rooms.get(c.room);
+    if (r && c.role === 'h') { if (r.g) { wsSend(r.g, J({ t: 'peer', on: 0, why: 'closed' })); r.g.room = null; } rooms.delete(r.code); }
+    else leaveRoom(c, 'left');
+    c.room = null;
+  }
+}
+function onData(c, chunk) {
+  c.buf = c.buf.length ? Buffer.concat([c.buf, chunk]) : chunk;
+  for (;;) {
+    const b = c.buf; if (b.length < 2) return;
+    const fin = b[0] & 0x80, op = b[0] & 0x0f, masked = b[1] & 0x80; let len = b[1] & 0x7f, off = 2;
+    if (len === 126) { if (b.length < 4) return; len = b.readUInt16BE(2); off = 4; }
+    else if (len === 127) { if (b.length < 10) return; const big = b.readBigUInt64BE(2); if (big > 262144n) { c.socket.destroy(); return; } len = Number(big); off = 10; }
+    if (len > 262144 || !masked) { c.socket.destroy(); return; }
+    if (b.length < off + 4 + len) return;
+    const mask = b.slice(off, off + 4), data = Buffer.from(b.slice(off + 4, off + 4 + len));
+    for (let i = 0; i < data.length; i++) data[i] ^= mask[i & 3];
+    c.buf = b.slice(off + 4 + len);
+    if (op === 8) { wsCtrl(c, 8); c.socket.end(); return; }
+    if (op === 9) { wsCtrl(c, 10, data.slice(0, 125)); continue; }
+    if (op === 10) { c.alive = true; continue; }
+    if (op === 1 || op === 0) {
+      c.frag.push(data); if (!fin) { if (c.frag.reduce((a, x) => a + x.length, 0) > 262144) c.socket.destroy(); continue; }
+      const str = Buffer.concat(c.frag).toString('utf8'); c.frag = [];
+      try { onMsg(c, str); } catch (e) { console.error(e); }
+    }
+  }
+}
+const conns = new Set();
+function attachSockets(server) {
+  server.on('upgrade', (req, socket) => {
+    if (req.url.split('?')[0] !== '/ws' || !req.headers['sec-websocket-key']) { socket.destroy(); return; }
+    const acc = crypto.createHash('sha1').update(req.headers['sec-websocket-key'] + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+    socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + acc + '\r\n\r\n');
+    socket.setNoDelay(true);
+    const c = { socket, buf: Buffer.alloc(0), frag: [], room: null, role: null, alive: true, closed: false, win: 0, n: 0 };
+    conns.add(c);
+    socket.on('data', d => onData(c, d));
+    const gone = () => { if (c.closed) return; c.closed = true; conns.delete(c); leaveRoom(c, 'lost'); };
+    socket.on('close', gone); socket.on('error', gone);
+  });
+  // keep connections (and the free server) awake, drop dead ones
+  setInterval(() => { for (const c of conns) { if (!c.alive) { try { c.socket.destroy(); } catch (e) { /* gone */ } continue; } c.alive = false; wsCtrl(c, 9); } }, 25000).unref();
+}
+
+store.init().then(() => { const server = app.listen(PORT, () => console.log('Don\'t Eat Me server on ' + PORT)); attachSockets(server); }).catch(e => { console.error(e); process.exit(1); });
