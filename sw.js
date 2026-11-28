@@ -1,11 +1,11 @@
 // Don't Eat Me! service worker: opens instantly from the phone's cache, updates in the background.
-const V='dem-v8',SHELL=['./','manifest.json','icon-192.png','icon-512.png','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
+const V='dem-v9',SHELL=['./','manifest.json','icon-192.png','icon-512.png','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 function save(r,res){if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(V).then(ch=>ch.put(r,c));}return res;}
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
-  if(r.method!=='GET'||u.pathname.startsWith('/api/')||u.pathname.startsWith('/pad'))return;
+  if(r.method!=='GET'||u.pathname.startsWith('/api/')||u.pathname.startsWith('/pad')||u.pathname.startsWith('/home'))return;
   const cdn=/cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u.host);
   if(u.origin!==location.origin&&!cdn)return;
   if(cdn){ // libraries and fonts never change: cache first
