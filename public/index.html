@@ -261,7 +261,9 @@ button.chip:hover{transform:translateY(-2px)}
 .sp.s0{border-top:14px solid var(--p1)}.sp.s1{border-top:14px solid var(--p2)}
 .sph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:19px;margin-bottom:6px}
 .sph .cn{background:var(--butter);border:3px solid var(--cocoa);border-radius:999px;padding:0 12px;font-size:17px}
-.shelfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:min(44vh,520px);overflow-y:auto;padding:4px 4px 8px;scrollbar-width:thin}
+.shelfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:6px 4px 10px;overflow:visible}
+.item .pin{position:absolute;top:3px;left:6px;font-size:13px}
+.item.special{margin:0}
 .item{position:relative;background:#fff;border:3px solid var(--cocoa);border-radius:16px;padding:6px 3px 22px;text-align:center;cursor:pointer;font-family:var(--display);color:var(--cocoa);display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;transition:transform .1s}
 .item .ico{font-size:30px;line-height:1.1}.item b{font-size:13px;line-height:1.05}.item small{font:700 10.5px/1.15 var(--body);color:var(--muted)}
 .item .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;margin-top:2px}.item .dots i{width:7px;height:7px;border-radius:50%;border:2px solid var(--cocoa);background:#fff}.item .dots i.on{background:var(--mint)}
@@ -623,7 +625,7 @@ const AR={
 'Start!':'ابدأ!','Pick your food first':'اختر طعامك أولاً','Start SOLO (+2 bites)':'ابدأ منفرداً (+٢ قضمات)','Waiting for everyone':'ننتظر الجميع',
 'Controller':'ذراع','Keyboard':'لوحة مفاتيح','Touch':'لمس',
 'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
-'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','READY! (tap to undo)':'جاهز! (المس للتراجع)',
+'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','📌 always here · 3 new picks every shop · A buys · B ready · %1s':'📌 موجود دائماً · ٣ خيارات جديدة كل متجر · A للشراء · B جاهز · %1ث','READY! (tap to undo)':'جاهز! (المس للتراجع)',
 'Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.':'الأسهم تختار، A تشتري، اختر جاهز (أو اضغط B) عند الانتهاء. الموجة التالية بعد %1ث أو عندما يجهز الجميع.',
 'You saved the food!':'لقد أنقذت الطعام!','You got eaten!':'لقد تم أكلك!','The Grand Chef is beaten. The restaurant is closed for good... until tomorrow.':'هُزم الشيف الأعظم. أُغلق المطعم للأبد... حتى الغد.',
 'You reached wave %1 in %2.':'وصلت إلى الموجة %1 في %2.','%1 stopped, %2 coins':'أوقف %1، %2 عملة','(Tasty)':'(لذيذ)','(Gourmet)':'(فاخر)',
@@ -3110,9 +3112,18 @@ function buyUpg(p,i,tg){
   if(tg!==p){toast(tr('P%1 gave P%2 %3!',p.i+1,tg.i+1,tr(u.name)),'#b6f2df');for(let k=0;k<5;k++)floatHeart(tg.x+rnd(-1,1),1.5,tg.z+rnd(-1,1));}
 }
 const shopKey=[null,null];
+/* Mid-fight shop: 3 cards that are always there + 3 random ones, new every time the shop opens. No scrolling. */
+const SHOP_FIXED=['dmg','rate','heal'],SHOP_READY=6;
+function shopPool(p){return UPG.map((u,i)=>i).filter(i=>{const u=UPG[i];return !SHOP_FIXED.includes(u.k)&&upgOpen(u)&&(u.repeat||p.up[u.k]<u.max);});}
+function upgOpen(u){return !u.ch||gameType!=='story'||curCh>=u.ch;}
+function rollShop(p){
+  const fixed=SHOP_FIXED.map(k=>UPG.findIndex(u=>u.k===k)),pool=shopPool(p).concat(['S']),pick=[];
+  while(pick.length<3&&pool.length)pick.push(pool.splice((Math.random()*pool.length)|0,1)[0]);
+  p.shop.items=fixed.concat(pick);
+}
 function openShop(){
   mode='shop';shopT=60;shopGrace=.7;
-  for(const p of players){p.shop={cur:SPECIAL,ready:false,gift:false};p.g.visible=true;p.special=null;}for(const p of players)rollSpecial(p);sfx.shop();
+  for(const p of players){p.shop={cur:0,ready:false,gift:false,items:[]};p.g.visible=true;p.special=null;}for(const p of players){rollSpecial(p);rollShop(p);}sfx.shop();
   $('shop').hidden=false;$('shoph').textContent='🛒 '+tr('Wave %1 cleared! Upgrade shop',wave);
   shopKey[0]=shopKey[1]=null;renderShop();
 }
@@ -3123,58 +3134,54 @@ function shopPick(p,i){
   if(netGuest()){if(p===players[1])netSend({k:'pick',i});return;}
   const sh=p.shop;if(sh.ready||shopGrace>0)return;
   sh.cur=i;
-  if(i===READY){sh.ready=true;sfx.evolve();}
-  else if(i===GIFT){sh.gift=!sh.gift;sfx.pick();}
-  else if(i===SPECIAL)buySpecial(p);
-  else{const m=players.find(q=>q!==p);buyUpg(p,i,sh.gift&&m?m:p);}
+  if(i===SHOP_READY){sh.ready=true;sfx.evolve();}
+  else{const it=sh.items[i];if(it==='S')buySpecial(p);else if(it!==undefined)buyUpg(p,it,p);}
   shopKey[p.i]=null;
 }
 function shopUnready(p){if(netGuest()){if(p===players[1])netSend({k:'pick',un:1});return;}p.shop.ready=false;shopKey[p.i]=null;}
 function renderShop(){
   for(const p of players){
     if(p.dev.type==='net'||p.dev.type==='remote'){$('sp'+p.i).hidden=true;continue;}
-    const el=$('sp'+p.i),mate=players.find(q=>q!==p),gift=!!(mate&&p.shop.gift),tg=gift?mate:p;
-    const key=[p.coins,p.shop.cur,p.shop.ready,gift,p.special?p.special.k+p.special.bought:'',tg.hp,tg.maxHp,tg.stk,mate?mate.hp:0,Object.values(tg.up).join(','),LANG].join('|');
+    const el=$('sp'+p.i),mate=players.find(q=>q!==p);
+    const key=[p.coins,p.shop.cur,p.shop.ready,(p.shop.items||[]).join(','),p.special?p.special.k+p.special.bought:'',p.hp,p.maxHp,p.stk,mate?mate.hp:0,Object.values(p.up).join(','),LANG].join('|');
     if(key===shopKey[p.i])continue;shopKey[p.i]=key;
     el.hidden=false;el.textContent='';el.classList.toggle('isready',p.shop.ready);
     const h=elx('div','sph');h.appendChild(elx('span','','P'+(p.i+1)+' '+FOOD_EMO[p.fi]+' '+tr(p.f.name)));h.appendChild(elx('span','cn','🪙 '+fmt(p.coins)));el.appendChild(h);
-    if(gift)el.appendChild(elx('div','giftbar','🎁 '+tr('Buying for P%1 with your coins',mate.i+1)+' '+FOOD_EMO[mate.fi]));
-    if(p.special){const S=p.special,d=SPECIALS.find(x=>x.k===S.k),c=specialCost();
-      const sp=elx('div','item special'+(p.shop.cur===SPECIAL&&!p.shop.ready?' cur':'')+(S.bought?' max':(p.coins<c?' poor':'')));
-      sp.appendChild(elx('div','sptag','⭐ '+tr("Chef's Special")+' · '+tr('this wave only')));
-      const row2=elx('div','sprow');row2.appendChild(elx('div','ico',d.e));const tx=elx('div','sptx');tx.appendChild(elx('b','',tr(d.name)));tx.appendChild(elx('small','',tr(d.desc)));row2.appendChild(tx);sp.appendChild(row2);
-      sp.appendChild(elx('div','tag2',S.bought?'✔ '+tr('Bought'):'🪙 '+fmt(c)));
-      sp.onclick=()=>shopPick(p,SPECIAL);el.appendChild(sp);}
     const g=elx('div','shelfgrid');
-    UPG.forEach((u0,i)=>{
-      const u=shopItem(i),ht=u===HEART_ITEM,who=ht?mate:tg;
-      const lvl=u.repeat?0:tg.up[u.k],maxed=!u.repeat&&lvl>=u.max,cost=upCost(tg,i),full=u.k==='stk'?tg.stk>=TUNING.stack.max:u.repeat&&who.hp>=who.maxHp;
-      const it=elx('div','item'+(gift?' gift':'')+(p.shop.cur===i&&!p.shop.ready?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':'')));
+    (p.shop.items||[]).forEach((code,slot)=>{
+      const cur=p.shop.cur===slot&&!p.shop.ready;
+      if(code==='S'){
+        if(!p.special)return;
+        const S=p.special,d=SPECIALS.find(x=>x.k===S.k),c=specialCost();
+        const sp=elx('div','item special'+(cur?' cur':'')+(S.bought?' max':(p.coins<c?' poor':'')));
+        sp.appendChild(elx('div','ico',d.e));sp.appendChild(elx('b','',tr(d.name)));sp.appendChild(elx('small','',tr(d.desc)));
+        sp.appendChild(elx('div','tag2',S.bought?'✔ '+tr('Bought'):'🪙 '+fmt(c)));
+        sp.onclick=()=>shopPick(p,slot);g.appendChild(sp);return;
+      }
+      const i=code,u=shopItem(i),ht=u===HEART_ITEM,who=ht?mate:p;
+      const lvl=u.repeat?0:p.up[u.k],maxed=!u.repeat&&lvl>=u.max,cost=upCost(p,i),full=u.k==='stk'?p.stk>=TUNING.stack.max:u.repeat&&who.hp>=who.maxHp;
+      const it=elx('div','item'+(cur?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':'')));
+      if(slot<3)it.appendChild(elx('span','pin','📌'));
       it.appendChild(elx('div','ico',UP_EMO[u.k]));it.appendChild(elx('b','',tr(u.name)));it.appendChild(elx('small','',tr(u.desc)));
-      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(tg,u);if(st&&!maxed&&!full)it.appendChild(elx('span','ba',(ht?'P'+(mate.i+1)+' ':'')+st[0]+' ➜ '+st[1]));
+      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(p,u);if(st&&!maxed&&!full)it.appendChild(elx('span','ba',(ht?'P'+(mate.i+1)+' ':'')+st[0]+' ➜ '+st[1]));
       if(!u.repeat){const d=elx('div','dots');for(let k=0;k<u.max;k++)d.appendChild(elx('i',k<lvl?'on':''));it.appendChild(d);}
       it.appendChild(elx('div','tag2',maxed?tr('MAX'):(full?(u.k==='stk'?'🔋 ':'❤ ')+tr('Full'):'🪙 '+fmt(cost))));
-      it.onclick=()=>shopPick(p,i);g.appendChild(it);
+      it.onclick=()=>shopPick(p,slot);g.appendChild(it);
     });
     el.appendChild(g);
-    {if(p.shop.cur===SPECIAL)g.scrollTop=0;const cur=g.children[p.shop.cur];if(cur&&!p.shop.ready)requestAnimationFrame(()=>{try{cur.scrollIntoView({block:'nearest'});}catch(e){}});else g.scrollTop=p._shopSt||0;}
-    g.addEventListener('scroll',()=>{p._shopSt=g.scrollTop;});
     const row=elx('div','shopbtns');
-    if(mate){const gb=elx('button','btn '+(gift?'mint':'butter')+(p.shop.cur===GIFT&&!p.shop.ready?' cur':''),'🎁 '+(gift?tr('Gift: ON'):tr('Gift for P%1',mate.i+1)));gb.type='button';gb.onclick=()=>{if(!p.shop.ready)shopPick(p,GIFT);};row.appendChild(gb);}
-    const rd=elx('button','btn '+(p.shop.ready?'mint':'pink')+(p.shop.cur===READY&&!p.shop.ready?' cur pulse':''),p.shop.ready?'✔ '+tr('READY! (tap to undo)'):tr('Ready for the next wave'));
-    rd.type='button';rd.onclick=()=>{if(p.shop.ready)shopUnready(p);else shopPick(p,READY);};row.appendChild(rd);el.appendChild(row);
+    const rd=elx('button','btn '+(p.shop.ready?'mint':'pink')+(p.shop.cur===SHOP_READY&&!p.shop.ready?' cur pulse':''),p.shop.ready?'✔ '+tr('READY! (tap to undo)'):tr('Ready for the next wave'));
+    rd.type='button';rd.onclick=()=>{if(p.shop.ready)shopUnready(p);else shopPick(p,SHOP_READY);};row.appendChild(rd);el.appendChild(row);
   }
   for(let i=players.length;i<2;i++)$('sp'+i).hidden=true;
-  $('shopp').textContent=tr('Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.',Math.max(0,Math.ceil(shopT)));
+  $('shopp').textContent=tr('📌 always here · 3 new picks every shop · A buys · B ready · %1s',Math.max(0,Math.ceil(shopT)));
 }
-function shopNav(c,dx,dy,duo){
-  const n=UPG.length,order=[SPECIAL];for(let i=0;i<n;i++)order.push(i);if(duo)order.push(GIFT);order.push(READY);
-  if(dx){const k=Math.max(0,order.indexOf(c));return order[(k+dx+order.length)%order.length];}
-  if(!dy)return c;
-  if(c===SPECIAL)return dy>0?0:READY;
-  if(c<n){const t=c+dy*4;if(t<0)return SPECIAL;if(t>=n)return duo?GIFT:READY;return t;}
-  if(dy>0)return c===GIFT?READY:SPECIAL;
-  return c===READY&&duo?GIFT:n-4;
+function shopNav(c,dx,dy){
+  if(c===SHOP_READY){if(dy<0)return 4;if(dy>0)return 1;return c;}
+  if(dx){const r=c<3?0:3;return r+((c-r+dx+3)%3);}
+  if(dy>0)return c<3?c+3:SHOP_READY;
+  if(dy<0)return c<3?SHOP_READY:c-3;
+  return c;
 }
 function shopStep(dt){
   shopT-=dt;shopGrace=Math.max(0,shopGrace-dt);
@@ -3184,7 +3191,7 @@ function shopStep(dt){
     const s=poll(p.dev),sh=p.shop;
     if(!sh.ready){
       const dx=s.rightP?1:(s.leftP?-1:0),dy=s.downP?1:(s.upP?-1:0);
-      if(dx||dy){sh.cur=shopNav(sh.cur,dx,dy,players.length>1);sfx.tick();shopKey[p.i]=null;}
+      if(dx||dy){sh.cur=shopNav(sh.cur,dx,dy);sfx.tick();shopKey[p.i]=null;}
       if(s.confirmP&&shopGrace<=0)shopPick(p,sh.cur);
       if(s.powerP){sh.ready=true;shopKey[p.i]=null;}
     }else if(s.powerP)shopUnready(p);
@@ -4385,7 +4392,7 @@ function netSnapshot(){
     A:arena?[ARENA_T.indexOf(arena.type),r1(arena.t),arena.col]:0,
     F:fusion?[fusion.kind==='mega'?1:0,fusion.style==='spin'?1:0,r1(fusion.x),r1(fusion.z),r2(fusion.yaw),fusion.arms?r2(fusion.arms[0].ang):0,fusion.arms?r2(fusion.arms[1].ang):0,fusion.col||0,r1(fusion.t),fusion.inner?r2(fusion.inner.rotation.x):0,r2(fusion.g.rotation.y)]:0,
     ev:NET.evq};
-  if(mode==='shop')s.S=[Math.ceil(shopT),players.map(p=>[p.shop.cur,p.shop.ready?1:0,p.shop.gift?1:0,p.up,p.special?[p.special.k,p.special.bought?1:0]:0,p.stkBuys||0])];
+  if(mode==='shop')s.S=[Math.ceil(shopT),players.map(p=>[p.shop.cur,p.shop.ready?1:0,p.shop.gift?1:0,p.up,p.special?[p.special.k,p.special.bought?1:0]:0,p.stkBuys||0,p.shop.items])];
   NET.evq=[];NET.sk=0;NET.pu=0;
   return s;
 }
@@ -4413,7 +4420,7 @@ function netApplySnap(s){
   // mode follows the host
   const M={p:'play',s:'shop',z:'pause',o:'over'}[s.m];
   if(M==='play'&&mode!=='play'){if(mode==='over'){$('over').hidden=true;}$('shop').hidden=true;$('pause').hidden=true;mode='play';}
-  else if(M==='shop'&&mode!=='shop'){mode='shop';$('shop').hidden=false;$('shoph').textContent='🛒 '+tr('Wave %1 cleared! Upgrade shop',s.w);shopKey[0]=shopKey[1]=null;for(const p of players)if(!p.shop)p.shop={cur:SPECIAL,ready:false,gift:false};}
+  else if(M==='shop'&&mode!=='shop'){mode='shop';$('shop').hidden=false;$('shoph').textContent='🛒 '+tr('Wave %1 cleared! Upgrade shop',s.w);shopKey[0]=shopKey[1]=null;for(const p of players)if(!p.shop)p.shop={cur:0,ready:false,gift:false,items:[]};}
   else if(M==='pause'&&mode==='play'){mode='pause';$('pause').hidden=false;pCur=0;renderPause();}
   else if(M==='over'&&(mode==='pause'||mode==='shop')){$('pause').hidden=true;$('shop').hidden=true;mode='play';}
   wave=s.w;wstate=s.ws?'fight':'inter';NET.left=s.l;combo=s.cb;mixReady=!!s.mr;
@@ -4432,7 +4439,7 @@ function netApplySnap(s){
     if(!own||p.netForced){/* follows the host */}
   });
   // shop data
-  if(s.S){shopT=s.S[0];s.S[1].forEach((a,i)=>{const p=players[i];if(!p)return;p.shop={cur:a[0],ready:!!a[1],gift:!!a[2]};p.up=a[3];p.special=a[4]?{k:a[4][0],bought:!!a[4][1]}:null;p.stkBuys=a[5];});}
+  if(s.S){shopT=s.S[0];s.S[1].forEach((a,i)=>{const p=players[i];if(!p)return;p.shop={cur:a[0],ready:!!a[1],gift:!!a[2],items:a[6]||[]};p.up=a[3];p.special=a[4]?{k:a[4][0],bought:!!a[4][1]}:null;p.stkBuys=a[5];});}
   // enemies
   const seen=new Set();
   for(const a of s.E){
