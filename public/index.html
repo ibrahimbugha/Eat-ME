@@ -547,10 +547,13 @@ const TUNING={
   dmgCap:9,invAfterBite:1.6,
   revive:{time:5,range:3.2,hpFrac:.5,shield:3},
   mix:{dist:3.4,window:.8},   // super mix: stand this close, both press super within `window` seconds
-  stack:{max:5,gap:1,hitCharge:.07,hold:2},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
+  stack:{max:5,gap:1,hitCharge:.03,hold:2,cdMul:3.5},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
   mega:{time:10,speed:7.5,turn:1.6},  // MEGA MIX giant robot
   heartGift:50,        // coins to give your partner 1 heart in the shop (2 players only)
   shopGrow:.55,healGrow:.06,
+  chapHp:[1,1,1.5,1.9,2.3,2.7],chapSp:.06,chapCoin:[1,1,.75,.6,.5,.45],chapPrice:.1,  // per chapter (index 0 = tutorial)
+  groupPer:.7,groupGap:10,shopEveryAfter10:3,  // waves come in groups; after wave 10 the shop comes every 3 waves
+
   enemies:{
     customer:{hp:3,sp:3.3,r:.6,sc:1,coin:[1,2],from:1,wt:10},
     kid:{hp:1.5,sp:5.6,r:.42,sc:.72,coin:[1,2],from:2,wt:4},
@@ -569,7 +572,7 @@ const TUNING={
     summoner:{hp:6,sp:2.2,r:.65,sc:1.1,summ:true,coin:[3,3],from:18,wt:1.5}
   },
   boss:{coin:[14,6]},
-  storyBossMul:2.2,storyBossGrow:.15,miniHpMul:.5,eliteMaxExtra:12,chapterStep:5,
+  storyBossMul:4.4,storyBossGrow:.3,miniHpMul:.375,eliteMaxExtra:12,chapterStep:5,
   foodPrice:[0,0,0,0,150,200,250,300,350,400,450,500]
 };
 const fmt=n=>{n=Math.round(n);const a=Math.abs(n);return a<1000?String(n):a<1e6?(n/1e3).toFixed(a<1e4?1:0).replace(/\.0$/,'')+'k':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M';};
@@ -619,7 +622,7 @@ const AR={
 'Unlock for %1':'افتح مقابل %1','Needs %1 (you have %2)':'يحتاج %1 (لديك %2)','Lock in':'تأكيد','Ready! (tap to change)':'جاهز! (المس للتغيير)',
 'Start!':'ابدأ!','Pick your food first':'اختر طعامك أولاً','Start SOLO (+2 bites)':'ابدأ منفرداً (+٢ قضمات)','Waiting for everyone':'ننتظر الجميع',
 'Controller':'ذراع','Keyboard':'لوحة مفاتيح','Touch':'لمس',
-'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
+'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
 'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','READY! (tap to undo)':'جاهز! (المس للتراجع)',
 'Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.':'الأسهم تختار، A تشتري، اختر جاهز (أو اضغط B) عند الانتهاء. الموجة التالية بعد %1ث أو عندما يجهز الجميع.',
 'You saved the food!':'لقد أنقذت الطعام!','You got eaten!':'لقد تم أكلك!','The Grand Chef is beaten. The restaurant is closed for good... until tomorrow.':'هُزم الشيف الأعظم. أُغلق المطعم للأبد... حتى الغد.',
@@ -651,7 +654,7 @@ const AR={
 'Fires a ring of giant pickles in every direction.':'يطلق حلقة من المخلل العملاق في كل الاتجاهات.','Spins into a saw that chops everyone around her.':'تدور كمنشار يقطّع كل من حولها.','Dashes through the crowd. Cannot be bitten while dashing.':'يندفع عبر الحشد. لا يُقضم أثناء الاندفاع.','Leaps and slams. A shockwave hurts and shoves everyone near.':'تقفز وتضرب الأرض. موجة صدمة تؤذي وتدفع من حولها.','Goes berserk: double damage, faster swings, extra speed.':'يهيج: ضرر مضاعف وضربات أسرع وسرعة أعلى.','Runs and leaves a burning salsa trail that scorches enemies.':'يركض ويترك أثر صلصة مشتعلاً يحرق الأعداء.','Freezes everyone nearby solid and chills the rest.':'يجمّد كل من حوله ويبرّد الباقين.','Calls down exploding eggs from the sky on the crowd.':'يُنزل بيضاً متفجراً من السماء على الحشد.','Bursts sprinkles everywhere and heals your partner one bite.':'تنثر الرشّات في كل مكان وتعالج شريكك قضمة.','Spins and sprays seeds in every direction for 3 seconds.':'تدور وتنثر البذور في كل الاتجاهات لمدة ٣ ثوانٍ.','Breathes a cone of fire that burns everything in front.':'ينفث مخروط نار يحرق كل ما أمامه.','Sucks the crowd in, then blasts them with a noodle bomb.':'يشفط الحشد ثم يفجّرهم بقنبلة نودلز.',
 'Balanced shooter':'مطلق متوازن','Triple-shot shotgun':'بندقية بثلاث طلقات','Fast rapid-fire':'إطلاق سريع متتابع','Piercing sprinkles':'رشّات خارقة','Melee brawler':'مقاتل قريب','Boomerang shells':'قشور بومرانج','Slowing shots':'طلقات مبطِّئة','Explosive eggs':'بيض متفجر','Twin sprinkles':'رشّات مزدوجة','Heavy seeds':'بذور ثقيلة','Fire bolts':'كرات نار','Sticky noodles':'نودلز لاصق',
 /* upgrades */
-'Give a Heart':'أعطِ قلبًا','give your partner 1 heart':'أعطِ شريكك قلبًا واحدًا','P%1 gave P%2 a heart!':'اللاعب %1 أعطى اللاعب %2 قلبًا!','SUPER MIX!':'خلطة خارقة!','Frozen Donut Quake':'زلزال الدونات المجمّد','BBQ Party':'حفلة الشواء','Fiesta Spin':'دوّامة الفيستا','Egg Noodle Bomb':'قنبلة نودلز البيض','Sundae Party':'حفلة السانداي','Spicy Sushi Storm':'عاصفة السوشي الحارة','Food Fusion':'اندماج الطعام','Stand together to make a super mix!':'قفوا معًا لصنع خلطة خارقة!','Spicy Sauce':'صلصة حارة','+20% damage':'+٢٠٪ ضرر','Quick Hands':'أيدٍ سريعة','+15% attack speed':'+١٥٪ سرعة هجوم','Running Shoes':'حذاء الجري','+8% move speed':'+٨٪ سرعة حركة','Extra Bite':'قضمة إضافية','+1 max bite and heal 1':'+١ قضمة قصوى وعلاج ١','Power Snack':'وجبة القوة','-12% power cooldown':'-١٢٪ انتظار القوة','Lucky Pepper':'فلفل الحظ','+8% chance for double damage':'+٨٪ فرصة ضرر مضاعف','Coin Magnet':'مغناطيس العملات','pull coins from further away':'اجذب العملات من مسافة أبعد','Fresh Napkin':'منديل نظيف','heal all bites':'عالج كل القضمات',
+'Give a Heart':'أعطِ قلبًا','give your partner 1 heart':'أعطِ شريكك قلبًا واحدًا','P%1 gave P%2 a heart!':'اللاعب %1 أعطى اللاعب %2 قلبًا!','SUPER MIX!':'خلطة خارقة!','Frozen Donut Quake':'زلزال الدونات المجمّد','BBQ Party':'حفلة الشواء','Fiesta Spin':'دوّامة الفيستا','Egg Noodle Bomb':'قنبلة نودلز البيض','Sundae Party':'حفلة السانداي','Spicy Sushi Storm':'عاصفة السوشي الحارة','Food Fusion':'اندماج الطعام','Stand together to make a super mix!':'قفوا معًا لصنع خلطة خارقة!','Spicy Sauce':'صلصة حارة','+10% damage':'+١٠٪ ضرر','Quick Hands':'أيدٍ سريعة','+8% attack speed':'+٨٪ سرعة هجوم','Running Shoes':'حذاء الجري','+8% move speed':'+٨٪ سرعة حركة','Extra Bite':'قضمة إضافية','+1 max bite and heal 1':'+١ قضمة قصوى وعلاج ١','Power Snack':'وجبة القوة','-12% power cooldown':'-١٢٪ انتظار القوة','Lucky Pepper':'فلفل الحظ','+8% chance for double damage':'+٨٪ فرصة ضرر مضاعف','Coin Magnet':'مغناطيس العملات','pull coins from further away':'اجذب العملات من مسافة أبعد','Fresh Napkin':'منديل نظيف','heal all bites':'عالج كل القضمات',
 'Tough Skin':'جلد قوي','+1 max bite in every run':'+١ قضمة قصوى في كل جولة','Heavy Hitter':'ضربة ثقيلة','+5% damage':'+٥٪ ضرر','Gold Tooth':'سنّ ذهبي','+5% coins from enemies':'+٥٪ عملات من الأعداء','Packed Lunch':'وجبة جاهزة','start every run with +20 coins':'ابدأ كل جولة بـ+٢٠ عملة','Quick Recipe':'وصفة سريعة','-3% power cooldown':'-٣٪ انتظار القوة',
 'The Big Kitchen':'المطبخ الكبير','The Dining Hall':'قاعة الطعام','The Food Festival':'مهرجان الطعام','The Neon Rooftop':'السطح المضيء','Big Hungry Bob':'بوب الجائع الكبير','Mama Munch':'ماما مانش','King Gourmand':'الملك الشره','The Grand Chef':'الشيف الأعظم',
 /* achievements */
@@ -1194,8 +1197,8 @@ const NF=FOODS.length;
 const PCOL=[0xff6b4a,0x2ec4b6];
 const PHEX=['#ff6b4a','#2ec4b6'];
 const UPG=[
-  {k:'dmg',name:'Spicy Sauce',desc:'+20% damage',base:22,max:8},
-  {k:'rate',name:'Quick Hands',desc:'+15% attack speed',base:22,max:8},
+  {k:'dmg',name:'Spicy Sauce',desc:'+10% damage',base:20,max:12},
+  {k:'rate',name:'Quick Hands',desc:'+8% attack speed',base:20,max:12},
   {k:'spd',name:'Running Shoes',desc:'+8% move speed',base:18,max:6},
   {k:'hp',name:'Extra Bite',desc:'+1 max bite and heal 1',base:60,max:3},
   {k:'cd',name:'Power Snack',desc:'-12% power cooldown',base:35,max:6},
@@ -1783,7 +1786,7 @@ function poll(dev){
 /* ---------- world state ---------- */
 let mode='login',time=0,shake=0,camDist=32,hitStop=0,punch=0,combo=0,comboT=0;
 let players=[],enemies=[],pB=[],eB=[],pickups=[],coinsL=[],zones=[],skyEggs=[];
-let wave=0,wstate='idle',spawnQ=[],spawnCd=0,inter=0,overT=0,boss=null,best=0,shopT=0,shopGrace=0;
+let gapT=0,wave=0,wstate='idle',spawnQ=[],spawnCd=0,inter=0,overT=0,boss=null,best=0,shopT=0,shopGrace=0;
 best=save.best;
 const slots=[null,null];
 function hitstop(t){hitStop=Math.max(hitStop,t);}
@@ -1834,16 +1837,18 @@ function makePlayer(i,fi,dev){
 function recalc(p){
   p.critB=p.f.key==='chips'?.75:0;
   p.maxHp=3+p.up.hp+(p.solo?2:0)+PL('hp')+(p.f.key==='coconut'?1:0);
-  p.pcd=p.f.cd*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd'));
+  p.pcd=p.f.cd*TUNING.stack.cdMul*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd'));
   p.crit=.05+.08*p.up.crit+.02*PL('crit');
 }
 function vampEvery(l){return Math.max(10,34-6*l);}
 function magnetR(p){return players.length>1?5:5+2.5*p.up.mag+PL('mag');}
-function dmgMul(p){return Math.min(TUNING.dmgCap,(1+.35*(p.tier-1))*(1+.2*p.up.dmg)*(p.rageT>0?2:1)*(1+.05*PL('dmg'))*(1+.04*(foodLevel(p.fi)-1)));}
+function dmgMul(p){return Math.min(TUNING.dmgCap,(1+.35*(p.tier-1))*(1+.1*p.up.dmg)*(p.rageT>0?2:1)*(1+.05*PL('dmg'))*(1+.04*(foodLevel(p.fi)-1)));}
 function critMul(){return 2+.15*PL('critd');}
 function comboMul(){return Math.min(TUNING.comboMax,1+Math.floor(combo/TUNING.comboStep));}
 function DF(){return TUNING.diff[save.diff]||TUNING.diff.normal;}
-function coinMul(){return(1+.05*PL('coin'))*(1+TUNING.coinStageGrow*Math.max(0,stageIdx))*DF().coin;}
+let waveCoinK=1;
+function chCoin(){return gameType==='story'?TUNING.chapCoin[curCh]||1:1;}
+function coinMul(){return(1+.05*PL('coin'))*(1+TUNING.coinStageGrow*Math.max(0,stageIdx))*DF().coin*chCoin()*waveCoinK;}
 function applyTier(p){
   p.g.scale.setScalar(1+.16*(p.tier-1));p.crown.visible=p.tier>=3;recalc(p);
 }
@@ -2498,7 +2503,7 @@ function updatePlayer(p,dt,s){
     p.vx=lerp(p.vx,mx*sp,Math.min(1,dt*24));p.vz=lerp(p.vz,mz*sp,Math.min(1,dt*24));
     if(s.fire&&p.fireCd<=0&&p.powT<=0&&p.stormT<=0&&p.breathT<=0){
       NET.basic=p;fireBasic(p,shotAng);NET.basic=null;
-      p.fireCd=p.f.rate/((1+.15*p.up.rate)*(1+.04*PL('rate'))*(p.hot>0?1.6:1)*(p.rageT>0?2:1));
+      p.fireCd=p.f.rate/((1+.08*p.up.rate)*(1+.04*PL('rate'))*(p.hot>0?1.6:1)*(p.rageT>0?2:1));
     }
   }
   p.x+=p.vx*dt;p.z+=p.vz*dt;pushOut(p,.85);p.moved=(p.moved||0)+Math.hypot(p.vx,p.vz)*dt;
@@ -2522,7 +2527,9 @@ const SPAWNS=Object.keys(EK).map(k=>({k,w:EK[k].from,wt:EK[k].wt}));
 const BOSSN=['Big Hungry Bob','Mama Munch','King Gourmand','The Grand Chef'];
 const MAGIC_COL={red:0xff4d4d,green:0x5ee36a,blue:0x4da3ff};
 function effWave(){return gameType==='story'?Math.max(1,wave+(curCh-1)*TUNING.chapterStep):wave;}
-function mults(){const D=DF(),solo=players.length<2,w=effWave(),tut=gameType==='story'&&curCh===0;return{hp:Math.min(TUNING.hpRampMax,1+TUNING.hpRamp*(w-1))*D.hp*(solo?TUNING.solo.hp:1)*(tut?.6:1),sp:Math.min(TUNING.spRampMax,1+TUNING.spRamp*(w-1))*(1+.04*taste())*(tut?.6:1)};}
+function chHp(){return gameType==='story'?TUNING.chapHp[curCh]||1:1;}
+function chSp(){return gameType==='story'&&curCh>1?1+TUNING.chapSp*(curCh-1):1;}
+function mults(){const D=DF(),solo=players.length<2,w=effWave(),tut=gameType==='story'&&curCh===0;return{hp:Math.min(TUNING.hpRampMax,1+TUNING.hpRamp*(w-1))*D.hp*(solo?TUNING.solo.hp:1)*(tut?.6:1)*chHp(),sp:Math.min(TUNING.spRampMax,1+TUNING.spRamp*(w-1))*(1+.04*taste())*(tut?.6:1)*chSp()};}
 function eliteFx(g,y){
   const r=new THREE.Mesh(new THREE.TorusGeometry(.95,.09,6,28),BM(0xffd23f));r.rotation.x=Math.PI/2;r.position.y=.08;g.add(r);
   const s=new THREE.Group();s.add(part(gOct,BM(0xffd23f),0,0,0,.24,.34,.24,false));const gl=new THREE.Sprite(glowMat(0xffd23f));gl.scale.set(1.4,1.4,1);s.add(gl);
@@ -2932,6 +2939,15 @@ function composeWave(n){
   const isBoss=!!bossK;
   let cnt=story&&curCh===0?[3,5,7][n-1]||6:Math.round((TUNING.waveBase+n*TUNING.wavePer+(story?curCh*2:0))*(solo?TUNING.solo.cnt:1)*DF().cnt*(1+.1*taste()));
   if(isBoss)cnt=Math.round(cnt*.55);
+  const G=story&&curCh===0?1:isBoss?2:n<5?2:n<10?3:4,gc=G>1?Math.max(3,Math.round(cnt*TUNING.groupPer)):cnt;
+  waveCoinK=G>1?Math.min(1,.9/(gc*G/Math.max(1,cnt))):1;  // more enemies per wave, but about the same coins per wave
+  const all=[];
+  for(let g=0;g<G;g++){if(g)all.push({k:'gap',g:g+1,G});all.push(...composeGroup(gc,n));}
+  if(isBoss)all.unshift(bossK);
+  return all;
+}
+function composeGroup(cnt,n){
+  const story=gameType==='story',C=CHAPTERS[curCh],ew=effWave();
   let elites=Math.min(TUNING.eliteMaxExtra,Math.max(0,cnt-TUNING.waveMaxUnits));cnt=Math.min(cnt,TUNING.waveMaxUnits);
   const ch=story&&curCh===0?0:(ew>=TUNING.eliteFrom?Math.min(TUNING.eliteChanceMax,(ew-TUNING.eliteFrom+1)*TUNING.eliteChance):0);
   const pool=story?(C.pool==='all'?Object.keys(EK):C.pool).filter(k=>n>=3||!C.fresh.includes(k)).map(k=>({k,wt:EK[k].wt*(C.twist==='thieves'&&k==='thief'?2:1)})):SPAWNS.filter(s=>s.w<=n),tot=pool.reduce((a,s)=>a+s.wt,0),q=[];
@@ -2941,7 +2957,6 @@ function composeWave(n){
     q.push({k,el:Math.random()<ch});
   }
   for(let i=0;i<q.length&&elites>0;i++){const j=(Math.random()*q.length)|0;if(!q[j].el){q[j].el=true;elites--;}}
-  if(isBoss)q.unshift(bossK);
   return q;
 }
 function clearWorld(){
@@ -2961,13 +2976,14 @@ function clearWorld(){
   enemies=[];dying=[];pB=[];eB=[];pickups=[];coinsL=[];parts=[];rings=[];splats=[];nums=[];zones=[];skyEggs=[];slashes=[];
   boss=null;combo=0;comboT=0;$('bossbar').hidden=true;
 }
+function qLeft(){let c=0;for(const k of spawnQ)if(k.k!=='gap')c++;return c;}
 function startWave(n){
   wave=n;const story=gameType==='story',C=CHAPTERS[curCh],st=story?C.stage:Math.floor((n-1)/5)%STAGES.length;
   if(st!==stageIdx){
     clearWorld();buildStage(st);
     players.forEach((p,i)=>{p.x=players.length>1?(i?4:-4):0;p.z=8;p.vx=p.vz=0;p.g.position.set(p.x,0,p.z);if(p.downed)revive(p,1);});
   }
-  waveHit=false;for(const p of players)p.lunch=PL('lunch')>0||p.up.bubble>0;startSpecials();spawnQ=composeWave(n);spawnCd=story&&n===1?3.4:1.2;wstate='fight';sfx.wave();punch=Math.max(punch,.05);flashScreen('#fff6ea');
+  waveHit=false;for(const p of players)p.lunch=PL('lunch')>0||p.up.bubble>0;startSpecials();gapT=0;spawnQ=composeWave(n);spawnCd=story&&n===1?3.4:1.2;wstate='fight';sfx.wave();punch=Math.max(punch,.05);flashScreen('#fff6ea');
   if(story){
     const bw=spawnQ.length&&spawnQ[0].k==='boss';
     if(n>1)banner(bw?(n===C.waves&&curCh===5?tr('FINAL BOSS!'):(n===10?tr('MINI BOSS!'):tr('BOSS WAVE!'))):tr('Wave %1',n),n===C.waves-1?tr('Next wave: the boss!'):tr(C.name));
@@ -2978,7 +2994,10 @@ function waveStep(dt){
   if(wstate==='fight'){
     spawnCd-=dt;
     const cap=TUNING.enemyCap+(boss?1:0)+(twist.rushT>0?6:0);
-    if(spawnQ.length&&spawnCd<=0&&enemies.length<cap&&!tutHold()){
+    if(spawnQ.length&&spawnQ[0].k==='gap'){
+      gapT+=dt;
+      if(enemies.filter(e=>!e.dead).length<=2||gapT>TUNING.groupGap){const g=spawnQ.shift();gapT=0;spawnCd=1.2;toast(tr('Group %1 of %2 incoming!',g.g,g.G),'#ffd23f');sfx.wave();}
+    }else if(spawnQ.length&&spawnCd<=0&&enemies.length<cap&&!tutHold()){
       const k=spawnQ.shift();
       if(k.k==='boss')spawnBoss(k.bk,k.mini);else{const sp=edgeSpawn();spawnEnemy(k.k,sp.x,sp.z,k.el);}
       spawnCd=twist.rushT>0?.12:Math.max(.22,(.8-.025*effWave())*(1-Math.min(.4,.08*taste())));
@@ -2994,7 +3013,7 @@ function waveStep(dt){
       if(wave>best){best=wave;try{localStorage.setItem('dem-best',String(best));}catch(e){}}
     }
   }else if(wstate==='inter'){
-    inter-=dt;if(inter<=0)openShop();
+    inter-=dt;if(inter<=0){if(wave>10&&(wave-10)%TUNING.shopEveryAfter10!==0&&!(gameType==='story'&&curCh===0))startWave(wave+1);else openShop();}
   }
 }
 
@@ -3037,17 +3056,18 @@ function startSpecials(){
 function endSpecials(){for(const p of players)clearSpecialFx(p);}
 const HEART_ITEM={k:'heart',name:'Give a Heart',desc:'give your partner 1 heart',repeat:true};
 function shopItem(i){return players.length>1&&UPG[i].k==='mag'?HEART_ITEM:UPG[i];}
+function chPrice(){return gameType==='story'&&curCh>1?1+TUNING.chapPrice*(curCh-1):1;}
 function upCost(p,i){
   if(shopItem(i)===HEART_ITEM)return TUNING.heartGift;
   if(UPG[i].k==='stk')return Math.round(UPG[i].base*(1+.5*(p.stkBuys||0))*(1-.05*PL('coupon')));
   const u=UPG[i],c=u.repeat?u.base*(1+TUNING.healGrow*wave):u.base*(1+TUNING.shopGrow*p.up[u.k]);
-  return Math.max(1,Math.round(c*(1-.05*PL('coupon'))));
+  return Math.max(1,Math.round(c*(1-.05*PL('coupon'))*chPrice()));
 }
 function upStat(p,u){
   const l=p.up[u.k]||0;
   switch(u.k){
-    case'dmg':return['+'+20*l+'%','+'+20*(l+1)+'%'];
-    case'rate':return['+'+15*l+'%','+'+15*(l+1)+'%'];
+    case'dmg':return['+'+10*l+'%','+'+10*(l+1)+'%'];
+    case'rate':return['+'+8*l+'%','+'+8*(l+1)+'%'];
     case'spd':return['+'+8*l+'%','+'+8*(l+1)+'%'];
     case'hp':return[p.maxHp+'❤',(p.maxHp+1)+'❤'];
     case'cd':return[p.pcd.toFixed(1)+'s',(p.pcd*.88).toFixed(1)+'s'];
@@ -3205,7 +3225,7 @@ function updateHud(){
    $('stg').textContent=(story?(curCh?tr('Chapter %1',curCh):tr('Tutorial')):tr(STAGES[Math.max(0,stageIdx)].name))+' · '+diffLabel();
    $('wv').textContent=(boss?tr('Boss %1',wave):tr('Wave %1',wave))+(story?' / '+C.waves:'');
    const sk=$('skipTut'),showSk=story&&curCh===0&&mode==='play';if(sk.hidden===showSk){sk.hidden=!showSk;sk.textContent='⏭ '+tr('Skip tutorial');}}
-  $('left').textContent=wstate==='inter'||mode==='shop'?tr('Wave cleared'):tr('%1 hungry people',netGuest()?NET.left:spawnQ.length+enemies.length);
+  $('left').textContent=wstate==='inter'||mode==='shop'?tr('Wave cleared'):tr('%1 hungry people',netGuest()?NET.left:qLeft()+enemies.length);
   const t=taste();let st=tr('TASTINESS')+' ';for(let k=0;k<Math.max(2,t);k++)st+=k<t?'★':'☆';
   $('taste').textContent=st;
   {const ct=combo>=3?tr('COMBO %1  x%2 coins',combo,comboMul()):'',ce=$('combo');if(ce.textContent!==ct){ce.textContent=ct;if(ct){ce.classList.remove('bump');void ce.offsetWidth;ce.classList.add('bump');}}}
@@ -3244,7 +3264,7 @@ function updateCamera(dt){
 const showroom=new THREE.Group();scene.add(showroom);
 const showPos=i=>i<13?[-18+i*3,0,2.2]:[-16.5+(i-13)*3,0,6.2];
 const showFoods=FOODS.map((f,i)=>{const g=outline(f.build(),.08);g.position.set(...showPos(i));g.scale.setScalar(1.15);showroom.add(g);return g;});
-const PRICE=[0,0,0,0,150,200,250,300,350,400,450,500,300,400,250,350,350,400,300,300,350,400,350,450,600];
+const PRICE=[0,0,0,0,500,600,650,800,900,1050,1250,1450,1650,1950,2250,2600,3000,3500,4050,4750,5500,6400,7400,8600,10000];
 const lockLbl=FOODS.map((f,i)=>{const s=labelSprite(String(PRICE[i]),'#ffd23f');{const q=showPos(i);s.position.set(q[0],3.6,q[2]);}s.scale.set(2.4,1.1,1);showroom.add(s);return s;});
 function refreshLocks(){lockLbl.forEach((s,i)=>{s.visible=!save.un[i]&&showFoods[0].visible;});showFoods.forEach((g,i)=>g.scale.setScalar(save.un[i]?1.15:.8));}
 refreshLocks();
@@ -4354,7 +4374,7 @@ function netSnapshot(){
     if(e.boss)a.push(e.bk,e.mini?1:0,e.tele?r1(e.tele.R):0,e.tele?r2(Math.min(1,e.tele.t/e.tele.dur)):0);
     if(e.thrown||e.held)a.push(r1(e.g.position.y));
     return a;});
-  const s={k:'s',m:{play:'p',shop:'s',pause:'z',over:'o'}[mode]||'p',w:wave,ws:wstate==='fight'?1:0,l:spawnQ.length+enemies.filter(e=>!e.dead).length,cb:combo,st:stageIdx,mr:mixReady?1:0,sk:r2(NET.sk),pu:r2(NET.pu),
+  const s={k:'s',m:{play:'p',shop:'s',pause:'z',over:'o'}[mode]||'p',w:wave,ws:wstate==='fight'?1:0,l:qLeft()+enemies.filter(e=>!e.dead).length,cb:combo,st:stageIdx,mr:mixReady?1:0,sk:r2(NET.sk),pu:r2(NET.pu),
     P,E,
     EB:eB.map(b=>[nid(b),r1(b.x),r1(b.z),r1(b.vx),r1(b.vz),b.magic?' rgb'.indexOf(b.magic[0]):0]),
     K:pickups.map(k=>[nid(k),PICK_T.indexOf(k.type),r1(k.x),r1(k.z)]),
@@ -4695,6 +4715,7 @@ fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
 if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
   killAll(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);spawnQ=[];},
+  killAlive(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);},get qLeft(){return qLeft();},
   setWave(n){wave=n-1;startWave(n);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
 })();
 </script>

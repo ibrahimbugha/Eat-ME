@@ -7,7 +7,7 @@ const zlib = require('zlib');
 
 /* ---------- game economy rules (the server is the boss) ---------- */
 // 25 foods: the 12 originals + falafel, shawarma, banana, pineapple, grapes, coconut, popcorn, fries, pretzel, chips, soda, milkshake, broccoli
-const FOOD_PRICE = [0, 0, 0, 0, 150, 200, 250, 300, 350, 400, 450, 500, 300, 400, 250, 350, 350, 400, 300, 300, 350, 400, 350, 450, 600];
+const FOOD_PRICE = [0, 0, 0, 0, 500, 600, 650, 800, 900, 1050, 1250, 1450, 1650, 1950, 2250, 2600, 3000, 3500, 4050, 4750, 5500, 6400, 7400, 8600, 10000];
 // 20 permanent upgrades (same list as PERM_INFO in public/index.html)
 const PERMS = {
   dmg: { base: 150, max: 10 }, rate: { base: 160, max: 6 }, crit: { base: 140, max: 8 }, critd: { base: 170, max: 5 },

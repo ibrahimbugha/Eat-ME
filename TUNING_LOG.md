@@ -59,3 +59,19 @@ Price = base x (1 + 0.6 x level). Same list in `server.js` (`PERMS`) and `public
 - Cut-in banner for mixes, SUPER SUPER and MEGA MIX.
 - Damage numbers smaller, can be turned off in Settings.
 - UI: bouncier cartoon buttons, glossy HUD cards, shop as a food counter (plates + paper price tags), game over as a diner receipt.
+
+## 2026-11-28 (f) - Playtest balance pack (co-op Normal, ch1-2 too easy)
+| Note | Number | Old -> New |
+|---|---|---|
+| Bosses too easy | storyBossMul / storyBossGrow | 2.2 / .15 -> 4.4 / .3 (x2 HP) |
+| Mini boss | miniHpMul | .5 -> .375 (x1.5 HP overall) |
+| Enemies die fast in later chapters | chapHp (new, per chapter) | 1 -> 1 / 1.5 / 1.9 / 2.3 / 2.7 |
+| Enemies not scary | chapSp (new) | +6% speed per chapter after 1 |
+| Waves too short | groups (new) | 1 group -> 2 (w1-4), 3 (w5-9), 4 (w10+); each group = 70% of the old wave; next group comes at 2 left or after 10 s |
+| Too many coins | waveCoinK (new) | coins per enemy scaled so a wave pays about 90% of before |
+| Too many coins later | chapCoin (new) | 1 / .75 / .6 / .5 / .45 per chapter |
+| Shop prices | chapPrice (new) | +10% per chapter after 1 |
+| Shop too often | shopEveryAfter10 | every wave -> after wave 10 only waves 13, 16, 19 |
+| Big upgrade jumps | Spicy Sauce / Quick Hands | +20% / +15% per level (max 8) -> +10% / +8% (max 12), base 22 -> 20 |
+| Super too fast | stack.cdMul / hitCharge | 1 / .07 -> 3.5 / .03 (about 30 s per super) |
+| Characters cheap | PRICE (client + server) | 150-600 -> 500 ... 10000 curve |
