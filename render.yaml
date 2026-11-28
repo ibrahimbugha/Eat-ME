@@ -14,6 +14,8 @@ services:
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
+      - key: NEON_URL   # Neon free Postgres connection string, set by hand in the Render dashboard
+        sync: false
 databases:
   - name: dont-eat-me-db
     plan: free
