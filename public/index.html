@@ -3828,8 +3828,8 @@ function closeReveal(tryIt){
   const s0=slots[0]||slots[1];if(s0){s0.fi=fi;s0.ready=false;}menuKey.fill(null);
 }
 /* locked characters show as dark silhouettes */
-const SILH=new THREE.MeshBasicMaterial({color:0x1d1220});
-function silh(g,on){g.traverse(o=>{if(!o.isMesh)return;if(!o.userData.realMat)o.userData.realMat=o.material;const m=o.userData.realMat;o.material=on&&m.side!==THREE.BackSide?SILH:m;});}
+var SILH;  // made on first use: refreshLocks() runs before this line during startup
+function silh(g,on){g.traverse(o=>{if(!o.isMesh)return;if(!o.userData.realMat)o.userData.realMat=o.material;const m=o.userData.realMat;o.material=on&&m.side!==THREE.BackSide?(SILH||(SILH=new THREE.MeshBasicMaterial({color:0x1d1220}))):m;});}
 function showEnemyIntro(C,after){
   const list=(C.fresh||[]).filter(k=>ENEMY_INFO[k]);
   if(!list.length||NET.peer)return false;
