@@ -44,3 +44,8 @@ Price = base x (1 + 0.6 x level). Same list in `server.js` (`PERMS`) and `public
 ## 2026-11-28 (c) - Wave shop: 8 -> 24 items
 - New: Toothpick Shots (+1 pierce, 40), Big Portions (+12% size, 26), Long Throw (+15% range, 20), Extra Helping (12% bonus shot, 34), Sugar Rush (hits charge super +40%, 30), Spare Super (+1 stack now, 45 then +50% each), Butter Slide (-12% roll cd, 16), Hot Sauce Skin (burn around when bitten, 30), Lunch Bubble (blocks first bite each wave, 90), Snack Break (heal every 28/22/16/10 kills, 55), Tip Jar (+10% coins, 24), Popping Shots (7% explode, 32), Brain Freeze (8% slow, 22), Sharp Knife (+25% crit dmg, 28), Slippery Sauce (5% dodge, 36), Crispy Coat (+0.3s safe time, 26).
 - Shop grid scrolls when it does not fit the screen. Reason: Ibrahim wants many more shop choices.
+
+## 2026-11-28 (d) - Chef's Special slot
+- A gold card at the top of the wave shop. Every time the shop opens each player gets a random special (2 players never get the same one). It works for the next wave only.
+- Price: (35 + 6 x wave) coins, minus Coupon Book.
+- Specials: Golden Plate (2x coins), Giant Bites (giant shots), Volcano Pepper (2x damage + speed), Bubble Wrap (blocks 3 bites), Super Fridge (supers charge 3x), Rocket Shoes (run/shoot faster), Sous Chef (helper fights all wave), Frosty Kitchen (enemies come in slowed), Lucky Spoon (50% crits), Full Pot (5 supers + full hearts).
