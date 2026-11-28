@@ -2033,7 +2033,7 @@ function clearFx(){
   if(fusion)endFusion(true);
   mixReady=false;
 }
-function updateFx(dt){
+function updateMixFx(dt){
   for(const q of fxQ){q.t-=dt;if(q.t<=0&&!q.done){q.done=true;if(mode==='play'||mode==='shop')q.fn();}}
   fxQ=fxQ.filter(q=>!q.done);
   for(const p of players){
@@ -4035,7 +4035,7 @@ function playStep(dt){
   if(reqPause){setPause(true);return;}
   updateTwist(dt);if(tut)tutorialStep();
   comboT-=dt;if(comboT<=0)combo=0;
-  updateMix(dt);updateFx(dt);updateEnemies(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);waveStep(dt);updateHud();
+  updateMix(dt);updateMixFx(dt);updateEnemies(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);waveStep(dt);updateHud();
   if(mode==='play'&&players.length&&!players.some(p=>!p.downed||p.autoRev>0))endGame();
 }
 function pauseStep(){
