@@ -49,3 +49,13 @@ Price = base x (1 + 0.6 x level). Same list in `server.js` (`PERMS`) and `public
 - A gold card at the top of the wave shop. Every time the shop opens each player gets a random special (2 players never get the same one). It works for the next wave only.
 - Price: (35 + 6 x wave) coins, minus Coupon Book.
 - Specials: Golden Plate (2x coins), Giant Bites (giant shots), Volcano Pepper (2x damage + speed), Bubble Wrap (blocks 3 bites), Super Fridge (supers charge 3x), Rocket Shoes (run/shoot faster), Sous Chef (helper fights all wave), Frosty Kitchen (enemies come in slowed), Lucky Spoon (50% crits), Full Pot (5 supers + full hearts).
+
+## 2026-11-28 (e) - Game feel and UI polish
+- Fixed: particles, rings and damage numbers never disappeared (name clash), which also slowly made the game heavier.
+- Hits: enemies squash and flash white, +35% knockback, crit "ding". Defeats: knocked flat on the floor, crumbs, vanish in 0.55s (boss 1.1s). Small camera kick on kills.
+- Sounds: punchier hit, kill, super and boom.
+- Movement: snappier (accel 14 -> 24), squash/stretch when starting, stopping, rolling, landing and dashing.
+- Enemies come in through 6 swinging kitchen doors (85% of spawns). Health bars on elites and big enemies once hurt.
+- Cut-in banner for mixes, SUPER SUPER and MEGA MIX.
+- Damage numbers smaller, can be turned off in Settings.
+- UI: bouncier cartoon buttons, glossy HUD cards, shop as a food counter (plates + paper price tags), game over as a diner receipt.
