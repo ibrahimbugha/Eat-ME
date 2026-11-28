@@ -1391,7 +1391,7 @@ function decorBoss(g,bk){
 
 /* ---------- stages ---------- */
 const STAGES=[
-  {name:'The Big Kitchen',bg:0xffe2b0,wall:0xf3d9a4,trim:0xc9503a,floor:'kitchen',sky:['#ffbfa0','#fff1d0'],out:'gingham',paper:['#f8e2b4','#efcd92'],light:[0xfff6fa,0x8a6a78,.78,0xfff2dd,.9]},
+  {name:'The Big Kitchen',bg:0xffe2b0,wall:0xf3d9a4,trim:0xc9503a,floor:'kitchen',sky:['#ffbfa0','#fff1d0'],out:'gingham',paper:['#f8e2b4','#efcd92'],light:[0xfff6fa,0x8a6a78,.68,0xfff2dd,.78]},
   {name:'The Dining Hall',bg:0xd9b8e8,wall:0x8e5b73,trim:0xffd23f,floor:'wood',sky:['#a77ed0','#f2dcf7'],out:'carpet',paper:['#a06b86','#8b5872'],light:[0xfff0ff,0x6a4a6a,.74,0xffe6cc,.9]},
   {name:'The Food Festival',bg:0x9edcff,wall:0x4fa3d8,trim:0xff5d8f,floor:'grass',sky:['#5fbfff','#e6f8ff'],out:'meadow',paper:['#62b6e6','#4f9fd0'],light:[0xf2fbff,0x5a8a5a,.8,0xfffae6,.95]},
   {name:'The Neon Rooftop',bg:0x1c1740,wall:0x2d2a63,trim:0x5df2ff,floor:'night',sky:['#07051c','#3b2d80'],out:'city',paper:['#373277','#2c2864'],light:[0xc8c0ff,0x3a2a6a,.7,0xd0e0ff,.7]},
@@ -1430,8 +1430,7 @@ function floorTex(kind){
   const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
   if(kind==='kitchen'){
     const T=N/4;
-    for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#f6eedb':'#8fd6c1';x.fillRect(i*T,j*T,T,T);
-      const g=x.createLinearGradient(i*T,j*T,i*T+T,j*T+T);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.45,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(i*T,j*T,T,T);}
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#d8c6a4':'#5f9f8c';x.fillRect(i*T,j*T,T,T);}  // matte tiles: no white shine, darker so shots stand out
     x.strokeStyle='rgba(74,42,58,.22)';x.lineWidth=5;for(let k=0;k<=4;k++){x.beginPath();x.moveTo(k*T,0);x.lineTo(k*T,N);x.moveTo(0,k*T);x.lineTo(N,k*T);x.stroke();}
   }else if(kind==='wood'){
     const cols=['#b0703f','#bd7d4f','#a36537','#c48a59','#ad6c3c','#b97a49','#a8693a','#c28654'],P=N/8;
@@ -1861,6 +1860,7 @@ function checkEvolve(p){
     toast(tr('%1 is %2 now! More hungry people are coming...',tr(p.f.name),tr(t===2?'TASTY':'GOURMET')),'#ffd23f');if(t===3)award('tasty');
   }
 }
+const SHOT_EDGE=new THREE.MeshBasicMaterial({color:0x2a1424,side:THREE.BackSide});
 function shot(p,ang,o){
   if(p.bigT>0)o=Object.assign({},o,{sx:o.sx*2.2,sy:(o.sy||o.sx)*2.2,sz:(o.sz||o.sx)*2.2,dmg:o.dmg*2,r:(o.r||.5)*2,pierce:(o.pierce||1)+2});
   {const U=p.up||{};if(U.size||U.range||U.pierce||U.boom||U.freeze){const k=1+.12*(U.size||0);o=Object.assign({},o,{sx:o.sx*k,sy:o.sy&&o.sy*k,sz:o.sz&&o.sz*k,r:(o.r||.5)*k,life:o.life*(1+.15*(U.range||0)),pierce:(o.pierce||1)+(U.pierce||0)});
@@ -1868,6 +1868,7 @@ function shot(p,ang,o){
   const dx=Math.sin(ang),dz=Math.cos(ang),crit=Math.random()<(p.spOn==='lucky'?.5:p.crit),bg=1+.06*PL('big');
   const m=new THREE.Group();m.position.set(p.x+dx,.95,p.z+dz);m.rotation.y=ang;
   m.add(part(gSph,BM(o.col),0,0,0,o.sx*bg,(o.sy||o.sx)*bg,(o.sz||o.sx)*bg,false));
+  m.add(part(gSph,SHOT_EDGE,0,0,0,o.sx*bg*1.32+.05,(o.sy||o.sx)*bg*1.32+.05,(o.sz||o.sx)*bg*1.32+.05,false));
   if(pB.length<70){const gl=new THREE.Sprite(glowMat(o.col));const gs=Math.max(.9,o.sx*4.2)*bg;gl.scale.set(gs,gs,1);m.add(gl);}
   scene.add(m);
   pB.push({m,x:p.x+dx,z:p.z+dz,vx:dx*o.sp,vz:dz*o.sp,sp:o.sp,life:o.life*bg,age:0,dmg:o.dmg*dmgMul(p)*(crit?critMul()+(p.critB||0)+.25*((p.up&&p.up.critd)||0):1),crit,pierce:o.pierce||1,
@@ -4517,7 +4518,7 @@ function netBullet(a){
   // [id,x,z,vx,vz,life,col,sx,sy,sz,r,ret,bounce,spin,owner]
   const p=players[a[14]]||players[0];if(!p)return;
   const ang=Math.atan2(a[3],a[4]),m=new THREE.Group();m.position.set(a[1],.95,a[2]);m.rotation.y=ang;
-  m.add(part(gSph,BM(a[6]),0,0,0,a[7],a[8],a[9],false));
+  m.add(part(gSph,BM(a[6]),0,0,0,a[7],a[8],a[9],false));m.add(part(gSph,SHOT_EDGE,0,0,0,a[7]*1.32+.05,a[8]*1.32+.05,a[9]*1.32+.05,false));
   if(pB.length<70){const gl=new THREE.Sprite(glowMat(a[6]));const gs=Math.max(.9,a[7]*4.2);gl.scale.set(gs,gs,1);m.add(gl);}
   scene.add(m);
   const b={m,x:a[1],z:a[2],vx:a[3],vz:a[4],sp:Math.hypot(a[3],a[4]),life:a[5],age:0,dmg:0,crit:false,pierce:99,hit:new Set(),owner:p,r:a[10],ret:!!a[11],back:false,col:a[6],bounce:a[12],spin:a[13],net:1};
