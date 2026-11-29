@@ -18,6 +18,13 @@
   --sh:0 5px 0 var(--cocoa);color-scheme:light;
 }
 *{box-sizing:border-box}
+/* chapter palettes: the UI takes the colors of the place you fight in */
+body[data-st="1"]{--pink:#a65fd6;--pink2:#dcc1f2;--berry:#7b3fb0;--cream:#f4e6ff;--cream2:#e6d1fa;--bg:#e9d8f7;--muted:#6f5582}
+body[data-st="2"]{--pink:#2f9be0;--pink2:#a9dcfb;--berry:#1f73b5;--cream:#e6f6ff;--cream2:#cfeafc;--bg:#cdeeff;--muted:#4f6a80}
+body[data-st="3"]{--pink:#ff3fd0;--pink2:#ffb3f0;--berry:#b0209a;--cream:#ece6ff;--cream2:#d6ccff;--bg:#2d2a63;--butter:#7ff6ff;--butter2:#2fd8e8;--muted:#5d5490}
+body[data-st="4"]{--pink:#3d8bfd;--pink2:#bcd8ff;--berry:#2463c9;--cream:#eaf6ff;--cream2:#d2e9fa;--bg:#d6f2ff;--muted:#506a85}
+body[data-st="5"]{--pink:#5aa83c;--pink2:#c5ecae;--berry:#3d7f24;--cream:#f1fbdf;--cream2:#ddf2c4;--bg:#d4f0c0;--muted:#5a6b48}
+body[data-st="6"]{--pink:#1fb5c9;--pink2:#aeeef5;--berry:#13808f;--cream:#e3fbfd;--cream2:#c6f1f6;--bg:#bfe9f5;--muted:#4a6d75}
 html,body{height:100%}
 body{margin:0;padding-left:var(--gl);padding-right:var(--gr);background:var(--bg);color:var(--cocoa);font-family:var(--body);font-weight:700;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 input{-webkit-user-select:text;user-select:text}
@@ -1333,10 +1340,12 @@ const UPG=[
 
 /* ---------- people, dogs ---------- */
 const SHIRTS=[0xe94f64,0x3d8bfd,0x8bd450,0xf7b32b,0x9b6bdf,0x2ec4b6,0xff8fab];
+/* each enemy type wears its own color so you can tell them apart at a glance */
+const KIND_SHIRT={customer:0xff8fab,kid:0x8bd450,big:0xff8a3d,critic:0x3d8bfd,teleporter:0xff4fd8,summoner:0x0fa3a3};
 const SKINS=[0xffd7b5,0xe8b48a,0xc68a5e,0x8d5a3b,0xf3c9a0];
 function buildPerson(kind){
   const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
-  const shirt=SHIRTS[(Math.random()*SHIRTS.length)|0],skin=SKINS[(Math.random()*SKINS.length)|0];
+  const shirt=KIND_SHIRT[kind]!==undefined?KIND_SHIRT[kind]:SHIRTS[(Math.random()*SHIRTS.length)|0],skin=SKINS[(Math.random()*SKINS.length)|0];
   const bm=TM(shirt),hm=TM(skin);
   const legs=[];let orb=null,sack=null,capped=false;
   for(const s of[-1,1]){const l=part(gCyl,M(0x34405c),s*.2,.3,0,.14,.6,.14);inner.add(l);legs.push(l);}
@@ -1384,12 +1393,12 @@ function buildPerson(kind){
     orb=part(gSph,BM(0x7bd88f),-.62,1.6,.7,.2,.2,.2,false);inner.add(orb);
   }
   if(kind==='teleporter'){
-    bm.color.setHex(0x5b3a9a);
+    bm.color.setHex(0xff4fd8);
     inner.add(part(gDome,M(0x3f2670),0,1.98,-.04,.53,.5,.53));
     const sw=new THREE.Mesh(new THREE.TorusGeometry(.75,.05,6,24),BM(0xc9a8ff));sw.rotation.x=Math.PI/2;sw.position.y=1.0;inner.add(sw);orb=sw;
   }
   if(kind==='summoner'){
-    bm.color.setHex(0x4f9a5a);
+    bm.color.setHex(0x0fa3a3);
     inner.add(part(gDome,M(0xf2f2f2),0,2.1,0,.5,.35,.5));
     inner.add(part(gBox,M(0xffffff),0,1.15,.53,.6,.7,.05,false));
     inner.add(part(gCyl,M(0xb8c0cc),-.62,1.7,.7,.04,.8,.04,false));inner.add(part(gDome,M(0xb8c0cc),-.62,2.05,.7,.2,.15,.2,false));
@@ -1627,7 +1636,7 @@ function addRect(x,z,hw,hd,h,col,top){
 function addCirc(x,z,r){obstacles.push({t:1,x,z,r});}
 function buildStage(i){
   if(roomGroup)scene.remove(roomGroup);
-  netEv('S',[i]);stageIdx=i;const S=STAGES[i];snow=[];
+  netEv('S',[i]);stageIdx=i;const S=STAGES[i];snow=[];document.body.dataset.st=i;
   roomGroup=new THREE.Group();obstacles=[];scene.add(roomGroup);
   scene.background=skyTex(i);scene.fog=new THREE.Fog(new THREE.Color(S.sky[1]),75,175);
   hemi.color.setHex(S.light[0]);hemi.groundColor.setHex(S.light[1]);hemi.intensity=S.light[2]*.8;sun.color.setHex(S.light[3]);sun.intensity=S.light[4]*.78;
