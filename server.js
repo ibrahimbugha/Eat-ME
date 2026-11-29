@@ -22,6 +22,30 @@ const PERMS = {
 // beating a chapter unlocks a food for free (Frank, Tito, Coco, Eggbert, Cleo)
 const CH_FOOD = [null, 4, 5, 6, 7, 8];
 const permCost = (k, lvl) => Math.round(PERMS[k].base * (1 + 0.6 * lvl));
+// vending machine: one spin = 40% of the average price of the foods you still miss
+const VEND = { share: 0.4, min: 300, allOwned: 500, jackpot: 0.04, token: 0.12, jackpotMul: 3, dupXp: 300 };
+function vendPrice(d) {
+  const miss = FOOD_PRICE.filter((p, i) => p > 0 && !d.un[i]);
+  if (!miss.length) return VEND.allOwned;
+  return Math.max(VEND.min, Math.round(miss.reduce((s, p) => s + p, 0) / miss.length * VEND.share / 10) * 10);
+}
+const rand01 = () => crypto.randomInt(1000000) / 1000000;
+function vendRoll(d) {
+  const price = vendPrice(d), roll = rand01();
+  if (roll < VEND.jackpot) { const coins = price * VEND.jackpotMul; d.bank += coins; return { type: 'coins', coins, price }; }
+  if (roll < VEND.jackpot + VEND.token) {
+    const ks = Object.keys(PERMS).filter(k => (d.perm[k] || 0) < PERMS[k].max && !(PERMS[k].ch && (d.chap || 0) < PERMS[k].ch));
+    if (ks.length) { const k = ks[crypto.randomInt(ks.length)]; d.perm[k] = (d.perm[k] || 0) + 1; return { type: 'perm', key: k, lvl: d.perm[k], price }; }
+  }
+  // cheaper foods come out more often (weight = 1 / sqrt(price))
+  const pool = FOOD_PRICE.map((p, i) => i).filter(i => FOOD_PRICE[i] > 0);
+  const w = pool.map(i => 1 / Math.sqrt(FOOD_PRICE[i])), tot = w.reduce((s, x) => s + x, 0);
+  let r = rand01() * tot, fi = pool[pool.length - 1];
+  for (let k = 0; k < pool.length; k++) { r -= w[k]; if (r <= 0) { fi = pool[k]; break; } }
+  if (!d.un[fi]) { d.un[fi] = 1; return { type: 'food', food: fi, isNew: true, price }; }
+  const key = String(fi); d.xp[key] = (d.xp[key] || 0) + VEND.dupXp;
+  return { type: 'food', food: fi, isNew: false, xp: VEND.dupXp, price };
+}
 const SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 const today = (d = new Date()) => d.toISOString().slice(0, 10);
 const yesterday = () => today(new Date(Date.now() - 864e5));
@@ -113,7 +137,7 @@ function profile(u) {
   for (const k of Object.keys(PERMS)) costs[k] = permCost(k, d.perm[k] || 0);
   const ready = d.lastDaily !== today();
   for (let i = 0; i < FOOD_PRICE.length; i++) if (d.un[i] === undefined || d.un[i] === null) d.un[i] = FOOD_PRICE[i] === 0 ? 1 : 0; // older accounts had 12 foods
-  return { username: u.username, ach: d.ach || [], bank: d.bank, un: d.un, perm: d.perm, xp: d.xp, best: u.best, wins: u.wins, chap: d.chap || 0, streak: d.streak, dailyReady: ready, dailyReward: ready ? dailyReward(d).reward : 0, costs, prices: FOOD_PRICE };
+  return { username: u.username, ach: d.ach || [], bank: d.bank, un: d.un, perm: d.perm, xp: d.xp, best: u.best, wins: u.wins, chap: d.chap || 0, streak: d.streak, dailyReady: ready, dailyReward: ready ? dailyReward(d).reward : 0, costs, prices: FOOD_PRICE, vendPrice: vendPrice(d) };
 }
 
 /* ---------- web server ---------- */
@@ -211,6 +235,18 @@ app.post('/api/unlock', auth(async (req, res, id) => {
   if (!r) return res.status(401).json({ error: 'Please log in again' });
   if (r.out.err) return res.status(400).json({ error: r.out.err });
   res.json({ profile: profile(r.user) });
+}));
+
+app.post('/api/vend', limit(40, 60000), auth(async (req, res, id) => {
+  const r = await store.mutate(id, u => {
+    const d = u.data;
+    if (d.bank < vendPrice(d)) return { err: 'Not enough coins' };
+    d.bank -= vendPrice(d);
+    return vendRoll(d);
+  });
+  if (!r) return res.status(401).json({ error: 'Please log in again' });
+  if (r.out.err) return res.status(400).json({ error: r.out.err });
+  res.json({ prize: r.out, profile: profile(r.user) });
 }));
 
 app.post('/api/perm', auth(async (req, res, id) => {

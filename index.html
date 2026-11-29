@@ -91,6 +91,18 @@ button{font-family:inherit}
 #shop .item .tag2{background:#fff6d6;border-radius:4px 10px 10px 4px;transform:translateX(-50%) rotate(-3deg);padding-left:16px}
 #shop .item .tag2::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#6b3f22}
 #shop .item.cur{background:#fff3c2}
+#shop .item{--cc:#ffe27a;--cd:#c9871e;background:linear-gradient(180deg,var(--cc) 0 44%,#fffdf8 44%);padding-top:18px}
+#shop .item.cat-a{--cc:#ffc2c2;--cd:#e0475b}#shop .item.cat-d{--cc:#bff0de;--cd:#1f9e78}#shop .item.cat-s{--cc:#e3d3ff;--cd:#7b4fd6}#shop .item.cat-c{--cc:#ffe9a8;--cd:#c9871e}
+#shop .item.cur{background:linear-gradient(180deg,var(--cc) 0 44%,#fff3c2 44%);box-shadow:0 0 0 3px var(--cd),0 5px 0 var(--cocoa)}
+#shop .item .catb{position:absolute;top:3px;right:6px;font:800 9px var(--body);letter-spacing:.5px;color:#fff;background:var(--cd);border-radius:999px;padding:1px 6px}
+#shop .item .recb{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);font:800 10px var(--body);white-space:nowrap;color:#fff;background:#2fb67c;border:2px solid var(--cocoa);border-radius:999px;padding:0 7px;z-index:2;animation:recb 1.2s ease-in-out infinite alternate}
+@keyframes recb{to{transform:translateX(-50%) rotate(2deg) scale(1.06)}}
+#shop .item .ba{display:block;margin:3px 0 1px;font:800 15px var(--display);color:var(--cd);background:#fff;border:2px solid var(--cd);border-radius:999px;padding:0 8px;white-space:nowrap}
+#shop .item small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;margin-top:2px}
+#shop .item .lvl{font:800 10px var(--body);color:var(--muted);margin-top:2px}
+#shop .item.can .tag2{background:#c9f5df;color:#14724f}
+#shop .item.poor{opacity:.72;filter:saturate(.6)}#shop .item.poor .tag2{background:#ffd6dd;color:var(--bad)}
+#shop .item.max{opacity:.8}
 #shop .item.special .ico{background:none;width:auto;height:auto}
 #shoph{color:#fff}
 /* ---------- game over = receipt ---------- */
@@ -158,6 +170,27 @@ button.chip:hover{transform:translateY(-2px)}
 #title{flex-direction:column;justify-content:space-between;align-items:stretch;gap:8px;background:linear-gradient(to bottom,rgba(255,200,225,.55),rgba(255,200,225,0) 40%,rgba(255,200,225,0) 65%,rgba(255,200,225,.55));pointer-events:none}
 .tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
 @media (min-width:900px){.tcol{align-items:flex-start;padding-inline-start:5vw}.tcol .logo,.tcol .tag{text-align:start}}
+.vm{display:grid;grid-template-columns:1fr 64px;gap:8px;width:min(340px,100%);margin:4px auto 8px;padding:10px;background:linear-gradient(160deg,#ff8ab8,#e94e8a);border:4px solid var(--cocoa);border-radius:22px;box-shadow:0 6px 0 var(--cocoa),inset 0 3px 0 rgba(255,255,255,.4)}
+.vm-top{grid-column:1/-1;text-align:center;font:800 15px var(--display);color:#fff;letter-spacing:1px;background:#4a2a3a;border-radius:10px;padding:2px 0;text-shadow:0 0 8px #ff6fa5}
+.vm-win{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;background:linear-gradient(135deg,#e6fbff,#b9ecff);border:3px solid var(--cocoa);border-radius:12px;position:relative;overflow:hidden}
+.vm-win::after{content:"";position:absolute;inset:-20% 55% -20% -10%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);pointer-events:none}
+.vm-slot{display:grid;place-items:center;height:36px;font-size:24px;background:rgba(255,255,255,.7);border:2px solid rgba(74,42,58,.25);border-radius:9px;transition:transform .08s}
+.vm-slot.lit{background:var(--butter);border-color:var(--cocoa);transform:scale(1.1)}
+.vm-slot.win{animation:vmwin .6s ease-in-out infinite alternate}
+@keyframes vmwin{to{transform:scale(1.25);box-shadow:0 0 14px #ffd23f}}
+.vm.spin .vm-win{animation:vmshake .12s linear infinite}
+@keyframes vmshake{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+.vm-side{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center}
+.vm-coin{font-size:26px;background:#4a2a3a;border-radius:8px;width:48px;text-align:center;padding:2px 0}
+.vm-price{font:800 13px var(--display);color:#fff;background:#4a2a3a;border-radius:999px;padding:1px 8px}
+.vm-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--butter);border:3px solid var(--cocoa);font-size:15px;box-shadow:0 4px 0 var(--cocoa)}
+.vm-btn.on{transform:translateY(3px);box-shadow:0 1px 0 var(--cocoa);background:#ffb52e}
+.vm-tray{grid-column:1/-1;height:48px;background:#4a2a3a;border-radius:12px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 6px 10px rgba(0,0,0,.45)}
+.vm-prize{font-size:42px;line-height:1}.vm-prize.drop{animation:vmdrop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes vmdrop{0%{transform:translateY(-70px) rotate(-40deg)}100%{transform:none}}
+.vm-res{text-align:center;font:800 16px var(--display);border:3px solid var(--cocoa);border-radius:14px;padding:6px 10px;margin:0 auto 8px;width:min(340px,100%);background:#fff6ea;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.vm-res.jack{background:linear-gradient(90deg,#ffe27a,#ffb52e)}.vm-res.good{background:#c9f5df}
+.dish.poor .pr{color:var(--bad)}.vm-odds{font:700 12px/1.3 var(--body);color:var(--muted);text-align:center;margin:4px 6px 8px}
 .board{width:min(480px,100%);max-height:calc(100vh - 222px);min-height:120px;overflow:auto;background-color:var(--cream);background-image:repeating-linear-gradient(0deg,transparent 0 35px,rgba(74,42,58,.05) 35px 36px);border:5px solid var(--cocoa);border-radius:28px;box-shadow:0 8px 0 var(--cocoa);padding:12px 12px 10px;pointer-events:auto;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .board h3{font:800 23px var(--display);text-align:center;margin:0 0 6px;color:var(--berry);letter-spacing:.05em;text-transform:uppercase}
@@ -195,7 +228,7 @@ button.chip:hover{transform:translateY(-2px)}
 .selcard.s2{border-top:14px solid var(--gold)}.selcard.s3{border-top:14px solid #9b6bdf}
 .sp.s2{border-top:14px solid var(--gold)}.sp.s3{border-top:14px solid #9b6bdf}
 #h2,#h3{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#h2{left:var(--gl);background:linear-gradient(#fff6ea,#fff0bf)}#h3{right:var(--gr);background:linear-gradient(#fff6ea,#e7dbff)}
-#shop.four .item small,#shop.four .item .ba,#shop.four .item .dots,#shop.four .shoptop p{display:none}#shop.four .shelfgrid{gap:5px;grid-template-columns:repeat(6,1fr)}#shop.four .item .ico{font-size:22px}#shop.four .item b{font-size:11px}#shop.four .shoptop h2{font-size:24px}
+#shop.four .item small,#shop.four .item .ba,#shop.four .item .dots,#shop.four .item .lvl,#shop.four .item .catb,#shop.four .shoptop p{display:none}#shop.four .shelfgrid{gap:5px;grid-template-columns:repeat(6,1fr)}#shop.four .item .ico{font-size:22px}#shop.four .item b{font-size:11px}#shop.four .shoptop h2{font-size:24px}
 .selcard{background:var(--cream);border:5px solid var(--cocoa);border-radius:26px;box-shadow:0 7px 0 var(--cocoa);padding:10px 14px 14px;pointer-events:auto;font-family:var(--display);min-width:0;display:flex;flex-direction:column;gap:6px}
 .selcard.s0{border-top:14px solid var(--p1)}.selcard.s1{border-top:14px solid var(--p2)}
 .selcard.ready{background:#e9fff7}
@@ -768,6 +801,7 @@ const AR={
 const tr=(s,...a)=>{let r=(LANG==='ar'&&AR[s])||s;for(let i=0;i<a.length;i++)r=r.split('%'+(i+1)).join(a[i]);return r;};
 Object.assign(AR,{"Online": "أونلاين", "Play with a friend on another device": "العب مع صديق على جهاز آخر", "Play with a friend on another phone or computer. One of you hosts, the other joins with a code.": "العب مع صديق على هاتف أو حاسوب آخر. أحدكما يستضيف والآخر ينضم بالرمز.", "Host: Endless": "استضافة: بلا نهاية", "Host: Story": "استضافة: القصة", "Make a room, send the code to your friend": "أنشئ غرفة وأرسل الرمز لصديقك", "Join with code": "انضم بالرمز", "Type the 4-letter code below": "اكتب الرمز المكوّن من ٤ أحرف بالأسفل", "Type the 4-letter code first": "اكتب الرمز المكوّن من ٤ أحرف أولًا", "Send this code to your friend. They press Online, then Join with code.": "أرسل هذا الرمز لصديقك. يضغط أونلاين ثم انضم بالرمز.", "Room %1": "الغرفة %1", "Pick foods": "اختيار الأطعمة", "Choose your food together": "اختارا طعامكما معًا", "Leave online game": "غادر اللعبة الأونلاين", "Connecting... (the free server can take up to a minute to wake up)": "جارٍ الاتصال... (قد يحتاج الخادم المجاني دقيقة ليستيقظ)", "Cannot reach the online server. Check your internet.": "لا يمكن الوصول إلى الخادم. تحقق من الإنترنت.", "You left the online game": "غادرت اللعبة الأونلاين", "Connection lost. Reconnecting...": "انقطع الاتصال. جارٍ إعادة الاتصال...", "Could not reconnect. The online game ended.": "تعذّرت إعادة الاتصال. انتهت اللعبة الأونلاين.", "Waiting for your friend to join...": "بانتظار انضمام صديقك...", "Connected! Waiting for the host...": "تم الاتصال! بانتظار المضيف...", "Reconnected!": "تمت إعادة الاتصال!", "Friend connected!": "صديقك متصل!", "Your friend joined!": "انضم صديقك!", "The host closed the game": "المضيف أغلق اللعبة", "Your friend disconnected. Waiting for them to come back... (code %1)": "انقطع اتصال صديقك. بانتظار عودته... (الرمز %1)", "Your friend disconnected. They can rejoin with code %1": "انقطع اتصال صديقك. يمكنه العودة بالرمز %1", "The host disconnected. Waiting...": "انقطع اتصال المضيف. بالانتظار...", "Online game started! You are P2.": "بدأت اللعبة الأونلاين! أنت اللاعب ٢.", "Waiting for the host...": "بانتظار المضيف...", "offline": "غير متصل", "Online friend": "صديق أونلاين", "Your friend is not connected": "صديقك غير متصل", "Waiting for the host to start": "بانتظار أن يبدأ المضيف", "Waiting for the host to continue...": "بانتظار أن يتابع المضيف...", "No game with that code": "لا توجد لعبة بهذا الرمز", "That game is already full": "هذه اللعبة ممتلئة", "That game has ended": "انتهت هذه اللعبة", "Server is full, try again later": "الخادم ممتلئ، حاول لاحقًا", "Try again": "حاول مجددًا","DON'T EAT ME DINER": "مطعم لا تأكلني", "Order #%1": "طلب رقم %1", "TOTAL": "المجموع", "Thank you for saving the food!": "شكرًا لأنك أنقذت الطعام!", "Thank you for dining with us. Please do not get eaten next time!": "شكرًا لزيارتك. من فضلك لا تُؤكل في المرة القادمة!", "Damage numbers": "أرقام الضرر","Chef's Special": "طبق الشيف الخاص", "this wave only": "لهذه الموجة فقط", "Chef's Special: %1 (next wave)": "طبق الشيف: %1 (الموجة القادمة)", "Bought": "تم الشراء", "Golden Plate": "الطبق الذهبي", "double coins this wave": "عملات مضاعفة في هذه الموجة", "Giant Bites": "قضمات عملاقة", "all your shots are giant this wave": "كل طلقاتك عملاقة في هذه الموجة", "Volcano Pepper": "فلفل البركان", "double damage and speed this wave": "ضرر وسرعة مضاعفان في هذه الموجة", "Bubble Wrap": "غلاف الفقاعات", "3 bubbles block your first 3 bites this wave": "٣ فقاعات تصدّ أول ٣ قضمات في هذه الموجة", "Super Fridge": "الثلاجة الخارقة", "supers charge 3x faster this wave": "القوى تُشحن أسرع ٣ مرات في هذه الموجة", "Rocket Shoes": "حذاء الصاروخ", "run and shoot much faster this wave": "اركض وأطلق أسرع بكثير في هذه الموجة", "Sous Chef": "مساعد الشيف", "a little chef fights next to you all wave": "طاهٍ صغير يقاتل بجانبك طوال الموجة", "Frosty Kitchen": "المطبخ المثلّج", "every enemy comes in slowed this wave": "كل عدو يدخل بطيئًا في هذه الموجة", "Lucky Spoon": "ملعقة الحظ", "50% critical hits this wave": "٥٠٪ ضربات حرجة في هذه الموجة", "Full Pot": "القِدر الممتلئ", "start the wave with 5 supers and full hearts": "ابدأ الموجة بـ٥ قوى وقلوب كاملة","Crispy Coat":"غلاف مقرمش","+0.3s safe time after a bite":"+٠٫٣ ثانية أمان بعد القضمة","Toothpick Shots": "طلقات العود", "shots go through +1 more enemy": "الطلقات تخترق عدوًا إضافيًا", "Big Portions": "حصص كبيرة", "+12% shot size": "+١٢٪ حجم الطلقة", "Long Throw": "رمية بعيدة", "+15% shot range": "+١٥٪ مدى الطلقة", "Extra Helping": "حصة إضافية", "+12% chance to fire a bonus shot": "+١٢٪ فرصة لطلقة إضافية", "Sugar Rush": "اندفاع السكر", "hits charge your super 40% faster": "الضربات تشحن قوتك أسرع ٤٠٪", "Spare Super": "قوة احتياطية", "get 1 super stack right now": "احصل على قوة واحدة الآن", "Butter Slide": "زلقة الزبدة", "-12% roll cooldown": "-١٢٪ انتظار التدحرج", "Hot Sauce Skin": "جلد الصلصة الحارة", "when bitten, burn everyone close": "عندما تُقضم، تحرق كل من يقترب", "Lunch Bubble": "فقاعة الغداء", "a bubble blocks the first bite of every wave": "فقاعة تصدّ أول قضمة في كل موجة", "Snack Break": "استراحة وجبة", "heal 1 bite every few kills": "اشفِ قضمة كل بضعة إسقاطات", "Tip Jar": "جرة البقشيش", "+10% coins you pick up": "+١٠٪ من العملات التي تجمعها", "Popping Shots": "طلقات متفرقعة", "+7% chance a shot explodes": "+٧٪ فرصة أن تنفجر الطلقة", "Brain Freeze": "تجمّد الدماغ", "+8% chance a shot slows enemies": "+٨٪ فرصة أن تبطئ الطلقة الأعداء", "Sharp Knife": "سكين حادة", "critical hits do +25% more": "الضربات الحرجة أقوى بـ٢٥٪", "Slippery Sauce": "صلصة زلقة", "+5% chance to dodge a bite": "+٥٪ فرصة لتفادي القضمة", "%1 kills": "%1 إسقاط","New version ready! It loads next time you open the menu.":"نسخة جديدة جاهزة! ستُحمَّل عندما تفتح القائمة.","VEGETABLES!": "خضراوات!", "MYTHIC MIX!": "خلطة أسطورية!", "FUNNY MIX!": "خلطة مضحكة!", "New mix discovered!": "اكتشفت خلطة جديدة!", "Arena change!": "الساحة تتغير!", "SUPER SUPER!": "سوبر سوبر!", "SUPER SUPER": "سوبر سوبر", "Vegetable Day! Everyone runs from the broccoli!": "يوم الخضار! الجميع يهرب من البروكلي!", "Pineapple on pizza?! They run!": "أناناس على البيتزا؟! هربوا!", "Nobody wants to eat broccoli!": "لا أحد يريد أكل البروكلي!", "Cheep cheep!": "صو صو!", "MEGA MIX!": "الخلطة العملاقة!", "Pull your arm to drag the robot together! Roll = grab and throw, Super = slam": "اسحب ذراعك لتجرّا الروبوت معًا! التدحرج = امسك وارمِ، القوة = ضربة", "Dodged!": "تفادى!", "P%1: 5 supers! Hold super for SUPER SUPER": "اللاعب %1: ٥ قوى! اضغط مطوّلًا للسوبر سوبر", "Wave %1 cleared!": "تم تنظيف الموجة %1!", "Close": "إغلاق", "Mixes": "الخلطات", "Found %1 / %2": "وجدت %1 / %2", "Stand close to your partner. When both super buttons glow, both press super = MIX! Tap a line or a food to see a mix.": "قف قرب شريكك. عندما يتوهج زرا القوة، اضغطا القوة معًا = خلطة! المس خطًا أو طعامًا لترى الخلطة.", "MEGA MIX: both have 5 supers, stand close and both HOLD super for 2 seconds. You become a giant robot for 10 seconds! Each player pulls one arm.": "الخلطة العملاقة: عندما يملك كلاكما ٥ قوى، قفا متقاربين واضغطا القوة مطوّلًا ثانيتين. تصبحان روبوتًا عملاقًا لمدة ١٠ ثوانٍ! كل لاعب يسحب ذراعًا.", "All 40 super mixes and the MEGA MIX": "كل الخلطات الأربعين والخلطة العملاقة", "Falafel Fadi": "فادي فلافل", "Shawarma Sami": "سامي شاورما", "Banana Bana": "بانا موزة", "Pineapple Pino": "بينو أناناس", "Grape Gang": "عصابة العنب", "Coco Nut": "كوكو جوز الهند", "Popcorn Poppy": "بوبي فشار", "Fries Freddy": "فريدي بطاطا", "Pretzel Pretz": "بريتز بريتزل", "Chip Chip": "تشيب تشيبس", "Soda Fizz": "فيز صودا", "Milkshake Molly": "مولي ميلك شيك", "Broccoli Brock": "بروك بروكلي", "Falafel Frenzy": "جنون الفلافل", "Spit Spin": "دوران السيخ", "Peel Party": "حفلة القشور", "Spike Shell": "قشرة الأشواك", "Bunch Split": "انقسام العنقود", "Crack Slam": "ضربة الكسر", "Pop Storm": "عاصفة الفشار", "Fry Spray": "رشّ البطاطا", "Lasso": "الحبل", "Triple Pierce": "الاختراق الثلاثي", "Fizz Rocket": "صاروخ الفوران", "Straw Heal": "شفاء القشة", "Healthy Scream": "صرخة صحية", "Throws 12 hot falafel balls that bounce all over the arena.": "يرمي ١٢ كرة فلافل ساخنة ترتد في كل الساحة.", "Spins like a shawarma spit and slices everyone around.": "يدور مثل سيخ الشاورما ويقطّع كل من حوله.", "Drops 8 peels. Hungry people slip and fall.": "يرمي ٨ قشور. الجائعون ينزلقون ويسقطون.", "Shoots spikes out of his skin, hurting anyone close.": "يطلق الأشواك من قشرته ويؤذي كل من يقترب.", "5 little grapes jump out and fight beside you.": "تقفز ٥ حبات عنب صغيرة وتقاتل بجانبك.", "Cracks open and a coconut milk wave knocks everyone back.": "ينكسر وتخرج موجة حليب جوز الهند تدفع الجميع للخلف.", "Kernels pop and explode all around you.": "حبات الفشار تنفجر حولك في كل مكان.", "Sprays a super fast cone of fries for 3 seconds.": "يرشّ البطاطا بسرعة خارقة لمدة ٣ ثوانٍ.", "Ties everyone nearby together so they cannot move.": "يربط كل من حوله معًا فلا يستطيعون الحركة.", "Three long sharp chips that go through everything.": "ثلاث رقائق طويلة حادة تخترق كل شيء.", "Blasts into the air and lands with a fizzy explosion.": "ينطلق في الهواء ويهبط بانفجار فوّار.", "Heals your partner 2 bites and gives a short shield.": "يشفي شريكك قضمتين ويعطيه درعًا قصيرًا.", "Screams VEGETABLES! Every enemy nearby runs away.": "يصرخ خضراوات! كل عدو قريب يهرب.", "Fast crispy balls": "كرات مقرمشة سريعة", "Meat slice throw": "رمي شرائح اللحم", "Banana boomerang": "موزة مرتدة", "Spike shots": "طلقات الأشواك", "Grape pellets": "حبات العنب", "Huge slow coconuts": "جوز هند ضخم وبطيء", "Random popping kernels": "فشار عشوائي", "Machine-gun fries": "بطاطا رشاشة", "Twisty slowing shots": "طلقات ملتوية مبطئة", "Long sniper chips": "رقائق قناصة طويلة", "Bursting bubbles": "فقاعات متفجرة", "Healing cream shots": "طلقات كريمة شافية", "Floret shots": "طلقات البروكلي", "Balanced": "متوازن", "Brawler": "مقاتل", "Speedster": "سريع", "Bruiser": "قوي", "Trapper": "صانع الفخاخ", "Bomber": "مفجّر", "Support": "مساند", "Tank": "دبابة", "Summoner": "مستدعٍ", "Heavy hitter": "ضارب ثقيل", "Chaos": "فوضى", "Machine gun": "رشاش", "Sniper": "قنّاص", "Healer": "معالج", "Scary tank": "دبابة مخيفة", "Controller": "متحكّم", "Melee brawler": "مقاتل قريب", "Damage": "ضرر", "Pickle Hurricane": "إعصار المخلل", "Giant Pizza Wheel": "عجلة البيتزا العملاقة", "Chopstick Flurry": "عاصفة العيدان", "Glaze Meteor": "نيزك السكر", "Ketchup Tornado": "إعصار الكاتشب", "Volcano Taco": "تاكو البركان", "Ice Age": "العصر الجليدي", "Golden Egg": "البيضة الذهبية", "Birthday Party": "حفلة عيد الميلاد", "Watermelon Bomb": "قنبلة البطيخ", "Inferno": "الجحيم", "Noodle Galaxy": "مجرّة النودلز", "Falafel Fryer": "مقلاة الفلافل", "Mega Spit": "السيخ العملاق", "Banana Slide": "تزلج الموز", "Spike Rain": "مطر الأشواك", "Grape Army": "جيش العنب", "Coconut Bowling": "بولينغ جوز الهند", "Movie Theater": "السينما", "Supersize": "الحجم العملاق", "Knot Trap": "فخ العقد", "Chip Rain": "مطر الرقائق", "Shake It Up": "رجّها!", "Shake Bar": "بار الميلك شيك", "Vegetable Day": "يوم الخضار", "Black Sweet Hole": "الثقب الحلو الأسود", "Frozen Donut Quake": "زلزال الدونات المجمّد", "BBQ Party": "حفلة الشواء", "Fiesta Spin": "دوّامة الفيستا", "Egg Noodle Bomb": "قنبلة نودلز البيض", "Sundae Party": "حفلة السانداي", "Spicy Sushi Storm": "عاصفة السوشي الحارة", "Food Fusion": "اندماج الطعام", "Combo Meal": "وجبة كومبو", "Arab Feast": "الوليمة العربية", "Stadium Snack": "وجبة الملعب", "Movie Night": "ليلة الفيلم", "Dip Combo": "كومبو الغمس", "Banana Split": "بانانا سبليت", "The Big Burp": "التجشؤ الكبير", "Hawaiian Shock": "الصدمة الهاوايية", "Broccoli Surprise": "مفاجأة البروكلي", "Grape Soda Burp": "تجشؤ صودا العنب", "Chick Pop": "فرقعة الكتاكيت", "Tropical Storm": "العاصفة الاستوائية", "Fruit Salad": "سلطة الفواكه", "Vineyard": "الكرْم", "Tokyo Rush": "اندفاعة طوكيو", "Hot Hot Fiesta": "فيستا حارة جدًا", "Spicy Grill": "الشواية الحارة", "Street Food Cart": "عربة أكل الشارع", "Doner Spin": "دوران الدونر", "Coconut Cream Dome": "قبة كريمة جوز الهند", "Snack Attack": "هجوم الوجبات الخفيفة", "Salt Storm": "عاصفة الملح", "Green Team": "الفريق الأخضر", "Diner Classic": "كلاسيكية المطعم", "Bakery Party": "حفلة المخبز", "Breakfast Taco": "تاكو الفطور", "Banana Smoothie": "سموذي الموز", "Al Pastor": "آل باستور", "Island Roll": "لفّة الجزيرة", "Melon Splash": "رشّة البطيخ", "Noodle Wrap": "لفّة النودلز", "Ballpark Combo": "كومبو الملعب", "Mythic": "أسطوري", "Blast": "انفجار", "Team buff": "تقوية الفريق", "Trap": "فخ", "Helper": "مساعد", "Merge": "اندماج", "Arena": "الساحة", "Funny": "مضحك", "Shoot a bomb that opens a black sweet hole. It sucks every enemy in, then explodes them all.": "أطلق قنبلة تفتح ثقبًا حلوًا أسود. يسحب كل الأعداء إليه ثم يفجّرهم جميعًا.", "Freezes everyone, then a sugar shockwave and a ring of sprinkles.": "يجمّد الجميع، ثم موجة سكر صادمة وحلقة من الرشّات.", "Both get rage for 6 seconds and fire a huge ring of pickles.": "كلاكما يغضب لمدة ٦ ثوانٍ وتطلقان حلقة ضخمة من المخلل.", "A circle of fire around you plus 3 waves of spinning shells.": "دائرة نار حولكما و٣ موجات من القشور الدوّارة.", "Noodles pull everyone in, then a double egg rain.": "النودلز تسحب الجميع، ثم مطر بيض مضاعف.", "Both heal to full, get a shield, and everything nearby freezes.": "كلاكما يُشفى بالكامل ويحصل على درع، وكل ما حولكما يتجمّد.", "Four rings of rice and fire, plus a ring of flames on the floor.": "أربع حلقات من الأرز والنار، وحلقة لهب على الأرض.", "Summons a waiter robot that throws trays at the crowd for 8 seconds.": "يستدعي روبوت نادل يرمي الصواني على الحشد لمدة ٨ ثوانٍ.", "You fuse into a giant wrap that rolls through the crowd. Steer it together!": "تندمجان في لفّة عملاقة تتدحرج عبر الحشد. وجّهاها معًا!", "A stadium crowd appears and throws pretzels at every hungry person.": "يظهر جمهور ملعب ويرمي البريتزل على كل جائع.", "The lights go out. Enemies get lost in the dark and wander around.": "تنطفئ الأضواء. يضيع الأعداء في الظلام ويتجولون.", "Both shoot faster and run faster for 6 seconds, and heal 1 bite.": "كلاكما يطلق ويركض أسرع لمدة ٦ ثوانٍ، ويُشفى قضمة.", "Three giant banana slices cut through the whole arena.": "ثلاث شرائح موز عملاقة تقطع الساحة كلها.", "Both do a giant BURP. The shockwave blows everyone to the walls.": "كلاكما يتجشأ تجشؤًا عملاقًا. الموجة تدفع الجميع إلى الجدران.", "Every hungry person turns into a tiny pineapple pizza and runs away scared.": "كل جائع يتحول إلى بيتزا أناناس صغيرة ويهرب خائفًا.", "Every hungry person turns into broccoli and runs away crying.": "كل جائع يتحول إلى بروكلي ويهرب باكيًا.", "A purple burp makes bubbles that float enemies up into the air.": "تجشؤ بنفسجي يصنع فقاعات ترفع الأعداء في الهواء.", "Every hungry person turns into a baby chick and runs away cheeping.": "كل جائع يتحول إلى كتكوت صغير ويهرب وهو يصوصو.", "Strong wind blows enemies away and coconuts fall from the sky.": "رياح قوية تدفع الأعداء وجوز الهند يسقط من السماء.", "Summons a fruit bowl turret that shoots fruit for 10 seconds.": "يستدعي برج وعاء فواكه يطلق الفاكهة لمدة ١٠ ثوانٍ.", "Vines grow out of the floor and tie up every enemy that walks in.": "تنمو كروم من الأرض وتربط كل عدو يدخلها.", "Both get super speed, fast shooting and double damage for a short time.": "كلاكما يحصل على سرعة خارقة وإطلاق سريع وضرر مضاعف لفترة قصيرة.", "The floor turns into lava. It burns hungry people only.": "الأرض تتحول إلى حمم. تحرق الجائعين فقط.", "A ring of grill fire around you while the shawarma spins.": "حلقة نار شواء حولكما بينما تدور الشاورما.", "A food cart drives around running over hungry people.": "عربة طعام تتجول وتدهس الجائعين.", "You fuse into a giant spinning spit. Steer it into the crowd!": "تندمجان في سيخ عملاق يدور. وجّهاه نحو الحشد!", "A shield dome: nobody can bite you for 5 seconds, and you heal inside it.": "قبة درع: لا أحد يستطيع قضمكما لمدة ٥ ثوانٍ، وتُشفيان داخلها.", "Cluster bombs of chips and popcorn explode all over the arena.": "قنابل عنقودية من الرقائق والفشار تنفجر في كل الساحة.", "A salty blizzard. All enemies move super slowly for 7 seconds.": "عاصفة ملح. كل الأعداء يتحركون ببطء شديد لمدة ٧ ثوانٍ.", "Both blast off and crash down in a fire and fizz explosion.": "كلاكما ينطلق ثم يهبط بانفجار نار وفوران.", "Plants a broccoli tree turret. Enemies are scared to go near it.": "يزرع برج شجرة بروكلي. الأعداء يخافون الاقتراب منه.", "You fuse into a giant donut wheel that rolls over everything.": "تندمجان في عجلة دونات عملاقة تدهس كل شيء.", "Summons an oven turret that spits sprinkles for 9 seconds.": "يستدعي برج فرن يقذف الرشّات لمدة ٩ ثوانٍ.", "Sticky yolk puddles trap hungry people in place.": "برك صفار لزجة تحبس الجائعين في مكانهم.", "Both get faster for 6 seconds and heal 1 bite.": "كلاكما يصبح أسرع لمدة ٦ ثوانٍ ويُشفى قضمة.", "A spinning pineapple spit drops hot pieces everywhere.": "سيخ أناناس دوّار يُسقط قطعًا ساخنة في كل مكان.", "Big ocean waves push every enemy to the walls.": "أمواج محيط كبيرة تدفع كل الأعداء إلى الجدران.", "A huge wave of melon juice soaks and blasts the crowd.": "موجة ضخمة من عصير البطيخ تُغرق الحشد وتفجّره.", "Noodles wrap up everyone nearby, then the shawarma spins them.": "النودلز تلف كل من حولكما، ثم تدوّرهم الشاورما.", "Summons a stadium mascot that throws hot dogs for 9 seconds.": "يستدعي تميمة ملعب ترمي النقانق لمدة ٩ ثوانٍ.", "Any other pair: a big blast in both colours.": "أي زوج آخر: انفجار كبير بلونيكما.", "SUPER MIX!": "خلطة خارقة!", "Give a Heart": "أعطِ قلبًا", "give your partner 1 heart": "أعطِ شريكك قلبًا واحدًا", "P%1 gave P%2 a heart!": "اللاعب %1 أعطى اللاعب %2 قلبًا!"});
 Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'سحر أزرق! اللاعب %1 يطلق النار على صديقه لمدة ٤ ثوانٍ!','Blue magic! P%1 shots miss the enemies for 4 seconds':'سحر أزرق! طلقات اللاعب %1 تخطئ الأعداء لمدة ٤ ثوانٍ','SUPER!':'سوبر!','GIANT! P%1 stomps everything for 6 seconds':'عملاق! اللاعب %1 يدوس كل شيء لمدة ٦ ثوانٍ','MAGNET! P%1 pulls every coin':'مغناطيس! اللاعب %1 يجذب كل العملات','CLONE! A copy of P%1 fights for 8 seconds':'نسخة! نسخة من اللاعب %1 تقاتل لمدة ٨ ثوانٍ','RAGE PEPPER! P%1 leaves a fire trail for 6 seconds':'فلفل الغضب! اللاعب %1 يترك أثر نار لمدة ٦ ثوانٍ'});
+Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
 const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
 const UP_EMO={exec:'🗡️',tray:'🍽️',regen:'🍲',stkw:'🔋',elite:'💰',guard:'🦺',fury:'🔥',bossc:'🪓',dmg:'🌶️',rate:'✋',spd:'👟',hp:'🍖',cd:'⚡',crit:'🍀',mag:'🧲',heal:'🧻',heart:'💝',pierce:'🍢',size:'🍽️',range:'🎯',multi:'🍱',charge:'🍬',stk:'🔋',roll:'🧈',thorn:'🔥',bubble:'🫧',vamp:'🥪',coin:'🫙',boom:'💥',freeze:'🧊',critd:'🔪',dodge:'💦',coat:'🍗'};
@@ -3278,6 +3312,18 @@ function startSpecials(){
 }
 function endSpecials(){for(const p of players)clearSpecialFx(p);}
 const HEART_ITEM={k:'heart',name:'Give a Heart',desc:'give your partner 1 heart',repeat:true};
+const UP_CAT={dmg:'a',rate:'a',crit:'a',critd:'a',pierce:'a',size:'a',range:'a',multi:'a',boom:'a',exec:'a',fury:'a',bossc:'a',elite:'a',tray:'a',
+  hp:'d',heal:'d',heart:'d',roll:'d',thorn:'d',bubble:'d',vamp:'d',dodge:'d',coat:'d',regen:'d',guard:'d',
+  cd:'s',charge:'s',stk:'s',stkw:'s',freeze:'s',mag:'c',coin:'c',spd:'c'};
+const CAT_NAME={a:'ATTACK',d:'DEFENSE',s:'SUPER',c:'BONUS'};
+/* the card we suggest: heal when hurt, else the cheapest attack item you can afford */
+function recSlot(p){
+  const it=p.shop.items||[];let best=-1,bc=1e9;
+  const ok=(slot)=>{const i=it[slot];if(i==='S'||i===undefined)return false;const u=shopItem(i);if(u===HEART_ITEM)return false;if(!u.repeat&&p.up[u.k]>=u.max)return false;if(u.k==='stk'&&p.stk>=TUNING.stack.max)return false;return p.coins>=upCost(p,i);};
+  for(let s=0;s<it.length;s++){const i=it[s];if(i==='S')continue;const u=shopItem(i);if(u.k==='heal'&&p.hp<=p.maxHp/2&&ok(s))return s;}
+  for(let s=0;s<it.length;s++){if(!ok(s))continue;const u=shopItem(it[s]);if(u.repeat)continue;const c=upCost(p,it[s])*(UP_CAT[u.k]==='a'?.7:1);if(c<bc){bc=c;best=s;}}
+  return best;
+}
 function shopItem(i){return players.length>1&&UPG[i].k==='mag'?HEART_ITEM:UPG[i];}
 function chPrice(){return gameType==='story'&&curCh>1?1+TUNING.chapPrice*(curCh-1):1;}
 function upCost(p,i){
@@ -3376,7 +3422,7 @@ function renderShop(){
     if(key===shopKey[p.i])continue;shopKey[p.i]=key;
     el.hidden=false;el.textContent='';el.classList.toggle('isready',p.shop.ready);
     const h=elx('div','sph');h.appendChild(elx('span','','P'+(p.i+1)+' '+FOOD_EMO[p.fi]+' '+tr(p.f.name)));h.appendChild(elx('span','cn','🪙 '+fmt(p.coins)));el.appendChild(h);
-    const g=elx('div','shelfgrid');
+    const g=elx('div','shelfgrid'),rec=recSlot(p);
     (p.shop.items||[]).forEach((code,slot)=>{
       const cur=p.shop.cur===slot&&!p.shop.ready;
       if(code==='S'){
@@ -3389,11 +3435,17 @@ function renderShop(){
       }
       const i=code,u=shopItem(i),ht=u===HEART_ITEM,who=ht?mate:p;
       const lvl=u.repeat?0:p.up[u.k],maxed=!u.repeat&&lvl>=u.max,cost=upCost(p,i),full=u.k==='stk'?p.stk>=TUNING.stack.max:u.repeat&&who.hp>=who.maxHp;
-      const it=elx('div','item'+(cur?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':'')));
+      const cat=UP_CAT[u.k]||'c';
+      const it=elx('div','item cat-'+cat+(cur?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':' can')));
       if(slot<3)it.appendChild(elx('span','pin','📌'));else if(u.ch&&gameType==='story'&&u.ch===curCh)it.appendChild(elx('span','pin newb',tr('NEW')));
-      it.appendChild(elx('div','ico',UP_EMO[u.k]));it.appendChild(elx('b','',tr(u.name)));it.appendChild(elx('small','',tr(u.desc)));
-      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(p,u);if(st&&!maxed&&!full)it.appendChild(elx('span','ba',(ht?'P'+(mate.i+1)+' ':'')+st[0]+' ➜ '+st[1]));
-      if(!u.repeat){const d=elx('div','dots');for(let k=0;k<u.max;k++)d.appendChild(elx('i',k<lvl?'on':''));it.appendChild(d);}
+      it.appendChild(elx('span','catb',tr(CAT_NAME[cat])));
+      if(slot===rec)it.appendChild(elx('span','recb','👍 '+tr('Good pick')));
+      it.appendChild(elx('div','ico',UP_EMO[u.k]));it.appendChild(elx('b','',tr(u.name)));
+      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(p,u);
+      if(st&&!maxed&&!full)it.appendChild(elx('span','ba',(ht?'P'+(mate.i+1)+' ':'')+st[0]+' ➜ '+st[1]));
+      if(!st||maxed||full||cur)it.appendChild(elx('small','',tr(u.desc)));
+      it.title=tr(u.desc);
+      if(!u.repeat)it.appendChild(elx('span','lvl',tr('Lv %1/%2',lvl,u.max)));
       it.appendChild(elx('div','tag2',maxed?tr('MAX'):(full?(u.k==='stk'?'🔋 ':'❤ ')+tr('Full'):'🪙 '+fmt(cost))));
       it.onclick=()=>shopPick(p,slot);g.appendChild(it);
     });
@@ -4405,6 +4457,59 @@ function mixesStep(){
   }
   renderMixes();
 }
+/* ---------- vending machine: pay ~40% of a food price for a random prize (the server rolls it) ---------- */
+let vCur=0;const vend={phase:'idle',res:null,n:0,slots:Array(9).fill('❔')};
+function vendEmoji(p){if(!p)return'❔';if(p.type==='coins')return'💰';if(p.type==='perm'){const u=PERM_INFO.find(x=>x.k===p.key);return u?u.e:'⬆️';}return FOOD_EMO[p.food]||'🍽️';}
+function vendText(p){
+  if(p.type==='coins')return '💰 '+tr('JACKPOT! +%1 coins',fmt(p.coins));
+  if(p.type==='perm'){const u=PERM_INFO.find(x=>x.k===p.key);return '⬆️ '+tr('Free upgrade: %1 level %2',tr(u?u.name:p.key),p.lvl);}
+  const n=tr(FOODS[p.food].name);return p.isNew?'🎉 '+tr('NEW FOOD: %1!',n):'⭐ '+tr('You already have %1: +%2 XP for it',n,p.xp);
+}
+function vendSpin(){
+  if(!acct){toast(tr('Log in to use the vending machine'),'#ffd23f');sfx.block();return;}
+  if(vend.phase==='spin'||busy)return;
+  if(save.bank<(acct.vendPrice||0)){toast(tr('Not enough coins'),'#ff4d6d');sfx.block();return;}
+  const paid=acct.vendPrice||0;busy=true;vend.phase='spin';vend.res=null;vend.n++;save.bank-=paid;tKey='';sfx.buy();
+  const t0=performance.now(),pool=FOOD_EMO.concat(['💰','⬆️','💰']);let got=null,err=null;
+  api('/api/vend',{}).then(r=>{got=r;}).catch(e=>{err=e;});
+  const tick=()=>{
+    const el=performance.now()-t0;
+    if(err){busy=false;vend.phase='idle';save.bank+=paid;vend.slots.fill('❔');tKey='';toast(err.message,'#ff4d6d');sfx.block();return;}
+    if(got&&el>1900){vendDone(got);return;}
+    for(let k=0;k<9;k++)vend.slots[k]=pool[(Math.random()*pool.length)|0];
+    const lit=((el/90)|0)%9;
+    document.querySelectorAll('#vmWin .vm-slot').forEach((x,k)=>{x.textContent=vend.slots[k];x.classList.toggle('lit',k===lit);});
+    sfx.tick();setTimeout(tick,Math.min(240,55+el/12));
+  };
+  tick();
+}
+function vendDone(r){
+  busy=false;const p=r.prize;vend.res=p;vend.phase='done';vend.slots.fill('');vend.slots[4]=vendEmoji(p);
+  applyProfile(r.profile);tKey='';
+  if(p.type==='coins'){sfx.evolve();confetti(70);flashScreen('#ffd23f');}
+  else if(p.type==='perm'){sfx.evolve();confetti(25);}
+  else if(p.isNew){sfx.evolve();confetti(50);setTimeout(()=>{if(mode==='title'&&tView==='vend')showReveal(p.food);},1300);}
+  else sfx.pick();
+}
+function renderVend(el,head,line){
+  head('🎰 '+tr('Vending Machine'));
+  const price=acct?acct.vendPrice:0,ph=vend.phase;
+  const m=elx('div','vm'+(ph==='spin'?' spin':'')+(ph==='done'?' done':''));
+  m.appendChild(elx('div','vm-top','✨ '+tr('SNACK-O-MATIC')+' ✨'));
+  const w=elx('div','vm-win');w.id='vmWin';
+  for(let k=0;k<9;k++)w.appendChild(elx('span','vm-slot'+(ph==='done'&&k===4?' lit win':''),vend.slots[k]));
+  m.appendChild(w);
+  const sd=elx('div','vm-side');sd.appendChild(elx('div','vm-coin','🪙'));sd.appendChild(elx('div','vm-price',price?fmt(price):'-'));sd.appendChild(elx('div','vm-btn'+(ph==='spin'?' on':''),'▶'));m.appendChild(sd);
+  const tray=elx('div','vm-tray');tray.appendChild(elx('span','vm-prize'+(ph==='done'?' drop':''),ph==='done'?vendEmoji(vend.res):''));m.appendChild(tray);
+  el.appendChild(m);
+  if(ph==='done'&&vend.res){const p=vend.res;el.appendChild(elx('div','vm-res '+(p.type==='coins'?'jack':p.type==='perm'||p.isNew?'good':'dup'),vendText(p)));}
+  else if(ph==='spin')el.appendChild(elx('div','vm-res','🎲 '+tr('Spinning...')));
+  dish(el,'🎰',tr('Spin!'),ph==='spin'?tr('Spinning...'):'🪙 '+tr('Bank: %1 coins',fmt(save.bank)),price?'🪙 '+fmt(price):'',vCur===0,()=>{vCur=0;titleOk();});
+  if(acct&&ph!=='spin'&&save.bank<price)el.lastChild.classList.add('poor');
+  if(!acct)line('🔑 '+tr('Log in to use the vending machine'));
+  el.appendChild(elx('p','vm-odds',tr('Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)')+' · '+tr('Cheap foods come out more often. A food you already have becomes +300 XP for it.')));
+  dish(el,'↩️',tr('Back'),'','',vCur===1,()=>{vCur=1;titleOk();});el.lastChild.classList.add('stick');
+}
 /* ---------- title screen: the menu board ---------- */
 function titleOk(){
   sfx.pick();
@@ -4418,10 +4523,11 @@ function titleOk(){
     else if(tC===4)tView='prof';
     else if(tC===5)tView='ach';
     else if(tC===6){tView='upg';uCur=0;}
-    else if(tC===7)claimDaily();
-    else if(tC===8){tView='lead';leadRows=null;api('/api/leaderboard').then(r=>{leadRows=r.rows;tKey='';}).catch(()=>{leadRows=[];tKey='';});}
-    else if(tC===9){tView='how';tPage=0;tutPending=false;}
-    else if(tC===10){tView='set';sCur=0;}
+    else if(tC===7){tView='vend';vCur=0;if(vend.phase==='done'){vend.phase='idle';vend.res=null;}}
+    else if(tC===8)claimDaily();
+    else if(tC===9){tView='lead';leadRows=null;api('/api/leaderboard').then(r=>{leadRows=r.rows;tKey='';}).catch(()=>{leadRows=[];tKey='';});}
+    else if(tC===10){tView='how';tPage=0;tutPending=false;}
+    else if(tC===11){tView='set';sCur=0;}
     else logout();
   }else if(tView==='online'){onlineNav(0,0,true);}
   else if(tView==='how'){if(tPage<TUT.length-1)tPage++;else finishTut();}
@@ -4433,6 +4539,7 @@ function titleOk(){
     else{sfx.block();toast(tr('Beat chapter %1 first',cCur-1),'#ff4d6d');}
   }
   else if(tView==='upg'){if(uCur>=PERM_INFO.length)tView='main';else buyPerm(PERM_INFO[uCur].k);}
+  else if(tView==='vend'){if(vCur===1)tView='main';else vendSpin();}
   else{
     if(sCur===0){save.vol=(save.vol+1)%5;saveGame();}
     else if(sCur===1){save.music=save.music?0:1;saveGame();}
@@ -4458,7 +4565,7 @@ function favFood(){
   return b<0?0:b;
 }
 function renderTitle(){
-  const key=[tView,tCur,sCur,uCur,cCur,oCur,NET.on,NET.peer,NET.code,NET.status,save.chap,save.gfx,save.nums,tPage,save.vol,save.shake,save.music,save.bank,save.wins,save.best,acct?acct.username:'',acct?acct.dailyReady:'',JSON.stringify(save.perm),JSON.stringify(save.ach),save.un.join(''),leadRows?leadRows.length:-1,LANG,touchSeen].join('|');
+  const key=[tView,tCur,sCur,uCur,cCur,oCur,vCur,vend.phase,vend.n,acct?acct.vendPrice:0,NET.on,NET.peer,NET.code,NET.status,save.chap,save.gfx,save.nums,tPage,save.vol,save.shake,save.music,save.bank,save.wins,save.best,acct?acct.username:'',acct?acct.dailyReady:'',JSON.stringify(save.perm),JSON.stringify(save.ach),save.un.join(''),leadRows?leadRows.length:-1,LANG,touchSeen].join('|');
   if(key===tKey)return;tKey=key;
   if(lastBank>=0&&save.bank>lastBank)floatText($('chipBank'),'+'+(save.bank-lastBank)+' 🪙');
   lastBank=save.bank;
@@ -4480,6 +4587,7 @@ function renderTitle(){
       ['👤',tr('Profile'),tr('Your stats and foods'),''],
       ['🏅',tr('Achievements'),tr('Collect all the badges'),nA+'/'+ACH.length],
       ['⬆️',tr('Upgrades'),tr('Permanent boosts for every run'),permOwned()+'/'+PERM_TOTAL],
+      ['🎰',tr('Vending Machine'),tr('Spin for a random food. Feeling lucky?'),acct&&acct.vendPrice?'🪙 '+fmt(acct.vendPrice):''],
       ['🎁',tr('Daily Reward'),dr,acct&&acct.dailyReady?'🎉':''],
       ['🏆',tr('Leaderboard'),tr('Top players'),''],
       ['❓',tr('How to Play'),'',''],
@@ -4488,6 +4596,7 @@ function renderTitle(){
     ];
     items.forEach((it,i)=>{if(i===4)el.appendChild(elx('div','dsep'));dish(el,it[0],it[1],it[2],it[3],tCur===i,()=>{tCur=i;titleOk();});if(i>=4)el.lastChild.classList.add('mini');});
   }else if(tView==='online'){renderOnline(el,head,line,back);
+  }else if(tView==='vend'){renderVend(el,head,line);
   }else if(tView==='upg'){
     head('⬆️ '+tr('Upgrades'));
     line('🪙 '+tr('Bank: %1 coins',fmt(save.bank))+(acct?'':'  '+tr('(log in to buy upgrades)')));
@@ -4594,7 +4703,7 @@ function titleStep(dt){
   for(const g of showFoods)g.rotation.y+=dt*.9;
   for(const l of lockLbl)l.visible=false;
   const nav=(v,n)=>(up?(v+n-1)%n:dn?(v+1)%n:v);
-  if(tView==='main'){const o=tCur;tCur=nav(tCur,13);if(o!==tCur){sfx.tick();tNavMoved=true;}}
+  if(tView==='main'){const o=tCur;tCur=nav(tCur,14);if(o!==tCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='upg'){
     const o=uCur,n=PERM_INFO.length,C=window.innerWidth<700?2:4,lr=LANG==='ar'?-1:1;
     if(uCur===n){if(up)uCur=n-1;else if(dn)uCur=0;}
@@ -4602,6 +4711,7 @@ function titleStep(dt){
     if(o!==uCur){sfx.tick();tNavMoved=true;}
   }
   else if(tView==='online'){onlineNav(up,dn,false);}
+  else if(tView==='vend'){const o=vCur;vCur=nav(vCur,2);if(o!==vCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='chap'){const o=cCur;cCur=nav(cCur,CHAPTERS.length+1);if(o!==cCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='chal'){const o=kCur;kCur=nav(kCur,CHALLENGES.length+1);if(o!==kCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='how'){
