@@ -231,13 +231,21 @@ button.chip:hover{transform:translateY(-2px)}
 #menu{flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;background:linear-gradient(to bottom,rgba(255,200,225,.5),rgba(255,200,225,0) 30%,rgba(255,200,225,0) 45%,rgba(255,200,225,.8));pointer-events:none}
 .modechip{font:800 clamp(18px,3vw,30px) var(--display);color:var(--cream);-webkit-text-stroke:7px var(--cocoa);paint-order:stroke fill;text-align:center}
 .selwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;width:100%;margin:0 auto;align-items:end}
+.selwrap.withadd{grid-template-columns:1fr 1fr auto}
 .selwrap.four{grid-template-columns:repeat(4,1fr);max-width:1400px;gap:8px}.selwrap.four .selcard{font-size:90%}.selwrap.four .pwr{display:none}
 .selcard.s2{border-top:14px solid var(--gold)}.selcard.s3{border-top:14px solid #9b6bdf}
 .sp.s2{border-top:14px solid var(--gold)}.sp.s3{border-top:14px solid #9b6bdf}
 #h2,#h3{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#h2{left:var(--gl);background:linear-gradient(#fff6ea,#fff0bf)}#h3{right:var(--gr);background:linear-gradient(#fff6ea,#e7dbff)}
 #shop.four .item small,#shop.four .item .ba,#shop.four .item .dots,#shop.four .item .lvl,#shop.four .item .catb,#shop.four .shoptop p{display:none}#shop.four .shelfgrid{gap:5px;grid-template-columns:repeat(6,1fr)}#shop.four .item .ico{font-size:22px}#shop.four .item b{font-size:11px}#shop.four .shoptop h2{font-size:24px}
+
+.selwrap.four .selcard.empty{justify-self:center}
+.addp{display:flex;align-items:center;gap:6px;pointer-events:auto;cursor:pointer;background:var(--cream);border:4px solid var(--cocoa);border-radius:999px;box-shadow:0 5px 0 var(--cocoa);padding:4px 14px 4px 6px;font:800 16px var(--display);color:var(--cocoa);transition:transform .1s}
+.addp:hover{transform:translateY(-2px)}.addp:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cocoa)}
+.addp .plus{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#fff;border:3px solid var(--cocoa);font:900 26px/1 Arial,sans-serif;padding-bottom:2px}
+.selcard.s2 .addp .plus{background:var(--gold)}.selcard.s3 .addp .plus{background:#9b6bdf}
 .selcard{background:var(--cream);border:5px solid var(--cocoa);border-radius:26px;box-shadow:0 7px 0 var(--cocoa);padding:10px 14px 14px;pointer-events:auto;font-family:var(--display);min-width:0;display:flex;flex-direction:column;gap:6px}
 .selcard.s0{border-top:14px solid var(--p1)}.selcard.s1{border-top:14px solid var(--p2)}
+.selcard.empty{background:none;border:0!important;box-shadow:none;padding:0;align-self:end;justify-self:end;width:auto}
 .selcard.ready{background:#e9fff7}
 .selhd{display:flex;justify-content:space-between;align-items:center}
 .pbadge{background:var(--cocoa);color:var(--cream);border-radius:12px;padding:0 12px;font-weight:800;font-size:15px}
@@ -818,6 +826,7 @@ Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'س�
 Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 Object.assign(AR,{'Hot stoves! Stay off the glowing burners.':'مواقد ساخنة! ابتعد عن الشعلات المتوهجة.','Chandeliers are falling! Watch for the shadows.':'الثريات تسقط! انتبه للظلال.','Fireworks! Run from the glowing circles.':'ألعاب نارية! اهرب من الدوائر المتوهجة.','Laser sweep! Roll through the beam.':'شعاع ليزر! تدحرج عبر الشعاع.','Freezing mist! It slows everyone down.':'ضباب متجمد! يبطئ الجميع.','Pan Banger':'ضارب المقلاة','Slams his frying pan on the floor near you.':'يضرب مقلاته على الأرض بقربك.','Watch the red circle and step out of it.':'راقب الدائرة الحمراء واخرج منها.','Juice Waiter':'نادل العصير','Throws sticky grape juice that slows you down.':'يرمي عصير عنب لزجاً يبطئك.','Do not stand in purple puddles.':'لا تقف في البرك البنفسجية.','Balloon Kid':'طفل البالون','Pops into two hungry kids when you beat him.':'ينفجر إلى طفلين جائعين عندما تهزمه.','Be ready for the kids that jump out.':'استعد للأطفال الذين يقفزون منه.','Neon Ghost':'شبح النيون','Almost invisible from far away, and takes half damage then.':'شبه خفي من بعيد، ويتلقى نصف الضرر حينها.','Fight him up close when he is solid.':'قاتله من قريب عندما يصبح صلباً.','Ice Cube':'مكعب الثلج','His bite freezes you and makes you slow.':'قضمته تجمّدك وتبطئك.','Keep him away with shots and rolls.':'أبعده بالطلقات والتدحرج.','Snow Thrower':'رامي الثلج','Throws big snowballs that land where you stand.':'يرمي كرات ثلج كبيرة تسقط حيث تقف.','Keep moving when you see a blue circle.':'استمر بالحركة عندما ترى دائرة زرقاء.'});
 Object.assign(AR,{'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
+Object.assign(AR,{'Add player %1':'أضف اللاعب %1','Close':'إغلاق'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
 const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
 const UP_EMO={exec:'🗡️',tray:'🍽️',regen:'🍲',stkw:'🔋',elite:'💰',guard:'🦺',fury:'🔥',bossc:'🪓',dmg:'🌶️',rate:'✋',spd:'👟',hp:'🍖',cd:'⚡',crit:'🍀',mag:'🧲',heal:'🧻',heart:'💝',pierce:'🍢',size:'🍽️',range:'🎯',multi:'🍱',charge:'🍬',stk:'🔋',roll:'🧈',thorn:'🔥',bubble:'🫧',vamp:'🥪',coin:'🫙',boom:'💥',freeze:'🧊',critd:'🔪',dodge:'💦',coat:'🍗'};
@@ -3827,18 +3836,29 @@ function xpBar(fi){
   const xp=save.xp[fi]||0,lv=foodLevel(fi),cur=lv===1?0:25*(lv-1)*(lv-1),nxt=25*lv*lv;
   const w=elx('div','xp'),i=document.createElement('i');i.style.width=(lv>=10?100:clamp((xp-cur)/(nxt-cur),0,1)*100)+'%';w.appendChild(i);return w;
 }
+let addOpen=-1;
 function slotsShown(){return NET.on?2:(slots[1]||slots[2]||slots[3]?(slots[2]||slots[3]?4:3):2);}
 function renderSlots(){
-  const nS=slotsShown();document.querySelector('.selwrap').classList.toggle('four',nS>2);
+  const nS=slotsShown(),joined=slots.filter(Boolean).length,sw=document.querySelector('.selwrap');sw.classList.toggle('four',joined>2);sw.classList.toggle('withadd',joined<=2&&nS>2);
   for(let i=0;i<4;i++){
     const s=slots[i],el=$('slot'+i);el.hidden=i>=nS;if(i>=nS)continue;
     const O=s?ownerOf(s.who):null;
-    const key=s?[PH.code,s.fi,s.ready,s.dev.id,s.who,O.un[s.fi],O.bank,accts.length,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey()+PH.code+PH.busy+PH.wait+Object.keys(PH.st).join(',');
+    const key=s?[PH.code,s.fi,s.ready,s.dev.id,s.who,O.un[s.fi],O.bank,accts.length,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey()+PH.code+PH.busy+PH.wait+addOpen+Object.keys(PH.st).join(',');
     if(key===menuKey[i])continue;menuKey[i]=key;
     el.className='selcard s'+i+(s&&s.ready?' ready':'');
     el.textContent='';
+    if(s&&addOpen===i)addOpen=-1;
+    /* empty slot: just a small + button, so the foods stay visible. Press it to choose how this player plays */
+    if(!s&&addOpen!==i&&PH.wait!==i){
+      el.className+=' empty';
+      const b=elx('button','addp');b.type='button';b.title=tr('Add player %1',i+1);
+      b.appendChild(elx('span','plus','+'));b.appendChild(elx('span','pl','P'+(i+1)));
+      b.onclick=()=>{addOpen=i;menuKey.fill(null);};el.appendChild(b);
+      continue;
+    }
     const hd=elx('div','selhd');hd.appendChild(elx('span','pbadge','P'+(i+1)));hd.appendChild(elx('span','dev',s?devLabel(s.dev):''));
     if(s){const lv=elx('button','chip','✖ '+(LANG==='ar'?'تغيير':'Change'));lv.type='button';lv.style.padding='0 10px';lv.style.fontSize='13px';lv.onclick=()=>leaveSlot(i);hd.appendChild(lv);}
+    else{const cl=elx('button','chip','✖');cl.type='button';cl.title=tr('Close');cl.style.padding='0 10px';cl.onclick=()=>{addOpen=-1;if(PH.wait===i)PH.wait=-1;menuKey.fill(null);};hd.appendChild(cl);}
     el.appendChild(hd);
     if(s&&s.dev.type!=='net'&&s.dev.type!=='remote'){const w=elx('button','chip whochip','👤 '+O.name+' ▾');w.type='button';w.title=tr('Who is playing? (power button)');w.onclick=()=>cycleWho(i);el.appendChild(w);}
     if(!s){
