@@ -817,6 +817,7 @@ Object.assign(AR,{"Online": "أونلاين", "Play with a friend on another dev
 Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'سحر أزرق! اللاعب %1 يطلق النار على صديقه لمدة ٤ ثوانٍ!','Blue magic! P%1 shots miss the enemies for 4 seconds':'سحر أزرق! طلقات اللاعب %1 تخطئ الأعداء لمدة ٤ ثوانٍ','SUPER!':'سوبر!','GIANT! P%1 stomps everything for 6 seconds':'عملاق! اللاعب %1 يدوس كل شيء لمدة ٦ ثوانٍ','MAGNET! P%1 pulls every coin':'مغناطيس! اللاعب %1 يجذب كل العملات','CLONE! A copy of P%1 fights for 8 seconds':'نسخة! نسخة من اللاعب %1 تقاتل لمدة ٨ ثوانٍ','RAGE PEPPER! P%1 leaves a fire trail for 6 seconds':'فلفل الغضب! اللاعب %1 يترك أثر نار لمدة ٦ ثوانٍ'});
 Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 Object.assign(AR,{'Hot stoves! Stay off the glowing burners.':'مواقد ساخنة! ابتعد عن الشعلات المتوهجة.','Chandeliers are falling! Watch for the shadows.':'الثريات تسقط! انتبه للظلال.','Fireworks! Run from the glowing circles.':'ألعاب نارية! اهرب من الدوائر المتوهجة.','Laser sweep! Roll through the beam.':'شعاع ليزر! تدحرج عبر الشعاع.','Freezing mist! It slows everyone down.':'ضباب متجمد! يبطئ الجميع.','Pan Banger':'ضارب المقلاة','Slams his frying pan on the floor near you.':'يضرب مقلاته على الأرض بقربك.','Watch the red circle and step out of it.':'راقب الدائرة الحمراء واخرج منها.','Juice Waiter':'نادل العصير','Throws sticky grape juice that slows you down.':'يرمي عصير عنب لزجاً يبطئك.','Do not stand in purple puddles.':'لا تقف في البرك البنفسجية.','Balloon Kid':'طفل البالون','Pops into two hungry kids when you beat him.':'ينفجر إلى طفلين جائعين عندما تهزمه.','Be ready for the kids that jump out.':'استعد للأطفال الذين يقفزون منه.','Neon Ghost':'شبح النيون','Almost invisible from far away, and takes half damage then.':'شبه خفي من بعيد، ويتلقى نصف الضرر حينها.','Fight him up close when he is solid.':'قاتله من قريب عندما يصبح صلباً.','Ice Cube':'مكعب الثلج','His bite freezes you and makes you slow.':'قضمته تجمّدك وتبطئك.','Keep him away with shots and rolls.':'أبعده بالطلقات والتدحرج.','Snow Thrower':'رامي الثلج','Throws big snowballs that land where you stand.':'يرمي كرات ثلج كبيرة تسقط حيث تقف.','Keep moving when you see a blue circle.':'استمر بالحركة عندما ترى دائرة زرقاء.'});
+Object.assign(AR,{'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
 const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
 const UP_EMO={exec:'🗡️',tray:'🍽️',regen:'🍲',stkw:'🔋',elite:'💰',guard:'🦺',fury:'🔥',bossc:'🪓',dmg:'🌶️',rate:'✋',spd:'👟',hp:'🍖',cd:'⚡',crit:'🍀',mag:'🧲',heal:'🧻',heart:'💝',pierce:'🍢',size:'🍽️',range:'🎯',multi:'🍱',charge:'🍬',stk:'🔋',roll:'🧈',thorn:'🔥',bubble:'🫧',vamp:'🥪',coin:'🫙',boom:'💥',freeze:'🧊',critd:'🔪',dodge:'💦',coat:'🍗'};
@@ -1995,7 +1996,7 @@ function rumble(p,ms,strong,weak){
     if(gp&&gp.vibrationActuator&&gp.vibrationActuator.playEffect)gp.vibrationActuator.playEffect('dual-rumble',{startDelay:0,duration:ms,weakMagnitude:weak,strongMagnitude:strong}).catch(()=>{});
   }catch(e){}
 }
-const EDGES=['confirm','roll','power','start','left','right','up','down','back'];
+const EDGES=['confirm','roll','power','start','left','right','up','down','back','circle','tri'];
 function poll(dev){
   if(dev.type==='net')return netPoll(dev);if(dev.type==='remote')return netEmpty();
   const cur={},s={mx:0,mz:0,ax:0,az:0,fire:false};
@@ -2013,7 +2014,7 @@ function poll(dev){
       const std=gp.mapping==='standard',ai=std?2:(gp.axes.length>=6?2:2),aj=std?3:(gp.axes.length>=6?5:3);
       s.ax=dz(gp.axes[ai]||0);s.az=dz(gp.axes[aj]||0);
       s.fire=b(7)||b(5)||Math.hypot(s.ax,s.az)>.45;
-      cur.confirm=b(0);cur.roll=b(0);cur.power=b(2)||b(1)||b(3)||b(6);cur.start=b(9);cur.back=b(8);
+      cur.confirm=b(0);cur.roll=b(0);cur.power=b(2)||b(1)||b(3)||b(6);cur.start=b(9);cur.back=b(8);cur.circle=b(1);cur.tri=b(3);
     }
   }else if(dev.type==='touch'){
     const dz=v=>Math.abs(v)<.18?0:v;
@@ -3560,19 +3561,29 @@ function shopPick(p,i){
   const sh=p.shop;if(sh.ready||shopGrace>0)return;
   sh.cur=i;
   if(i===SHOP_READY){sh.ready=true;sfx.evolve();}
-  else{const it=sh.items[i];if(it==='S')buySpecial(p);else if(it!==undefined)buyUpg(p,it,p);}
+  else{const it=sh.items[i];if(it==='S')buySpecial(p);else if(it!==undefined)buyUpg(p,it,giftTo(p)||p);}
   shopKey[p.i]=null;
 }
+/* triangle / V / roll: switch who you buy for (you -> P2 -> P3 ... -> you) */
+function shopGift(p){
+  if(netGuest()){if(p===players[1])netSend({k:'pick',g:1});return;}
+  const sh=p.shop;if(sh.ready)return;
+  const others=players.filter(q=>q!==p);if(!others.length){sfx.block();return;}
+  const at=sh.gift===false?-1:others.findIndex(q=>q.i===sh.gift),nx=others[at+1];
+  sh.gift=nx?nx.i:false;sfx.pick();shopKey[p.i]=null;
+}
+function giftTo(p){if(p.shop.gift===false||p.shop.gift===undefined)return null;return players.find(q=>q.i===p.shop.gift&&q!==p)||null;}
 function shopUnready(p){if(netGuest()){if(p===players[1])netSend({k:'pick',un:1});return;}p.shop.ready=false;shopKey[p.i]=null;}
 function renderShop(){
   for(const p of players){
     if(p.dev.type==='net'||p.dev.type==='remote'){$('sp'+p.i).hidden=true;continue;}
-    const el=$('sp'+p.i),mate=players.find(q=>q!==p);
-    const key=[p.coins,p.shop.cur,p.shop.ready,(p.shop.items||[]).join(','),p.special?p.special.k+p.special.bought:'',p.hp,p.maxHp,p.stk,mate?mate.hp:0,Object.values(p.up).join(','),LANG].join('|');
+    const el=$('sp'+p.i),mate=players.find(q=>q!==p),gt=giftTo(p),tg=gt||p;
+    const key=[p.coins,p.shop.cur,p.shop.ready,p.shop.gift,tg.hp,tg.maxHp,tg.stk,Object.values(tg.up).join(','),(p.shop.items||[]).join(','),p.special?p.special.k+p.special.bought:'',p.hp,p.maxHp,p.stk,mate?mate.hp:0,Object.values(p.up).join(','),LANG].join('|');
     if(key===shopKey[p.i])continue;shopKey[p.i]=key;
     el.hidden=false;el.textContent='';el.classList.toggle('isready',p.shop.ready);
     const h=elx('div','sph');h.appendChild(elx('span','','P'+(p.i+1)+' '+FOOD_EMO[p.fi]+' '+tr(p.f.name)));h.appendChild(elx('span','cn','🪙 '+fmt(p.coins)));el.appendChild(h);
-    const g=elx('div','shelfgrid'),rec=recSlot(p);
+    if(gt)el.appendChild(elx('div','giftbar','🎁 '+tr('Buying for P%1 with your coins',gt.i+1)+' '+FOOD_EMO[gt.fi]));
+    const g=elx('div','shelfgrid'),rec=gt?-1:recSlot(p);
     (p.shop.items||[]).forEach((code,slot)=>{
       const cur=p.shop.cur===slot&&!p.shop.ready;
       if(code==='S'){
@@ -3583,15 +3594,15 @@ function renderShop(){
         sp.appendChild(elx('div','tag2',S.bought?'✔ '+tr('Bought'):'🪙 '+fmt(c)));
         sp.onclick=()=>shopPick(p,slot);g.appendChild(sp);return;
       }
-      const i=code,u=shopItem(i),ht=u===HEART_ITEM,who=ht?mate:p;
-      const lvl=u.repeat?0:p.up[u.k],maxed=!u.repeat&&lvl>=u.max,cost=upCost(p,i),full=u.k==='stk'?p.stk>=TUNING.stack.max:u.repeat&&who.hp>=who.maxHp;
+      const i=code,u=shopItem(i),ht=u===HEART_ITEM,who=ht?mate:tg;
+      const lvl=u.repeat?0:tg.up[u.k],maxed=!u.repeat&&lvl>=u.max,cost=upCost(tg,i),full=u.k==='stk'?tg.stk>=TUNING.stack.max:u.repeat&&who.hp>=who.maxHp;
       const cat=UP_CAT[u.k]||'c';
-      const it=elx('div','item cat-'+cat+(cur?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':' can')));
+      const it=elx('div','item cat-'+cat+(gt?' gift':'')+(cur?' cur':'')+(maxed||full?' max':(p.coins<cost?' poor':' can')));
       if(slot<3)it.appendChild(elx('span','pin','📌'));else if(u.ch&&gameType==='story'&&u.ch===curCh)it.appendChild(elx('span','pin newb',tr('NEW')));
       it.appendChild(elx('span','catb',tr(CAT_NAME[cat])));
       if(slot===rec)it.appendChild(elx('span','recb','👍 '+tr('Good pick')));
       it.appendChild(elx('div','ico',UP_EMO[u.k]));it.appendChild(elx('b','',tr(u.name)));
-      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(p,u);
+      const st=ht?[mate.hp+'❤',(mate.hp+1)+'❤']:upStat(tg,u);
       if(st&&!maxed&&!full)it.appendChild(elx('span','ba',(ht?'P'+(mate.i+1)+' ':'')+st[0]+' ➜ '+st[1]));
       if(!st||maxed||full||cur)it.appendChild(elx('small','',tr(u.desc)));
       it.title=tr(u.desc);
@@ -3602,10 +3613,12 @@ function renderShop(){
     el.appendChild(g);
     const row=elx('div','shopbtns');
     const rd=elx('button','btn '+(p.shop.ready?'mint':'pink')+(p.shop.cur===SHOP_READY&&!p.shop.ready?' cur pulse':''),p.shop.ready?'✔ '+tr('READY! (tap to undo)'):tr('Ready for the next wave'));
-    rd.type='button';rd.onclick=()=>{if(p.shop.ready)shopUnready(p);else shopPick(p,SHOP_READY);};row.appendChild(rd);el.appendChild(row);
+    rd.type='button';rd.onclick=()=>{if(p.shop.ready)shopUnready(p);else shopPick(p,SHOP_READY);};row.appendChild(rd);
+    if(mate&&!p.shop.ready){const gb=elx('button','btn '+(gt?'mint':'butter'),'🎁 '+(gt?tr('Gift: P%1',gt.i+1):tr('Gift')));gb.type='button';gb.onclick=()=>shopGift(p);row.appendChild(gb);}
+    el.appendChild(row);
   }
   for(let i=players.length;i<4;i++)$('sp'+i).hidden=true;
-  $('shopp').textContent=tr('📌 always here · 3 new picks every shop · A buys · B ready · %1s',Math.max(0,Math.ceil(shopT)));
+  $('shopp').textContent=tr('✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s',Math.max(0,Math.ceil(shopT)));
 }
 function shopNav(c,dx,dy){
   if(c===SHOP_READY){if(dy<0)return 4;if(dy>0)return 1;return c;}
@@ -3623,9 +3636,11 @@ function shopStep(dt){
     if(!sh.ready){
       const dx=s.rightP?1:(s.leftP?-1:0),dy=s.downP?1:(s.upP?-1:0);
       if(dx||dy){sh.cur=shopNav(sh.cur,dx,dy);sfx.tick();shopKey[p.i]=null;}
+      const pad=p.dev.type==='pad',readyP=pad?s.circleP:s.powerP,giftP=pad?s.triP:s.rollP;
       if(s.confirmP&&shopGrace<=0)shopPick(p,sh.cur);
-      if(s.powerP){sh.ready=true;shopKey[p.i]=null;}
-    }else if(s.powerP)shopUnready(p);
+      if(giftP&&shopGrace<=0)shopGift(p);
+      if(readyP){sh.ready=true;sfx.evolve();shopKey[p.i]=null;}
+    }else if(p.dev.type==='pad'?s.circleP:s.powerP)shopUnready(p);
     if(!sh.ready)all=false;
     p.anim+=dt*3;p.body.position.y=Math.abs(Math.sin(p.anim))*.1;
     p.g.position.y=0;
@@ -5129,7 +5144,7 @@ function netData(d){
   if(netHost()){
     if(d.k==='i'){NET.in=d;NET.inT=performance.now();return;}
     if(d.k==='lobby'){NET.peerSlot=d;if(slots[1]&&slots[1].dev.type==='net'){slots[1].fi=clamp(d.fi|0,0,NF-1);slots[1].ready=!!d.ready;menuKey[1]=null;}return;}
-    if(d.k==='pick'&&mode==='shop'&&players[1]){const P=players[1];if(d.un)shopUnready(P);else{const sh=P.shop;if(!sh.ready&&shopGrace<=0)shopPick(P,d.i);}return;}
+    if(d.k==='pick'&&mode==='shop'&&players[1]){const P=players[1];if(d.g){shopGift(P);return;}if(d.un)shopUnready(P);else{const sh=P.shop;if(!sh.ready&&shopGrace<=0)shopPick(P,d.i);}return;}
     if(d.k==='pause'&&mode==='play'){setPause(true);return;}
     if(d.k==='resume'&&mode==='pause'){setPause(false);return;}
     return;
