@@ -3795,7 +3795,7 @@ function slotConfirm(i){
   if(s.ready)return;
   const O=ownerOf(s.who);
   if(O.un[s.fi]||(gameType==='challenge'&&i===0)){s.ready=true;sfx.evolve();menuKey[i]=null;}
-  else if(O.guest){sfx.block();toast(tr('Guests cannot buy. Pick another food or an account.'),'#ff4d6d');}
+  else if(O.guest&&!acct){sfx.block();toast(tr('Guests cannot buy. Pick another food or an account.'),'#ff4d6d');}
   else if(O.a){if(O.bank>=PRICE[s.fi]&&!busy){busy=true;const fi=s.fi,a=O.a;apiT('/api/unlock',{food:fi},a.t).then(r=>{a.prof=r.profile;saveAccts();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}else sfx.block();}
   else if(save.bank>=PRICE[s.fi]){
     if(acct){if(!busy){busy=true;const fi=s.fi;api('/api/unlock',{food:fi}).then(r=>{applyProfile(r.profile);refreshLocks();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}}
@@ -3892,9 +3892,10 @@ function renderSlots(){
     const act=elx('div','selact');
     const b=elx('button','btn');b.type='button';
     if(!un){
-      if(O.guest){b.className='btn dim';b.textContent='🔒 '+tr('LOCKED');}
-      else if(O.bank>=PRICE[s.fi]){b.className='btn butter';b.textContent='🔓 '+tr('Unlock for %1',PRICE[s.fi]+' 🪙');}
-      else{b.className='btn dim';b.textContent='🔒 '+tr('Needs %1 (you have %2)',PRICE[s.fi]+' 🪙',O.bank);}
+      const ob=O.guest?save.bank:O.bank;
+      if(O.guest&&!acct){b.className='btn dim';b.textContent='🔒 '+tr('LOCKED');}
+      else if(ob>=PRICE[s.fi]){b.className='btn butter';b.textContent='🔓 '+tr('Unlock for %1',PRICE[s.fi]+' 🪙');}
+      else{b.className='btn dim';b.textContent='🔒 '+tr('Needs %1 (you have %2)',PRICE[s.fi]+' 🪙',ob);}
       b.onclick=()=>slotConfirm(i);
     }else if(s.ready){b.className='btn mint';b.textContent='✔ '+tr('Ready! (tap to change)');b.onclick=()=>slotUndo(i);}
     else{b.className='btn pink';b.textContent=tr('Lock in');b.onclick=()=>slotConfirm(i);}
