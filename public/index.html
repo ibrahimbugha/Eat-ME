@@ -197,6 +197,7 @@ button.chip:hover{transform:translateY(-2px)}
 @keyframes vmdrop{0%{transform:translateY(-70px) rotate(-40deg)}100%{transform:none}}
 .vm-res{text-align:center;font:800 16px var(--display);border:3px solid var(--cocoa);border-radius:14px;padding:6px 10px;margin:0 auto 8px;width:min(340px,100%);background:#fff6ea;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
 .vm-res.jack{background:linear-gradient(90deg,#ffe27a,#ffb52e)}.vm-res.good{background:#c9f5df}
+.bankbox{display:flex;flex-direction:column;gap:8px;margin:8px 6px}.bankbox input{font:700 16px var(--body);padding:10px 12px;border-radius:12px;border:3px solid var(--cocoa,#5a3a2e);background:#fff}.bankq{display:flex;gap:6px;justify-content:center}
 .dish.poor .pr{color:var(--bad)}.vm-odds{font:700 12px/1.3 var(--body);color:var(--muted);text-align:center;margin:4px 6px 8px}
 .board{width:min(480px,100%);max-height:calc(100vh - 222px);min-height:120px;overflow:auto;background-color:var(--cream);background-image:repeating-linear-gradient(0deg,transparent 0 35px,rgba(74,42,58,.05) 35px 36px);border:5px solid var(--cocoa);border-radius:28px;box-shadow:0 8px 0 var(--cocoa);padding:12px 12px 10px;pointer-events:auto;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
@@ -726,7 +727,7 @@ const AR={
 'Story Mode':'وضع القصة','Beat 20 waves and 4 bosses to win':'اهزم ٢٠ موجة و٤ زعماء لتفوز','Endless Mode':'الوضع اللانهائي','How many waves can you survive?':'كم موجة تستطيع النجاة منها؟',
 'Profile':'ملفي','Your stats and foods':'إحصائياتك وأطعمتك','Achievements':'الإنجازات','Collect all the badges':'اجمع كل الشارات',
 'Upgrades':'التحسينات','Permanent boosts for every run':'تعزيزات دائمة لكل جولة','Daily Reward':'المكافأة اليومية','Ready! +%1 coins':'جاهزة! +%1 عملة','Come back tomorrow':'عُد غداً','Log in to claim':'سجّل الدخول لتستلمها',
-'Leaderboard':'المتصدرون','Top players':'أفضل اللاعبين','How to Play':'كيف تلعب','Settings':'الإعدادات','Log out':'تسجيل الخروج','Log in / Sign up':'دخول / تسجيل','Signed in as %1':'مسجّل باسم %1','Playing as a guest':'تلعب كضيف',
+'Leaderboard':'المتصدرون','Top players':'أفضل اللاعبين','How to Play':'كيف تلعب','Settings':'الإعدادات','Log out':'تسجيل الخروج','Secret Bank':'البنك السري','Password needed':'يحتاج كلمة سر','Log in first':'سجّل الدخول أولاً','Coins go to: %1':'العملات تذهب إلى: %1','Password':'كلمة السر','Give coins':'أعطني عملات','Wrong password':'كلمة السر خاطئة','Amount: 1 to 1000000':'المبلغ: من 1 إلى 1000000','Log in / Sign up':'دخول / تسجيل','Signed in as %1':'مسجّل باسم %1','Playing as a guest':'تلعب كضيف',
 'Volume':'الصوت','Music':'الموسيقى','Screen shake':'اهتزاز الشاشة','Language':'اللغة','On':'يعمل','Off':'متوقف','Left / Right or A to change':'يمين / يسار أو A للتغيير','Left / Right or A to toggle':'يمين / يسار أو A للتبديل',
 'Loading... (the server may be waking up)':'جارٍ التحميل... (قد يكون الخادم نائماً)','No scores yet, or the server is not reachable.':'لا توجد نتائج بعد، أو أن الخادم غير متاح.','wave %1, %2 wins':'الموجة %1، %2 انتصار',
 'Bank: %1 coins':'البنك: %1 عملة','(log in to buy upgrades)':'(سجّل الدخول لشراء التحسينات)','MAX':'الأقصى','Lv %1':'م %1','Lv %1/%2':'م %1/%2','coins':'عملة',
@@ -3945,6 +3946,7 @@ function menuStep(dt){
 }
 
 /* ---------- title screen, modes, bank ---------- */
+let bankPw='',bankAmt=1000;
 let waveHit=false,tCur=0,sCur=0,uCur=0,tView='main',tKey='',gameType='story',runGain=0,won=false,leadRows=null,busy=false,bpRef=null,runSaved=true,runErr='',runStart=0;
 /* ---------- story: a tutorial + 5 chapters of 20 waves (boss at wave 20, mini boss at wave 10) ---------- */
 const GAME_VERSION='1.0';
@@ -4719,9 +4721,11 @@ function titleOk(){
     else if(tC===9){tView='lead';leadRows=null;api('/api/leaderboard').then(r=>{leadRows=r.rows;tKey='';}).catch(()=>{leadRows=[];tKey='';});}
     else if(tC===10){tView='how';tPage=0;tutPending=false;}
     else if(tC===11){tView='set';sCur=0;}
+    else if(tC===12){tView='bank';}
     else logout();
   }else if(tView==='online'){onlineNav(0,0,true);}
   else if(tView==='how'){if(tPage<TUT.length-1)tPage++;else finishTut();}
+  else if(tView==='bank'){tView='main';bankPw='';}
   else if(tView==='lead'||tView==='prof'||tView==='ach'||tView==='about')tView=tView==='about'?'set':'main';
   else if(tView==='chal'){if(kCur>=CHALLENGES.length)tView='main';else{curChal=kCur;gameType='challenge';tView='main';toSelect();}}
   else if(tView==='chap'){
@@ -4783,6 +4787,7 @@ function renderTitle(){
       ['🏆',tr('Leaderboard'),tr('Top players'),''],
       ['❓',tr('How to Play'),'',''],
       ['⚙️',tr('Settings'),'',''],
+      ['💰',tr('Secret Bank'),tr('Password needed'),''],
       [acct?'🚪':'🔑',acct?tr('Log out'):tr('Log in / Sign up'),acct?tr('Signed in as %1',acct.username):tr('Playing as a guest'),'']
     ];
     items.forEach((it,i)=>{if(i===4)el.appendChild(elx('div','dsep'));dish(el,it[0],it[1],it[2],it[3],tCur===i,()=>{tCur=i;titleOk();});if(i>=4)el.lastChild.classList.add('mini');});
@@ -4820,6 +4825,23 @@ function renderTitle(){
       if(!open)el.lastChild.classList.add('lockd');
     });
     back(cCur===CHAPTERS.length);
+  }else if(tView==='bank'){
+    head('💰 '+tr('Secret Bank'));
+    if(!acct){line('🔑 '+tr('Log in first'));back(true);el.scrollTop=0;return;}
+    line(tr('Coins go to: %1',acct.username));
+    const box=elx('div','bankbox');
+    const pw=document.createElement('input');pw.type='password';pw.id='bankPass';pw.placeholder=tr('Password');pw.autocomplete='off';pw.value=bankPw;pw.oninput=()=>{bankPw=pw.value;};
+    const am=document.createElement('input');am.type='number';am.id='bankAmt';am.min=1;am.max=1000000;am.value=bankAmt;am.oninput=()=>{bankAmt=+am.value||1000;};
+    box.append(pw,am);
+    const qr=elx('div','bankq');[1000,10000,100000].forEach(n=>{const q=elx('button','btn small','+'+fmt(n));q.type='button';q.onclick=()=>{am.value=n;bankAmt=n;};qr.appendChild(q);});
+    const go=elx('button','btn pink',tr('Give coins'));go.type='button';go.id='bankGo';
+    go.onclick=()=>{
+      ensureAudio();if(busy)return;busy=true;
+      api('/api/admin/coins',{pass:pw.value,amount:+am.value}).then(r=>{applyProfile(r.profile);toast('+'+fmt(r.amount)+' 🪙','#ffd23f');sfx.evolve();confetti(40);})
+        .catch(e=>{sfx.block();toast(tr(e.message),'#ff4d6d');}).finally(()=>{busy=false;});
+    };
+    box.append(qr,go);el.appendChild(box);
+    back(false);
   }else if(tView==='about'){
     head('ℹ️ '+tr('About'));
     const ab=elx('div','about');
@@ -4894,7 +4916,7 @@ function titleStep(dt){
   for(const g of showFoods)g.rotation.y+=dt*.9;
   for(const l of lockLbl)l.visible=false;
   const nav=(v,n)=>(up?(v+n-1)%n:dn?(v+1)%n:v);
-  if(tView==='main'){const o=tCur;tCur=nav(tCur,14);if(o!==tCur){sfx.tick();tNavMoved=true;}}
+  if(tView==='main'){const o=tCur;tCur=nav(tCur,15);if(o!==tCur){sfx.tick();tNavMoved=true;}}
   else if(tView==='upg'){
     const o=uCur,n=PERM_INFO.length,C=window.innerWidth<700?2:4,lr=LANG==='ar'?-1:1;
     if(uCur===n){if(up)uCur=n-1;else if(dn)uCur=0;}

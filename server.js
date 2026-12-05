@@ -286,6 +286,19 @@ app.post('/api/ach', limit(30, 60000), auth(async (req, res, id) => {
   res.json({ profile: profile(r.user) });
 }));
 
+/* secret bank: only the owner knows the password (only a scrambled copy is stored here) */
+const ADMIN_HASH = process.env.ADMIN_HASH || '3f2697a0b858f9f4e5fa075561479591:fbfb75d1d822aca9898e20e5d9f97b698ff3490302ab6a2b4914b807e7f71cc0';
+app.post('/api/admin/coins', limit(5, 60000), auth(async (req, res, id) => {
+  const b = req.body || {};
+  if (typeof b.pass !== 'string' || b.pass.length > 64 || !checkPass(b.pass, ADMIN_HASH)) return res.status(403).json({ error: 'Wrong password' });
+  const amount = Math.floor(+b.amount || 0);
+  if (!(amount >= 1 && amount <= 1000000)) return res.status(400).json({ error: 'Amount: 1 to 1000000' });
+  const r = await store.mutate(id, u => { u.data.bank += amount; return {}; });
+  if (!r) return res.status(401).json({ error: 'Please log in again' });
+  console.log('ADMIN: +' + amount + ' coins to ' + r.user.username);
+  res.json({ amount, profile: profile(r.user) });
+}));
+
 app.get('/api/leaderboard', wrap(async (req, res) => { res.json({ rows: await store.top(10) }); }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
