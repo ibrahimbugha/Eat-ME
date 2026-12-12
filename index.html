@@ -827,6 +827,7 @@ Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'س�
 Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 Object.assign(AR,{'Hot stoves! Stay off the glowing burners.':'مواقد ساخنة! ابتعد عن الشعلات المتوهجة.','Chandeliers are falling! Watch for the shadows.':'الثريات تسقط! انتبه للظلال.','Fireworks! Run from the glowing circles.':'ألعاب نارية! اهرب من الدوائر المتوهجة.','Laser sweep! Roll through the beam.':'شعاع ليزر! تدحرج عبر الشعاع.','Freezing mist! It slows everyone down.':'ضباب متجمد! يبطئ الجميع.','Pan Banger':'ضارب المقلاة','Slams his frying pan on the floor near you.':'يضرب مقلاته على الأرض بقربك.','Watch the red circle and step out of it.':'راقب الدائرة الحمراء واخرج منها.','Juice Waiter':'نادل العصير','Throws sticky grape juice that slows you down.':'يرمي عصير عنب لزجاً يبطئك.','Do not stand in purple puddles.':'لا تقف في البرك البنفسجية.','Balloon Kid':'طفل البالون','Pops into two hungry kids when you beat him.':'ينفجر إلى طفلين جائعين عندما تهزمه.','Be ready for the kids that jump out.':'استعد للأطفال الذين يقفزون منه.','Neon Ghost':'شبح النيون','Almost invisible from far away, and takes half damage then.':'شبه خفي من بعيد، ويتلقى نصف الضرر حينها.','Fight him up close when he is solid.':'قاتله من قريب عندما يصبح صلباً.','Ice Cube':'مكعب الثلج','His bite freezes you and makes you slow.':'قضمته تجمّدك وتبطئك.','Keep him away with shots and rolls.':'أبعده بالطلقات والتدحرج.','Snow Thrower':'رامي الثلج','Throws big snowballs that land where you stand.':'يرمي كرات ثلج كبيرة تسقط حيث تقف.','Keep moving when you see a blue circle.':'استمر بالحركة عندما ترى دائرة زرقاء.'});
 Object.assign(AR,{'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
+Object.assign(AR,{'Phone connected directly':'الهاتف متصل مباشرة'});
 Object.assign(AR,{'Add player %1':'أضف اللاعب %1','Close':'إغلاق'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
 const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
@@ -1991,6 +1992,29 @@ window.addEventListener('keyup',e=>keysDown.delete(e.code));
 window.addEventListener('blur',()=>keysDown.clear());
 window.addEventListener('pointerdown',ensureAudio);
 window.addEventListener('gamepadconnected',()=>{padSeen=true;});
+/* mouse / touchpad: moving it turns mouse aim on (auto-fire at the cursor), pressing C goes back to keys only */
+const mouse={x:0,y:0,on:false,l:false,r:false,tl:false,tr:false};
+window.addEventListener('mousemove',e=>{if(!mouse.on&&Math.abs(e.movementX)+Math.abs(e.movementY)<3)return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;});
+window.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('button,input,a'))return;mouse.x=e.clientX;mouse.y=e.clientY;if(mode!=='play')return;if(e.button===0)mouse.l=mouse.tl=true;if(e.button===2)mouse.r=mouse.tr=true;});
+window.addEventListener('mouseup',e=>{if(e.button===0)mouse.l=false;if(e.button===2)mouse.r=false;});
+window.addEventListener('blur',()=>{mouse.l=mouse.r=false;});
+window.addEventListener('contextmenu',e=>{if(mode==='play')e.preventDefault();});
+window.addEventListener('keydown',e=>{
+  if(e.code==='KeyC')mouse.on=false;
+  /* someone is really using WASD: a controller plugged in later must not take this seat */
+  if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code))for(const s of slots)if(s&&s.dev.id==='kb1')s.auto=false;
+});
+let mouseRay=null;
+function mouseAim(dev){
+  const k=players.findIndex(p=>p.dev===dev);if(k<0)return null;
+  let cam=camera,x=0,y=0,w=innerWidth,h=innerHeight;
+  if(save.cam==='split'&&players.length>1){cam=splitCams[k];w/=2;h/=players.length>2?2:1;x=(k%2)*w;y=Math.floor(k/2)*h;}
+  mouseRay=mouseRay||new THREE.Raycaster();
+  mouseRay.setFromCamera({x:(mouse.x-x)/w*2-1,y:1-(mouse.y-y)/h*2},cam);
+  const o=mouseRay.ray.origin,d=mouseRay.ray.direction;if(d.y>-.01)return null;
+  const t=(1-o.y)/d.y,dx=o.x+d.x*t-players[k].x,dz=o.z+d.z*t-players[k].z,m=Math.hypot(dx,dz);
+  return m<.3?null:[dx/m,dz/m];
+}
 const devs={};
 function devFor(id,type,idx){return devs[id]||(devs[id]={id,type,idx,prev:{}});}
 function getPads(){
@@ -2013,7 +2037,7 @@ function poll(dev){
   if(dev.type==='phone'){
     const q=PH.st[dev.idx]||{};
     s.mx=q.mx||0;s.mz=q.mz||0;s.fire=!!q.fire;
-    cur.confirm=!!q.fire;cur.roll=!!q.roll;cur.power=!!q.power;cur.start=!!q.start;
+    cur.confirm=!!q.fire;cur.roll=!!(q.roll||q.tr);cur.power=!!(q.power||q.tp);cur.start=!!(q.start||q.ts);q.tr=q.tp=q.ts=false;
   }else if(dev.type==='pad'){
     const gp=getPads()[dev.idx];
     if(gp){
@@ -2037,6 +2061,12 @@ function poll(dev){
     const k=c=>keysDown.has(c)?1:0;
     s.mx=k(K.r)-k(K.l);s.mz=k(K.d)-k(K.u);s.fire=!!k(K.f);
     cur.confirm=!!k(K.f);cur.roll=!!k(K.ro);cur.power=!!k(K.po);cur.start=false;
+    if(dev.idx===1){
+      /* WASD player can also use Space/E, and aim with the mouse or touchpad */
+      cur.roll=cur.roll||!!k('Space');cur.power=cur.power||!!k('KeyE');
+      const aim=mouse.on&&mode==='play'?mouseAim(dev):null;
+      if(aim){s.ax=aim[0];s.az=aim[1];s.fire=true;cur.roll=cur.roll||mouse.r||mouse.tr;cur.power=cur.power||mouse.l||mouse.tl;mouse.tl=mouse.tr=false;}
+    }
   }
   cur.left=s.mx<-.6;cur.right=s.mx>.6;cur.up=s.mz<-.6;cur.down=s.mz>.6;
   for(const n of EDGES){s[n]=!!cur[n];s[n+'P']=!!cur[n]&&!dev.prev[n];}
@@ -3785,7 +3815,7 @@ function devLabel(d){
   if(d.type==='phone')return '📱 '+(PH.names[d.idx]||tr('Phone'));
   if(d.type==='pad')return '🎮 '+tr('Controller')+' '+(d.idx+1);
   if(d.type==='touch')return '👆 '+tr('Touch');
-  return d.idx===1?'⌨️ WASD + C V B':'⌨️ ← ↑ ↓ → + , . /';
+  return d.idx===1?'⌨️🖱️ WASD':'⌨️ ← ↑ ↓ → + , . /';
 }
 function connectedPads(){const a=[];for(const gp of getPads())if(gp&&gp.connected)a.push(gp.index);return a;}
 function padsKey(){return connectedPads().join(',')+'|'+slots.map(s=>s?s.dev.id:'-').join(',');}
@@ -3865,7 +3895,7 @@ function renderSlots(){
     if(!s){
       el.appendChild(elx('div','small',LANG==='ar'?'اختر طريقة اللعب:':'How will this player play?'));
       const opt=(label,dev)=>{const o=elx('button','btn small',label);o.type='button';o.style.margin='3px 0';o.style.width='100%';o.onclick=()=>joinSlot(i,dev);el.appendChild(o);};
-      if(!hasDev('kb1'))opt('⌨️ '+(LANG==='ar'?'لوحة المفاتيح: WASD':'Keyboard: WASD + C V B'),devFor('kb1','kb',1));
+      if(!hasDev('kb1'))opt('⌨️ '+(LANG==='ar'?'لوحة المفاتيح: WASD + الماوس':'Keyboard: WASD + mouse'),devFor('kb1','kb',1));
       if(!hasDev('kb2'))opt('⌨️ '+(LANG==='ar'?'لوحة المفاتيح: الأسهم':'Keyboard: Arrows + , . /'),devFor('kb2','kb',2));
       const pads=connectedPads();
       pads.forEach(x=>{if(!hasDev('pad'+x))opt('🎮 '+tr('Controller')+' '+(x+1),devFor('pad'+x,'pad',x));});
@@ -4350,7 +4380,7 @@ function qrMatrix(text){
 function qrCanvas(text,px){const M=qrMatrix(text),N=M.length,q=4,c=document.createElement('canvas');c.width=c.height=(N+q*2)*px;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a1424';for(let y=0;y<N;y++)for(let i=0;i<N;i++)if(M[y][i])x.fillRect((i+q)*px,(y+q)*px,px,px);c.className='qr';return c;}
 
 /* ---------- phones as controllers: the big screen opens a pad room, phones join with the code ---------- */
-const PH={ws:null,code:'',st:{},names:{},wait:-1,busy:false};
+const PH={ws:null,code:'',rtc:{},st:{},names:{},wait:-1,busy:false};
 function padUrl(){return(API||location.origin)+'/pad.html?c='+PH.code;}
 function startPads(){
   if(PH.ws&&PH.ws.readyState<2)return;
@@ -4360,15 +4390,45 @@ function startPads(){
   w.onopen=()=>w.send(JSON.stringify({t:'padhost'}));
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
     if(m.t==='padroom'){PH.code=m.code;PH.busy=false;menuKey.fill(null);}
-    else if(m.t==='pi'){const a=m.s||[];PH.st[m.id]={mx:+a[0]||0,mz:+a[1]||0,fire:!!a[2],roll:!!a[3],power:!!a[4],start:!!a[5]};}
-    else if(m.t==='padin'){PH.names[m.id]=m.name;PH.st[m.id]={mx:0,mz:0};sfx.pick();toast('📱 '+tr('%1 joined with a phone',m.name),'#b6f2df');
+    else if(m.t==='pi')padInput(m.id,m);
+    else if(m.t==='psig')padSig(m.id,m.d||{});
+    else if(m.t==='padin'){PH.names[m.id]=m.name;PH.st[m.id]={mx:0,mz:0};padDirect(m.id);sfx.pick();toast('📱 '+tr('%1 joined with a phone',m.name),'#b6f2df');
       const dev=devFor('ph'+m.id,'phone',m.id);
       if(mode==='menu'){const i=PH.wait>=0&&!slots[PH.wait]?PH.wait:slots.findIndex(x=>!x);if(i>=0)joinSlot(i,dev);PH.wait=-1;}
       menuKey.fill(null);}
-    else if(m.t==='padout'){delete PH.st[m.id];toast('📱 '+tr('%1 left',PH.names[m.id]||'Phone'),'#ff4d6d');menuKey.fill(null);}
+    else if(m.t==='padout'){padDrop(m.id);delete PH.st[m.id];toast('📱 '+tr('%1 left',PH.names[m.id]||'Phone'),'#ff4d6d');menuKey.fill(null);}
   };
-  w.onclose=()=>{PH.ws=null;PH.code='';PH.busy=false;menuKey.fill(null);};
+  w.onclose=()=>{for(const id in PH.rtc)padDrop(id);PH.ws=null;PH.code='';PH.busy=false;menuKey.fill(null);};
 }
+/* phone buttons arrive here, from the direct link or through the server */
+function padInput(id,m){
+  const q=PH.st[id];if(!q)return;
+  if(m.n){if(m.n<=(q.n||0))return;q.n=m.n;}
+  const a=m.s||[],c=m.c||[0,0,0],old=q.c||[0,0,0];
+  q.mx=+a[0]||0;q.mz=+a[1]||0;q.fire=!!a[2];q.roll=!!a[3];q.power=!!a[4];q.start=!!a[5];
+  if(c[0]>old[0])q.tr=true;if(c[1]>old[1])q.tp=true;if(c[2]>old[2])q.ts=true;q.c=c;
+}
+/* direct link (WebRTC): on the same Wi-Fi the buttons go phone -> laptop, no internet round trip */
+async function padDirect(id){
+  if(!window.RTCPeerConnection)return;
+  padDrop(id);
+  try{
+    const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}),r=PH.rtc[id]={pc,ice:[]};
+    const ch=pc.createDataChannel('pad',{ordered:false,maxRetransmits:0});
+    ch.onopen=()=>toast('⚡ '+tr('Phone connected directly'),'#b6f2df');
+    ch.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}if(m.t==='pi')padInput(id,m);else if(m.t==='pg'){try{ch.send(JSON.stringify({t:'po',at:m.at}));}catch(x){}}};
+    pc.onicecandidate=e=>{if(e.candidate&&PH.rtc[id]===r)padSend({t:'psig',id,d:{ice:e.candidate}});};
+    await pc.setLocalDescription();padSend({t:'psig',id,d:{sdp:pc.localDescription}});
+  }catch(e){}
+}
+async function padSig(id,d){
+  const r=PH.rtc[id];if(!r)return;
+  try{
+    if(d.sdp){await r.pc.setRemoteDescription(d.sdp);for(const c of r.ice.splice(0))await r.pc.addIceCandidate(c);}
+    else if(d.ice){if(r.pc.remoteDescription)await r.pc.addIceCandidate(d.ice);else r.ice.push(d.ice);}
+  }catch(e){}
+}
+function padDrop(id){const r=PH.rtc[id];if(r){try{r.pc.close();}catch(e){}delete PH.rtc[id];}}
 function padSend(o){if(PH.ws&&PH.ws.readyState===1)PH.ws.send(JSON.stringify(o));}
 function padBuzz(p,ms){if(p&&p.dev&&p.dev.type==='phone')padSend({t:'pv',id:p.dev.idx,ms});}
 function padPanel(el,i){
@@ -5572,6 +5632,7 @@ function frame(now){
   }catch(err){console.error(err);if(!errShown){errShown=true;toast('⚠️ '+tr('Oops, something went wrong. The game keeps going.'),'#ff4d6d');}}
   if(mode!==lastMode){lastMode=mode;document.body.classList.toggle('playing',mode==='play'||mode==='pause'||mode==='shop'||mode==='over');}
   {const tv=mode==='play'&&players.some(p=>p.dev.type==='touch');if(tv!==touchOn){touchOn=tv;$('touch').hidden=!tv;}}
+  {const c=mouse.on&&mode==='play'&&players.some(p=>p.dev.id==='kb1')?'crosshair':'';if(document.body.style.cursor!==c)document.body.style.cursor=c;}
   updateCamera(dt);
   if(save.cam==='split'&&players.length>1&&(mode==='play'||mode==='pause'||mode==='intro'))renderSplit();else{renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);}
   reqPause=false;reqStart=false;

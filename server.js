@@ -376,6 +376,12 @@ function onMsg(c, str) {
     wsSend(c, J({ t: 'padok', id }));
     return wsSend(r.h, J({ t: 'padin', id, name }));
   }
+  // set-up messages for the direct phone <-> big screen link (WebRTC); game input then skips this server
+  if (m.t === 'psig') {
+    if (c.pad) { const r = padRooms.get(c.pad); if (r && r.h) wsSend(r.h, J({ t: 'psig', id: c.pid, d: m.d })); }
+    else if (c.padHost) { const r = padRooms.get(c.padHost), ph = r && r.pads.get(+m.id); if (ph) wsSend(ph, J({ t: 'psig', d: m.d })); }
+    return;
+  }
   if (m.t === 'pv' || m.t === 'padlabel') { const r = c.padHost && padRooms.get(c.padHost), ph = r && r.pads.get(+m.id); if (ph) wsSend(ph, J(m)); return; }
   if (m.t === 'host') {
     if (rooms.size > 2000) return wsSend(c, J({ t: 'err', e: 'Server is full, try again later' }));

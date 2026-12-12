@@ -25,6 +25,7 @@ button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;
 #power{right:12vw;bottom:calc(14vh + 31vmin);width:20vmin;height:20vmin;background:#9b6bdf}
 #start{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:14px;padding:4px 14px;border-radius:999px;background:var(--cream);color:var(--cocoa)}
 #who{position:absolute;top:12px;left:12px;font:800 15px system-ui;background:var(--cream);border:3px solid var(--cocoa);border-radius:999px;padding:3px 12px}
+#net{position:absolute;top:50px;left:12px;font:800 13px system-ui;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:1px 10px}
 #rot{display:none;position:fixed;inset:0;background:var(--cream);align-items:center;justify-content:center;font:800 22px system-ui;text-align:center;padding:20px}
 @media (orientation:portrait){#pad.live~#rot{display:flex}}
 </style></head><body>
@@ -38,6 +39,7 @@ button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;
 </div>
 <div id="pad">
   <div id="who"></div>
+  <div id="net">🌐 Via server</div>
   <button id="start">⏸ Start</button>
   <div id="stick"><div id="base"><div id="knob"></div></div></div>
   <div class="b" id="power">⚡<br>POWER</div>
@@ -50,6 +52,25 @@ button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;
 const $=id=>document.getElementById(id);
 const st={mx:0,mz:0,fire:0,roll:0,power:0,start:0};
 let ws=null,code='',lastSent='',lastT=0,pid=-1,alive=false;
+/* direct link to the big screen (same Wi-Fi = no server in the middle). Falls back to the server if it cannot open. */
+let pc=null,dc=null,seq=0,cnt=[0,0,0],ice=[];
+const direct=()=>dc&&dc.readyState==='open';
+function dropDirect(){if(pc){try{pc.close();}catch(e){}}pc=null;dc=null;ice=[];$('net').textContent='🌐 Via server';}
+function sig(d){if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'psig',d}));}
+async function onSig(d){
+  try{
+    if(d.sdp){
+      dropDirect();if(!window.RTCPeerConnection)return;
+      const me=pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+      me.onicecandidate=e=>{if(e.candidate)sig({ice:e.candidate});};
+      me.ondatachannel=e=>{const ch=e.channel;ch.onopen=()=>{dc=ch;$('net').textContent='⚡ Direct';};ch.onclose=()=>{if(dc===ch){dc=null;$('net').textContent='🌐 Via server';}};
+        ch.onmessage=x=>{let m;try{m=JSON.parse(x.data);}catch(y){return;}if(m.t==='po')$('net').textContent='⚡ Direct · '+Math.round(performance.now()-m.at)+' ms';};};
+      await me.setRemoteDescription(d.sdp);await me.setLocalDescription();sig({sdp:me.localDescription});
+      for(const c of ice.splice(0))await me.addIceCandidate(c);
+    }else if(d.ice){if(pc&&pc.remoteDescription)await pc.addIceCandidate(d.ice);else ice.push(d.ice);}
+  }catch(e){}
+}
+setInterval(()=>{if(alive&&direct())dc.send(JSON.stringify({t:'pg',at:performance.now()}));},1000);
 const q=new URLSearchParams(location.search);
 if(q.get('c'))$('code').value=q.get('c').toUpperCase();
 try{$('name').value=localStorage.getItem('dem-padname')||'';}catch(e){}
@@ -63,24 +84,30 @@ function connect(){
   ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');
   ws.onopen=()=>ws.send(JSON.stringify({t:'padjoin',code,name}));
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
-    if(m.t==='padok'){pid=m.id;alive=true;$('join').style.display='none';$('pad').style.display='block';$('pad').classList.add('live');$('who').textContent='📱 '+name;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(x){}}
+    if(m.t==='psig'){onSig(m.d||{});}
+    else if(m.t==='padok'){dropDirect();seq=0;cnt=[0,0,0];pid=m.id;alive=true;$('join').style.display='none';$('pad').style.display='block';$('pad').classList.add('live');$('who').textContent='📱 '+name;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(x){}}
     else if(m.t==='pv'){if(navigator.vibrate)navigator.vibrate(m.ms||90);}
     else if(m.t==='padlabel'){$('who').textContent='📱 '+m.txt;}
-    else if(m.t==='err'||m.t==='padgone'){alive=false;msg(m.e||'The game closed');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}
+    else if(m.t==='err'||m.t==='padgone'){dropDirect();alive=false;msg(m.e||'The game closed');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}
   };
-  ws.onclose=()=>{if(alive){alive=false;msg('Lost connection. Tap Join again.');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}};
+  ws.onclose=()=>{dropDirect();if(alive){alive=false;msg('Lost connection. Tap Join again.');$('join').style.display='flex';$('pad').style.display='none';$('pad').classList.remove('live');}};
 }
 $('go').onclick=connect;
 $('code').onkeydown=e=>{if(e.key==='Enter')connect();};
 function send(force){
-  if(!ws||ws.readyState!==1||!alive)return;
+  if(!alive)return;
+  if(direct()){
+    /* 60 times a second: a lost packet is replaced by the next one, and tap counters keep quick presses */
+    dc.send(JSON.stringify({t:'pi',s:[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start],c:cnt,n:++seq}));return;
+  }
+  if(!ws||ws.readyState!==1)return;
   const s=[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start].join(',');
   const now=performance.now();
   if(s===lastSent&&!force&&now-lastT<250)return;
   if(now-lastT<33&&!force)return;
-  lastSent=s;lastT=now;ws.send('{"t":"pi","s":['+s+']}');
+  lastSent=s;lastT=now;ws.send('{"t":"pi","s":['+s+'],"c":['+cnt+'],"n":'+(++seq)+'}');
 }
-setInterval(()=>send(false),34);
+setInterval(()=>send(false),16);
 /* joystick */
 let sid=null,ox=0,oy=0;const R=65;
 const base=$('base'),knob=$('knob');
@@ -92,7 +119,7 @@ function mv(e){let dx=e.clientX-ox,dy=e.clientY-oy;const d=Math.hypot(dx,dy);if(
 /* buttons */
 for(const [id,k] of [['fire','fire'],['roll','roll'],['power','power'],['start','start']]){
   const el=$(id);
-  const on=e=>{e.preventDefault();st[k]=1;el.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);send(true);};
+  const on=e=>{e.preventDefault();st[k]=1;const ci=['roll','power','start'].indexOf(k);if(ci>=0)cnt[ci]++;el.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);send(true);};
   const off=e=>{e.preventDefault();st[k]=0;el.classList.remove('on');send(true);};
   el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);
 }
