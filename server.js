@@ -317,6 +317,8 @@ app.use((req, res, next) => {
   res.set({ ETag: c.tag, 'Content-Encoding': 'gzip', 'Content-Type': TYPES[ext], Vary: 'Accept-Encoding', 'Cache-Control': ext === '.html' || p.endsWith('sw.js') ? 'no-cache' : 'public, max-age=3600' });
   res.send(c.buf);
 });
+// the big screen says "open .../pad": send that short address to the controller page (keeps ?c=CODE)
+app.get('/pad', (req, res) => res.redirect('/pad.html' + req.originalUrl.slice(req.path.length)));
 app.use(express.static(PUB, { maxAge: '1h' }));
 
 const PORT = process.env.PORT || 3000;
