@@ -56,33 +56,44 @@ function newData() {
   return { bank: 0, un: FOOD_PRICE.map(p => (p === 0 ? 1 : 0)), perm: {}, xp: {}, ach: [], lastDaily: '', streak: 0, lastRun: 0, chap: 0 };
 }
 let store;
-// NEON_URL (Neon free Postgres) wins over DATABASE_URL (the old Render database, free until 2026-12-27).
-// On the first start with NEON_URL, every account is copied from the old database if Neon is still empty.
+// NEON_URL (the new free Postgres: Supabase, use its "Session pooler" address) wins over DATABASE_URL (the old Render database, free until 2026-12-27).
+// On the first start with NEON_URL, every account is copied from the old database if the new one is still empty.
+// The copy is all or nothing. If it fails, the game keeps using the old database and tries again at the next start.
 const DB_URL = process.env.NEON_URL || process.env.DATABASE_URL;
 if (DB_URL) {
   const { Pool } = require('pg');
   const neon = !!process.env.NEON_URL;
-  const pool = new Pool({ connectionString: DB_URL, ssl: neon || process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false, max: 5 });
+  let pool = new Pool({ connectionString: DB_URL, ssl: neon || process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false, max: 5 });
   store = {
     async init() {
+      let using = neon ? 'new' : 'Render';
       await pool.query(`CREATE TABLE IF NOT EXISTS users(
         id SERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, pass TEXT NOT NULL,
         data JSONB NOT NULL, best INT NOT NULL DEFAULT 0, wins INT NOT NULL DEFAULT 0,
         created TIMESTAMPTZ NOT NULL DEFAULT now())`);
+      // Supabase offers its public tables over the web: nobody but this server may read the accounts
+      if (neon) await pool.query('ALTER TABLE users ENABLE ROW LEVEL SECURITY');
       if (neon && process.env.DATABASE_URL && process.env.DATABASE_URL !== DB_URL) {
-        try {
-          const have = (await pool.query('SELECT count(*)::int AS n FROM users')).rows[0].n;
-          if (have === 0) {
-            const old = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false, max: 1 });
-            const rows = (await old.query('SELECT id,username,pass,data,best,wins,created FROM users ORDER BY id')).rows;
-            await old.end();
-            for (const u of rows) await pool.query('INSERT INTO users(id,username,pass,data,best,wins,created) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING', [u.id, u.username, u.pass, u.data, u.best, u.wins, u.created]);
-            await pool.query("SELECT setval(pg_get_serial_sequence('users','id'), GREATEST((SELECT COALESCE(MAX(id),0) FROM users),1))");
-            console.log('MIGRATION: copied ' + rows.length + ' accounts from the old Render database to Neon');
-          } else console.log('MIGRATION: Neon already has ' + have + ' accounts, nothing copied');
-        } catch (e) { console.error('MIGRATION: could not copy from the old database:', e.message); }
+        const have = (await pool.query('SELECT count(*)::int AS n FROM users')).rows[0].n;
+        if (have === 0) {
+          const old = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false, max: 5 });
+          let rows;
+          try { rows = (await old.query('SELECT id,username,pass,data,best,wins,created FROM users ORDER BY id')).rows; }
+          catch (e) { await old.end().catch(() => {}); throw new Error('MIGRATION: the new database is empty and the old one does not answer (' + e.message + '). Not starting, so no account looks lost. If the old one is really gone, remove DATABASE_URL.'); }
+          if (rows) {
+            const c = await pool.connect(); let ok = false;
+            try {
+              await c.query('BEGIN');
+              for (const u of rows) await c.query('INSERT INTO users(id,username,pass,data,best,wins,created) VALUES($1,$2,$3,$4,$5,$6,$7)', [u.id, u.username, u.pass, u.data, u.best, u.wins, u.created]);
+              await c.query("SELECT setval(pg_get_serial_sequence('users','id'), GREATEST((SELECT COALESCE(MAX(id),0) FROM users),1))");
+              await c.query('COMMIT'); ok = true;
+              console.log('MIGRATION: copied ' + rows.length + ' accounts to the new database');
+            } catch (e) { await c.query('ROLLBACK').catch(() => {}); console.error('MIGRATION: copy failed, staying on the old database:', e.message); } finally { c.release(); }
+            if (!ok) { await pool.end().catch(() => {}); pool = old; using = 'old Render'; } else await old.end();
+          }
+        } else console.log('MIGRATION: the new database already has ' + have + ' accounts, nothing copied');
       }
-      console.log('DATABASE: using ' + (neon ? 'Neon' : 'Render') + ' Postgres');
+      console.log('DATABASE: using the ' + using + ' Postgres');
     },
     async byName(n) { const r = await pool.query('SELECT * FROM users WHERE username=$1', [n.toLowerCase()]); return r.rows[0] || null; },
     async create(n, pass) {
