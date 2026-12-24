@@ -1,5 +1,5 @@
 // Don't Eat Me! service worker: opens instantly from the phone's cache, updates in the background.
-const V='dem-v9',SHELL=['./','manifest.json','icon-192.png','icon-512.png','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
+const V='dem-v10',SHELL=['./','manifest.json','icon-192.png','icon-512.png','lib/three.min.js','lib/fonts.css','lib/baloo-2-latin.woff2','lib/baloo-bhaijaan-2-arabic.woff2','lib/baloo-bhaijaan-2-latin.woff2','lib/cairo-arabic.woff2','lib/cairo-latin.woff2','lib/nunito-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 function save(r,res){if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(V).then(ch=>ch.put(r,c));}return res;}

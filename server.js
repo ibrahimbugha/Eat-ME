@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const path = require('path');
 const fs = require('fs');
 const zlib = require('zlib');
+const os = require('os');
 
 /* ---------- game economy rules (the server is the boss) ---------- */
 // 25 foods: the 12 originals + falafel, shawarma, banana, pineapple, grapes, coconut, popcorn, fries, pretzel, chips, soda, milkshake, broccoli
@@ -141,6 +142,7 @@ function profile(u) {
 }
 
 /* ---------- web server ---------- */
+const PORT = process.env.PORT || 3000;
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
@@ -171,6 +173,15 @@ const validName = n => typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n);
 const validPass = p => typeof p === 'string' && p.length >= 6 && p.length <= 64;
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+/* playing at home without internet: this computer is the server, the others open its address */
+const LAN = !process.env.RENDER && !DB_URL;
+function homeAddresses() {
+  const out = [];
+  for (const [name, list] of Object.entries(os.networkInterfaces()))
+    for (const a of list || []) if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')) out.push({ ip: a.address, odd: /vpn|proton|tun|tap|wintun|wireguard|virtual|vethernet|docker|wsl|tailscale/i.test(name) || !/^(192\.168|172\.(1[6-9]|2\d|3[01])|10)\./.test(a.address) });
+  return out.sort((a, b) => a.odd - b.odd).filter((a, i, l) => !a.odd || l.every(x => x.odd)).map(a => a.ip);
+}
+app.get('/api/net', (req, res) => res.json(LAN ? { lan: true, port: +PORT, ips: homeAddresses() } : { lan: false }));
 
 app.post('/api/register', limit(8, 60000), wrap(async (req, res) => {
   const { username, password } = req.body || {};
@@ -304,7 +315,7 @@ app.get('/api/leaderboard', wrap(async (req, res) => { res.json({ rows: await st
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 // serve game files gzipped from memory (the page is ~250KB, gzip makes it ~60KB)
 const PUB = path.join(__dirname, 'public'), gz = new Map();
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain' };
+const TYPES = { '.css': 'text/css; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain' };
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   const p = req.path === '/' ? '/index.html' : req.path, ext = path.extname(p);
@@ -321,7 +332,6 @@ app.use((req, res, next) => {
 app.get('/pad', (req, res) => res.redirect('/pad.html' + req.originalUrl.slice(req.path.length)));
 app.use(express.static(PUB, { maxAge: '1h' }));
 
-const PORT = process.env.PORT || 3000;
 /* ---------- online play: tiny WebSocket rooms (no extra packages) ----------
    The host's browser runs the game. This server only pairs two players with a 4-letter code
    and passes their messages along. */
@@ -339,13 +349,14 @@ function wsSend(c, str) {
 }
 function wsCtrl(c, op, data) { try { const d = data || Buffer.alloc(0); c.socket.write(Buffer.concat([Buffer.from([0x80 | op, d.length]), d])); } catch (e) { /* closed */ } }
 const J = o => JSON.stringify(o);
-function otherOf(c) { const r = c.room && rooms.get(c.room); if (!r) return null; return c.role === 'h' ? r.g : r.h; }
+/* a room = one host + up to 3 other devices. Each device can have several players (4 players in all, the host counts them). */
+const MAX_GUESTS = 3, NET_V = 2;
+const guestsOn = r => [...r.gs.values()].filter(g => g.c);
 function leaveRoom(c, why) {
-  const r = c.room && rooms.get(c.room); if (!r) return;
-  if (r[c.role] === c) r[c.role] = null;
-  const o = c.role === 'h' ? r.g : r.h;
-  if (o) wsSend(o, J({ t: 'peer', on: 0, why: why || '' }));
-  if (!r.h && !r.g) { clearTimeout(r.timer); r.timer = setTimeout(() => { const x = rooms.get(r.code); if (x && !x.h && !x.g) rooms.delete(r.code); }, 90000); }
+  const r = c.room && rooms.get(c.room); c.room = null; if (!r) return;
+  if (c.role === 'h') { if (r.h !== c) return; r.h = null; for (const g of guestsOn(r)) wsSend(g.c, J({ t: 'peer', on: 0, why: why || '' })); }
+  else { const g = r.gs.get(c.gid); if (!g || g.c !== c) return; g.c = null; if (why === 'left') r.gs.delete(c.gid); if (r.h) wsSend(r.h, J({ t: 'peer', on: 0, id: c.gid, why: why || '' })); }
+  if (!r.h && !guestsOn(r).length) { clearTimeout(r.timer); r.timer = setTimeout(() => { const x = rooms.get(r.code); if (x && !x.h && !guestsOn(x).length) rooms.delete(r.code); }, 120000); }
 }
 /* phones as controllers: the big screen opens a pad room, phones join with its code and send their buttons */
 const padRooms = new Map();
@@ -354,9 +365,15 @@ function padLeave(c) {
   if (c.pad) { const r = padRooms.get(c.pad); if (r) { r.pads.delete(c.pid); if (r.h) wsSend(r.h, J({ t: 'padout', id: c.pid })); } c.pad = null; }
 }
 function onMsg(c, str) {
-  // rate limit: 90 messages a second is plenty for a game
-  const now = Date.now(); if (now - c.win > 1000) { c.win = now; c.n = 0; } if (++c.n > 90) return;
-  if (str.startsWith('{"t":"m"')) { const o = otherOf(c); if (o) wsSend(o, str); return; }
+  // rate limit: plenty for a host that sends to 3 devices one by one
+  const now = Date.now(); if (now - c.win > 1000) { c.win = now; c.n = 0; } if (++c.n > 150) return;
+  if (str.startsWith('{"t":"m",')) {
+    const r = c.room && rooms.get(c.room); if (!r) return;
+    if (c.role === 'g') { if (r.h) wsSend(r.h, '{"t":"m","id":' + c.gid + ',' + str.slice(9)); return; }
+    const to = /^"to":(\d+),/.exec(str.slice(9, 24));
+    if (to) { const g = r.gs.get(+to[1]); if (g && g.c) wsSend(g.c, str); } else for (const g of guestsOn(r)) wsSend(g.c, str);
+    return;
+  }
   if (str.startsWith('{"t":"pi"')) { const r = c.pad && padRooms.get(c.pad); if (r && r.h && str.length < 120) wsSend(r.h, '{"t":"pi","id":' + c.pid + str.slice(9)); return; }
   let m; try { m = JSON.parse(str); } catch (e) { return; }
   if (m.t === 'ping') return wsSend(c, J({ t: 'pong', n: m.n }));
@@ -383,35 +400,50 @@ function onMsg(c, str) {
     return;
   }
   if (m.t === 'pv' || m.t === 'padlabel') { const r = c.padHost && padRooms.get(c.padHost), ph = r && r.pads.get(+m.id); if (ph) wsSend(ph, J(m)); return; }
+  // set-up messages for the direct computer <-> computer link
+  if (m.t === 'gsig') {
+    const r = c.room && rooms.get(c.room); if (!r) return;
+    if (c.role === 'g') { if (r.h) wsSend(r.h, J({ t: 'gsig', id: c.gid, d: m.d })); }
+    else { const g = r.gs.get(+m.id); if (g && g.c) wsSend(g.c, J({ t: 'gsig', d: m.d })); }
+    return;
+  }
+  if ((m.t === 'host' || m.t === 'join') && m.v !== NET_V) return wsSend(c, J({ t: 'err', e: 'New version ready! Reload the page and try again.' }));
   if (m.t === 'host') {
     if (rooms.size > 2000) return wsSend(c, J({ t: 'err', e: 'Server is full, try again later' }));
-    leaveRoom(c); const code = newCode(); if (!code) return wsSend(c, J({ t: 'err', e: 'Try again' }));
-    const r = { code, h: c, g: null, sec: { h: crypto.randomBytes(8).toString('hex'), g: crypto.randomBytes(8).toString('hex') }, timer: null };
+    leaveRoom(c, 'left'); const code = newCode(); if (!code) return wsSend(c, J({ t: 'err', e: 'Try again' }));
+    const r = { code, h: c, hsec: crypto.randomBytes(8).toString('hex'), gs: new Map(), n: 0, timer: null };
     rooms.set(code, r); c.room = code; c.role = 'h';
-    return wsSend(c, J({ t: 'room', code, role: 'h', sec: r.sec.h }));
+    return wsSend(c, J({ t: 'room', code, role: 'h', sec: r.hsec }));
   }
   if (m.t === 'join') {
     const code = String(m.code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), r = rooms.get(code);
     if (!r || !r.h) return wsSend(c, J({ t: 'err', e: 'No game with that code' }));
-    if (r.g && r.g !== c) return wsSend(c, J({ t: 'err', e: 'That game is already full' }));
-    leaveRoom(c); r.g = c; c.room = code; c.role = 'g'; clearTimeout(r.timer);
-    wsSend(c, J({ t: 'room', code, role: 'g', sec: r.sec.g }));
-    return wsSend(r.h, J({ t: 'peer', on: 1 }));
+    if (guestsOn(r).length >= MAX_GUESTS) return wsSend(c, J({ t: 'err', e: 'That game is already full' }));
+    leaveRoom(c, 'left'); const id = ++r.n, sec = crypto.randomBytes(8).toString('hex');
+    r.gs.set(id, { c, sec }); c.room = code; c.role = 'g'; c.gid = id; clearTimeout(r.timer);
+    wsSend(c, J({ t: 'room', code, role: 'g', sec, id }));
+    return wsSend(r.h, J({ t: 'peer', on: 1, id }));
   }
   if (m.t === 'rejoin') {
-    const r = rooms.get(String(m.code || '')), role = m.role === 'g' ? 'g' : 'h';
-    if (!r || r.sec[role] !== m.sec) return wsSend(c, J({ t: 'err', e: 'That game has ended', gone: 1 }));
-    if (r[role] && r[role] !== c) { const old = r[role]; old.room = null; try { old.socket.destroy(); } catch (e) { /* gone */ } }
-    leaveRoom(c); r[role] = c; c.room = r.code; c.role = role; clearTimeout(r.timer);
-    wsSend(c, J({ t: 'room', code: r.code, role, sec: r.sec[role], re: 1 }));
-    const o = otherOf(c); if (o) { wsSend(o, J({ t: 'peer', on: 1, re: 1 })); wsSend(c, J({ t: 'peer', on: 1, re: 1 })); }
+    const r = rooms.get(String(m.code || '')), gone = () => wsSend(c, J({ t: 'err', e: 'That game has ended', gone: 1 })); if (!r) return gone();
+    const drop = o => { if (o && o !== c) { o.room = null; try { o.socket.destroy(); } catch (e) { /* gone */ } } };
+    if (m.role === 'g') {
+      const g = r.gs.get(+m.id); if (!g || g.sec !== m.sec) return gone();
+      drop(g.c); g.c = c; c.room = r.code; c.role = 'g'; c.gid = +m.id; clearTimeout(r.timer);
+      wsSend(c, J({ t: 'room', code: r.code, role: 'g', sec: g.sec, id: c.gid, re: 1 }));
+      if (r.h) { wsSend(r.h, J({ t: 'peer', on: 1, id: c.gid, re: 1 })); wsSend(c, J({ t: 'peer', on: 1, re: 1 })); }
+      return;
+    }
+    if (r.hsec !== m.sec) return gone();
+    drop(r.h); r.h = c; c.room = r.code; c.role = 'h'; clearTimeout(r.timer);
+    wsSend(c, J({ t: 'room', code: r.code, role: 'h', sec: r.hsec, re: 1 }));
+    for (const [id, g] of r.gs) if (g.c) { wsSend(g.c, J({ t: 'peer', on: 1, re: 1 })); wsSend(c, J({ t: 'peer', on: 1, id, re: 1 })); }
     return;
   }
   if (m.t === 'leave') {
     const r = c.room && rooms.get(c.room);
-    if (r && c.role === 'h') { if (r.g) { wsSend(r.g, J({ t: 'peer', on: 0, why: 'closed' })); r.g.room = null; } rooms.delete(r.code); }
+    if (r && c.role === 'h' && r.h === c) { for (const g of guestsOn(r)) { wsSend(g.c, J({ t: 'peer', on: 0, why: 'closed' })); g.c.room = null; } rooms.delete(r.code); c.room = null; }
     else leaveRoom(c, 'left');
-    c.room = null;
   }
 }
 function onData(c, chunk) {
@@ -453,4 +485,4 @@ function attachSockets(server) {
   setInterval(() => { for (const c of conns) { if (!c.alive) { try { c.socket.destroy(); } catch (e) { /* gone */ } continue; } c.alive = false; wsCtrl(c, 9); } }, 25000).unref();
 }
 
-store.init().then(() => { const server = app.listen(PORT, () => console.log('Don\'t Eat Me server on ' + PORT)); attachSockets(server); }).catch(e => { console.error(e); process.exit(1); });
+store.init().then(() => { const server = app.listen(PORT, () => { console.log('Don\'t Eat Me server on ' + PORT); if (LAN) for (const ip of homeAddresses()) console.log('Other devices open:  http://' + ip + ':' + PORT); }); attachSockets(server); }).catch(e => { console.error(e); process.exit(1); });
