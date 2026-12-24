@@ -20,12 +20,14 @@ button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;
 #knob{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--butter);border:5px solid var(--cocoa);left:50%;top:50%}
 .b{position:absolute;border-radius:50%;border:5px solid var(--cocoa);display:grid;place-items:center;font:900 16px system-ui;color:#fff;box-shadow:0 6px 0 var(--cocoa);text-align:center;line-height:1.1}
 .b.on{transform:translateY(4px);box-shadow:0 2px 0 var(--cocoa);filter:brightness(1.15)}
-#fire{right:9vw;bottom:14vh;width:28vmin;height:28vmin;background:var(--pink);font-size:20px}
-#roll{right:calc(9vw + 30vmin);bottom:8vh;width:18vmin;height:18vmin;background:var(--mint)}
-#power{right:12vw;bottom:calc(14vh + 31vmin);width:20vmin;height:20vmin;background:#9b6bdf}
+#fire{right:6vw;bottom:9vh;width:40vmin;height:40vmin;background:rgba(255,255,255,.55);box-shadow:none}#fire.on{transform:none;box-shadow:none;filter:none;background:rgba(255,225,236,.85)}
+#fk{position:absolute;left:50%;top:50%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;border:5px solid var(--cocoa);background:var(--pink);display:grid;place-items:center;font:900 17px system-ui;line-height:1.1;pointer-events:none}
+#roll{right:calc(6vw + 43vmin);bottom:8vh;width:18vmin;height:18vmin;background:var(--mint)}
+#power{right:calc(6vw + 38vmin);bottom:calc(8vh + 24vmin);width:20vmin;height:20vmin;background:#9b6bdf}
 #start{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:14px;padding:4px 14px;border-radius:999px;background:var(--cream);color:var(--cocoa)}
 #who{position:absolute;top:12px;left:12px;font:800 15px system-ui;background:var(--cream);border:3px solid var(--cocoa);border-radius:999px;padding:3px 12px}
 #net{position:absolute;top:50px;left:12px;font:800 13px system-ui;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:1px 10px}
+#slow{display:none;position:absolute;top:82px;left:12px;width:min(300px,42vw);font:700 12px/1.35 system-ui;background:var(--butter);border:2px solid var(--cocoa);border-radius:12px;padding:5px 10px;pointer-events:none}
 #rot{display:none;position:fixed;inset:0;background:var(--cream);align-items:center;justify-content:center;font:800 22px system-ui;text-align:center;padding:20px}
 @media (orientation:portrait){#pad.live~#rot{display:flex}}
 </style></head><body>
@@ -40,17 +42,18 @@ button{font:800 20px system-ui;border:4px solid var(--cocoa);border-radius:18px;
 <div id="pad">
   <div id="who"></div>
   <div id="net">🌐 Via server</div>
+  <div id="slow">🔌 <span></span></div>
   <button id="start">⏸ Start</button>
   <div id="stick"><div id="base"><div id="knob"></div></div></div>
   <div class="b" id="power">⚡<br>POWER</div>
   <div class="b" id="roll">🌀<br>ROLL</div>
-  <div class="b" id="fire">🔥<br>FIRE</div>
+  <div class="b" id="fire"><div id="fk">🔥<br>FIRE</div></div>
 </div>
 <div id="rot">🔄 Turn your phone sideways</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const st={mx:0,mz:0,fire:0,roll:0,power:0,start:0};
+const st={mx:0,mz:0,ax:0,az:0,fire:0,roll:0,power:0,start:0};
 let ws=null,code='',lastSent='',lastT=0,pid=-1,alive=false;
 /* direct link to the big screen (same Wi-Fi = no server in the middle). Falls back to the server if it cannot open. */
 let pc=null,dc=null,seq=0,cnt=[0,0,0],ice=[];
@@ -70,6 +73,9 @@ async function onSig(d){
     }else if(d.ice){if(pc&&pc.remoteDescription)await pc.addIceCandidate(d.ice);else ice.push(d.ice);}
   }catch(e){}
 }
+/* no direct link: say how to get one, and ask the big screen to try again (a cable or a new Wi-Fi may be there now) */
+$('slow').querySelector('span').textContent=/^ar/.test(navigator.language)?'هناك تأخير. صِل الهاتف بالحاسوب بسلك وشغّل «الربط عبر USB».':'Lag? Plug the phone into the computer and turn on USB tethering.';
+let slowN=0;setInterval(()=>{const bad=alive&&!direct();slowN=bad?slowN+1:0;$('slow').style.display=slowN>1?'block':'none';if(bad&&window.RTCPeerConnection&&slowN%3===2)sig({re:1});},4000);
 setInterval(()=>{if(alive&&direct())dc.send(JSON.stringify({t:'pg',at:performance.now()}));},1000);
 const q=new URLSearchParams(location.search);
 if(q.get('c'))$('code').value=q.get('c').toUpperCase();
@@ -98,10 +104,10 @@ function send(force){
   if(!alive)return;
   if(direct()){
     /* 60 times a second: a lost packet is replaced by the next one, and tap counters keep quick presses */
-    dc.send(JSON.stringify({t:'pi',s:[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start],c:cnt,n:++seq}));return;
+    dc.send(JSON.stringify({t:'pi',s:[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start,Math.round(st.ax*100)/100,Math.round(st.az*100)/100],c:cnt,n:++seq}));return;
   }
   if(!ws||ws.readyState!==1)return;
-  const s=[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start].join(',');
+  const s=[Math.round(st.mx*100)/100,Math.round(st.mz*100)/100,st.fire,st.roll,st.power,st.start,Math.round(st.ax*100)/100,Math.round(st.az*100)/100].join(',');
   const now=performance.now();
   if(s===lastSent&&!force&&now-lastT<250)return;
   if(now-lastT<33&&!force)return;
@@ -117,7 +123,15 @@ const up=e=>{if(e.pointerId!==sid)return;sid=null;st.mx=st.mz=0;knob.style.left=
 $('stick').addEventListener('pointerup',up);$('stick').addEventListener('pointercancel',up);
 function mv(e){let dx=e.clientX-ox,dy=e.clientY-oy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}st.mx=dx/R;st.mz=dy/R;knob.style.left=(50+dx/1.5)+'%';knob.style.top=(50+dy/1.5)+'%';send(false);}
 /* buttons */
-for(const [id,k] of [['fire','fire'],['roll','roll'],['power','power'],['start','start']]){
+/* FIRE is a stick: hold = shoot by itself at what is near, drag = shoot where you point. The first touch still means OK in menus. */
+{const el=$('fire'),k=$('fk');let id=null,fx=0,fy=0;
+  const mvF=e=>{const R=el.offsetWidth/2;let dx=e.clientX-fx,dy=e.clientY-fy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}
+    const far=Math.hypot(dx,dy)>R*.3;st.ax=far?dx/Math.hypot(dx,dy):0;st.az=far?dy/Math.hypot(dx,dy):0;k.style.transform='translate('+dx*.7+'px,'+dy*.7+'px)';};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null)return;id=e.pointerId;fx=e.clientX;fy=e.clientY;el.setPointerCapture(id);st.fire=1;el.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);mvF(e);send(true);});
+  el.addEventListener('pointermove',e=>{if(e.pointerId===id){mvF(e);send(false);}});
+  const offF=e=>{if(e.pointerId!==id)return;id=null;st.fire=st.ax=st.az=0;k.style.transform='';el.classList.remove('on');send(true);};
+  el.addEventListener('pointerup',offF);el.addEventListener('pointercancel',offF);}
+for(const [id,k] of [['roll','roll'],['power','power'],['start','start']]){
   const el=$(id);
   const on=e=>{e.preventDefault();st[k]=1;const ci=['roll','power','start'].indexOf(k);if(ci>=0)cnt[ci]++;el.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);send(true);};
   const off=e=>{e.preventDefault();st[k]=0;el.classList.remove('on');send(true);};

@@ -827,7 +827,7 @@ Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'س�
 Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 Object.assign(AR,{'Hot stoves! Stay off the glowing burners.':'مواقد ساخنة! ابتعد عن الشعلات المتوهجة.','Chandeliers are falling! Watch for the shadows.':'الثريات تسقط! انتبه للظلال.','Fireworks! Run from the glowing circles.':'ألعاب نارية! اهرب من الدوائر المتوهجة.','Laser sweep! Roll through the beam.':'شعاع ليزر! تدحرج عبر الشعاع.','Freezing mist! It slows everyone down.':'ضباب متجمد! يبطئ الجميع.','Pan Banger':'ضارب المقلاة','Slams his frying pan on the floor near you.':'يضرب مقلاته على الأرض بقربك.','Watch the red circle and step out of it.':'راقب الدائرة الحمراء واخرج منها.','Juice Waiter':'نادل العصير','Throws sticky grape juice that slows you down.':'يرمي عصير عنب لزجاً يبطئك.','Do not stand in purple puddles.':'لا تقف في البرك البنفسجية.','Balloon Kid':'طفل البالون','Pops into two hungry kids when you beat him.':'ينفجر إلى طفلين جائعين عندما تهزمه.','Be ready for the kids that jump out.':'استعد للأطفال الذين يقفزون منه.','Neon Ghost':'شبح النيون','Almost invisible from far away, and takes half damage then.':'شبه خفي من بعيد، ويتلقى نصف الضرر حينها.','Fight him up close when he is solid.':'قاتله من قريب عندما يصبح صلباً.','Ice Cube':'مكعب الثلج','His bite freezes you and makes you slow.':'قضمته تجمّدك وتبطئك.','Keep him away with shots and rolls.':'أبعده بالطلقات والتدحرج.','Snow Thrower':'رامي الثلج','Throws big snowballs that land where you stand.':'يرمي كرات ثلج كبيرة تسقط حيث تقف.','Keep moving when you see a blue circle.':'استمر بالحركة عندما ترى دائرة زرقاء.'});
 Object.assign(AR,{'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
-Object.assign(AR,{'Phone connected directly':'الهاتف متصل مباشرة'});
+Object.assign(AR,{'Phone connected directly':'الهاتف متصل مباشرة','Fastest: plug the phone into this computer, turn on USB tethering on the phone, then scan.':'الأسرع: صِل الهاتف بهذا الحاسوب بسلك، شغّل «الربط عبر USB» في الهاتف، ثم امسح الرمز.'});
 Object.assign(AR,{'Add player %1':'أضف اللاعب %1','Close':'إغلاق'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
 const FOOD_DMG=[3,3,2,4,5,3,2,4,2,4,4,3,2,3,3,3,2,5,3,2,2,5,4,1,3];
@@ -2036,7 +2036,7 @@ function poll(dev){
   const cur={},s={mx:0,mz:0,ax:0,az:0,fire:false};
   if(dev.type==='phone'){
     const q=PH.st[dev.idx]||{};
-    s.mx=q.mx||0;s.mz=q.mz||0;s.fire=!!q.fire;
+    s.mx=q.mx||0;s.mz=q.mz||0;s.ax=q.ax||0;s.az=q.az||0;s.fire=!!q.fire;
     cur.confirm=!!q.fire;cur.roll=!!(q.roll||q.tr);cur.power=!!(q.power||q.tp);cur.start=!!(q.start||q.ts);q.tr=q.tp=q.ts=false;
   }else if(dev.type==='pad'){
     const gp=getPads()[dev.idx];
@@ -2134,7 +2134,7 @@ function recalc(p){
   p.crit=.05+.08*p.up.crit+.02*PL('crit',p);
 }
 function vampEvery(l){return Math.max(10,34-6*l);}
-function magnetR(p){if(p.magT>0)return 999;return players.length>1?5:5+2.5*p.up.mag+PL('mag',p);}
+function magnetR(p){if(p.magT>0)return 999;return players.length>1?5+PL('mag',p):5+2.5*p.up.mag+PL('mag',p);}
 function dmgMul(p){return Math.min(TUNING.dmgCap,(1+.35*(p.tier-1))*(1+.1*p.up.dmg)*(p.rageT>0?2:1)*(1+.05*PL('dmg',p))*(1+.04*(foodLevel(p.fi)-1)));}
 function critMul(){return 2+.15*PL('critd');}
 function comboMul(){return Math.min(TUNING.comboMax,1+Math.floor(combo/TUNING.comboStep));}
@@ -4405,7 +4405,7 @@ function padInput(id,m){
   const q=PH.st[id];if(!q)return;
   if(m.n){if(m.n<=(q.n||0))return;q.n=m.n;}
   const a=m.s||[],c=m.c||[0,0,0],old=q.c||[0,0,0];
-  q.mx=+a[0]||0;q.mz=+a[1]||0;q.fire=!!a[2];q.roll=!!a[3];q.power=!!a[4];q.start=!!a[5];
+  q.mx=+a[0]||0;q.mz=+a[1]||0;q.fire=!!a[2];q.roll=!!a[3];q.power=!!a[4];q.start=!!a[5];q.ax=+a[6]||0;q.az=+a[7]||0;
   if(c[0]>old[0])q.tr=true;if(c[1]>old[1])q.tp=true;if(c[2]>old[2])q.ts=true;q.c=c;
 }
 /* direct link (WebRTC): on the same Wi-Fi the buttons go phone -> laptop, no internet round trip */
@@ -4422,6 +4422,7 @@ async function padDirect(id){
   }catch(e){}
 }
 async function padSig(id,d){
+  if(d.re){const o=PH.rtc[id];if(!o||o.pc.connectionState!=='connected')padDirect(id);return;} /* the phone is still on the slow way: try the direct link again */
   const r=PH.rtc[id];if(!r)return;
   try{
     if(d.sdp){await r.pc.setRemoteDescription(d.sdp);for(const c of r.ice.splice(0))await r.pc.addIceCandidate(c);}
@@ -4437,6 +4438,7 @@ function padPanel(el,i){
   box.appendChild(qrCanvas(padUrl(),4));
   const t=elx('div','padtx');t.appendChild(elx('div','small',tr('Scan with the phone camera, or open')));t.appendChild(elx('b','',(API||location.origin).replace(/^https?:\/\//,'')+'/pad'));
   t.appendChild(elx('div','small',tr('and type the code')));t.appendChild(elx('div','padcode',PH.code));box.appendChild(t);el.appendChild(box);
+  el.appendChild(elx('div','small','🔌 '+tr('Fastest: plug the phone into this computer, turn on USB tethering on the phone, then scan.')));
 }
 
 /* ---------- several accounts on one device ---------- */
@@ -4447,7 +4449,7 @@ function others(){return accts.filter(a=>!acct||a.u!==acct.username);}
 function whoList(){return['main'].concat(others().map(a=>a.u),['g']);}
 function ownerOf(who){
   if(!who||who==='main')return{name:acct?acct.username:tr('Guest'),un:save.un,perm:save.perm,bank:save.bank,main:true};
-  if(who==='g')return{name:tr('Guest (no save)'),un:save.un,perm:{},bank:0,guest:true};
+  if(who==='g')return{name:tr('Guest (no save)'),un:save.un,perm:save.perm,bank:0,guest:true};/* guests on this device share the main player's bought upgrades, like its foods */
   const a=accts.find(x=>x.u===who);if(!a)return ownerOf('main');
   return{name:a.u,un:a.prof.un,perm:a.prof.perm||{},bank:a.prof.bank,a};
 }
