@@ -2,6 +2,10 @@
 
 Every balance change goes here: what changed, and why. All numbers live in the `TUNING` table at the top of the script in `public/index.html`.
 
+## 2026-12-26: v2.3 "Revenge time"
+- New `TUNING.revenge`: the bar is full after 15 people (7 in the first story chapter), then x1.18 more each time, at most 34. Giants are x2.7 for 9 seconds, x1.5 speed. In bot games it came about every 50 seconds with 1 and 4 players. A boss only loses 3.5% health per bite.
+- People who stand against a fridge or a table for half a second now walk around it. Reason: before, one person could stay there for ever and the wave never ended (5 of 12 bot games on the old version, 1 of 24 now).
+
 ## 2026-11-27: Plan v2, phase 1 (economy and balance)
 - `enemyCap` 15: at most 15 hungry people alive at once (was 42). The rest wait in line. Reason: big waves were a messy blob.
 - `waveMaxUnits` 26: waves bigger than this turn the extra units into **gold elites** (x2.4 HP, x1.12 speed, x3 coins). Reason: later waves get tougher, not just bigger.
