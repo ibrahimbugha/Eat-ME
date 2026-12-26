@@ -1,7 +1,7 @@
 // The account store of Don't Eat Me. Only the game server may use it: every request is signed (Ed25519) with a key that never leaves that server.
 // It can do six things and nothing else. docs/DATABASE.md explains it.
 import postgres from "npm:postgres@3.4.5";
-const PUBLIC_KEY = "__KEY__";
+const PUBLIC_KEY = "MCowBQYDK2VwAyEAZHmj4xGy0/AEhhq3lDFlLNFpgO9folkjdmK0FjxeC8I=";
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3, idle_timeout: 20 });
 const raw = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const key = crypto.subtle.importKey("spki", raw(PUBLIC_KEY), { name: "Ed25519" }, false, ["verify"]);
