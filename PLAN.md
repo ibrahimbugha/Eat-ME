@@ -57,3 +57,7 @@ Every new string through `tr()` with Arabic entry. Single HTML file stays. Commi
 - Tutorial tips name only the buttons of the device in your hands, and no longer cover the player.
 - Phone sideways: name left, menu right with the full height. Phone upright: camera twice as close, follows you, arrows point at hungry people outside the picture.
 - Ideas for later: the same close camera for the Chef party game, a "turn the phone" picture for two players.
+
+## v2.4 (27 Dec 2026): a giant hand, and a page that never goes offline
+- From wave 2 (story: wave 3) a giant hand comes for a snack: its shadow follows somebody, get out of the shadow and it takes the hungry people instead. If it gets you: wiggle left and right, or a friend stands under it and tickles. All numbers: `TUNING.hand`. Test: `node tools/test-hand.js FOLDER [tall|phone|ar] [players]`.
+- Two addresses, one repo: `donteatme.onrender.com` is only files (Render static site, folder `public`), it never sleeps and uses no server hours. Accounts and online rooms go to the old server `dont-eat-me.onrender.com`, called only by players with an account or in an online room. Test: `node tools/test-static.js`. Links for friends and phones open the address the player is on.

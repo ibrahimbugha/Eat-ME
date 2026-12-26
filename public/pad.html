@@ -87,7 +87,8 @@ function connect(){
   try{localStorage.setItem('dem-padname',name);}catch(e){}
   if(code.length!==4){msg('Type the 4-letter code from the big screen');return;}
   msg('Connecting...');
-  ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');
+  const srv=(location.hostname==='localhost'&&q.get('away'))||(location.protocol==='https:'&&location.hostname!=='dont-eat-me.onrender.com'?'https://dont-eat-me.onrender.com':location.origin);   // this page can live on an address without a server
+  ws=new WebSocket(srv.replace(/^http/,'ws')+'/ws');
   ws.onopen=()=>ws.send(JSON.stringify({t:'padjoin',code,name}));
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
     if(m.t==='psig'){onSig(m.d||{});}
