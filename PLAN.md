@@ -50,3 +50,10 @@ Also: ask you to review Arabic wording; remind about DB expiry 2026-12-27.
 
 ## Rules for every phase
 Every new string through `tr()` with Arabic entry. Single HTML file stays. Commit and push after each phase, tell you if push fails.
+
+## v2.2 (26 Dec 2026): a better first minute, mostly for phones
+- No password form at the start any more: the game opens on the menu as a guest, "Log in" is on the name chip.
+- First visit: "Play now" is the first line, one press starts the playable tutorial (burger, solo).
+- Tutorial tips name only the buttons of the device in your hands, and no longer cover the player.
+- Phone sideways: name left, menu right with the full height. Phone upright: camera twice as close, follows you, arrows point at hungry people outside the picture.
+- Ideas for later: the same close camera for the Chef party game, a "turn the phone" picture for two players.

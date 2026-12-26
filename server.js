@@ -60,6 +60,62 @@ let store;
 // On the first start with NEON_URL, every account is copied from the old database if the new one is still empty.
 // The copy is all or nothing. If it fails, the game keeps using the old database and tries again at the next start.
 const DB_URL = process.env.NEON_URL || process.env.DATABASE_URL;
+/* The accounts live in our own Supabase project (free). There is no password anywhere: this server signs every request with a key made from JWT_SECRET,
+   and the function there (supabase/functions/accounts) knows only the public half and does only the six things below. See docs/DATABASE.md */
+const ACCOUNTS_URL = process.env.ACCOUNTS_URL || (process.env.RENDER && !process.env.NEON_URL ? 'https://ijdvctontetoxuhxhbgj.supabase.co/functions/v1/accounts' : '');
+const signKey = crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), crypto.createHmac('sha256', SECRET).update('accounts-key-v1').digest()]), format: 'der', type: 'pkcs8' });
+const signPub = crypto.createPublicKey(signKey).export({ format: 'der', type: 'spki' }).toString('base64');
+async function ask(op, body = {}) {
+  let err;
+  for (let t = 0; t < 4; t++) {
+    if (t) await new Promise(r => setTimeout(r, 300 * 3 ** (t - 1)));
+    const text = JSON.stringify({ op, ...body }), time = String(Date.now());
+    try {
+      const r = await fetch(ACCOUNTS_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-time': time, 'x-sign': crypto.sign(null, Buffer.from(time + '.' + text), signKey).toString('base64') }, body: text, signal: AbortSignal.timeout(12000) });
+      const o = await r.json().catch(() => ({}));
+      if (r.ok) return o;
+      err = new Error('accounts ' + op + ': ' + r.status + ' ' + (o.error || '')); if (r.status < 500) break;
+    } catch (e) { err = new Error('accounts ' + op + ': ' + e.message); }
+  }
+  throw err;
+}
+/* one change after the other for the same account, so two quick clicks cannot overwrite each other */
+const busy = new Map();
+async function inTurn(id, fn) {
+  const before = busy.get(id) || Promise.resolve(); let done; const me = new Promise(r => { done = r; }); busy.set(id, me);
+  await before; try { return await fn(); } finally { done(); if (busy.get(id) === me) busy.delete(id); }
+}
+const webStore = {
+  async init() {
+    let n;
+    try { n = (await ask('count')).n; } catch (e) { console.error('DATABASE: the account store does not answer yet:', e.message); n = -1; }
+    if (process.env.DATABASE_URL && n < 1) {      // first start: bring every account over from the old database, all or nothing
+      const { Pool } = require('pg'), old = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false, max: 5, connectionTimeoutMillis: 15000 });
+      try {
+        if ((await old.query("SELECT to_regclass('moved_accounts') AS t")).rows[0].t) { await old.end().catch(() => {}); console.log('DATABASE: the accounts moved already, waiting for the account store'); return true; }
+        const rows = (await old.query('SELECT id,username,pass,data,best,wins,created FROM users ORDER BY id')).rows;
+        if (n < 0) throw new Error('waiting for the new store');
+        const got = (await ask('import', { rows })).n; if (got !== rows.length) throw new Error('only ' + got + ' of ' + rows.length + ' arrived');
+        await old.query('CREATE TABLE IF NOT EXISTS moved_accounts(at TIMESTAMPTZ DEFAULT now())').catch(() => {});      // never go back after this
+        console.log('MIGRATION: copied ' + rows.length + ' accounts to the new store'); await old.end().catch(() => {});
+      } catch (e) { console.error('MIGRATION: not done:', e.message); await old.end().catch(() => {}); return false; }
+    }
+    console.log('DATABASE: using the account store' + (n > 0 ? ' (' + n + ' accounts)' : '')); return true;
+  },
+  async byName(n) { return (await ask('byName', { name: n.toLowerCase() })).user; },
+  async create(n, pass) { return (await ask('create', { name: n.toLowerCase(), pass, data: newData() })).user; },
+  mutate(id, fn) {
+    return inTurn(id, async () => {
+      for (let t = 0; t < 6; t++) {
+        const u = (await ask('get', { id })).user; if (!u) return null;
+        const old = J([u.data, u.best, u.wins]), out = fn(u);
+        if (J([u.data, u.best, u.wins]) === old || (await ask('put', { id, ver: u.ver, data: u.data, best: u.best, wins: u.wins })).ok) return { user: u, out };
+      }
+      throw new Error('account ' + id + ' is changed by somebody else all the time');
+    });
+  },
+  async top(n) { return (await ask('top', { n })).rows; }
+};
 if (DB_URL) {
   const { Pool } = require('pg');
   const neon = !!process.env.NEON_URL;
@@ -184,6 +240,7 @@ const validName = n => typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n);
 const validPass = p => typeof p === 'string' && p.length >= 6 && p.length <= 64;
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.get('/api/key', (req, res) => res.json({ key: signPub }));      // the public half: anybody may see it
 /* playing at home without internet: this computer is the server, the others open its address */
 const LAN = !process.env.RENDER && !DB_URL;
 function homeAddresses() {
@@ -496,4 +553,11 @@ function attachSockets(server) {
   setInterval(() => { for (const c of conns) { if (!c.alive) { try { c.socket.destroy(); } catch (e) { /* gone */ } continue; } c.alive = false; wsCtrl(c, 9); } }, 25000).unref();
 }
 
-store.init().then(() => { const server = app.listen(PORT, () => { console.log('Don\'t Eat Me server on ' + PORT); if (LAN) for (const ip of homeAddresses()) console.log('Other devices open:  http://' + ip + ':' + PORT); }); attachSockets(server); }).catch(e => { console.error(e); process.exit(1); });
+/* The new store first. If it could not take over the accounts, this start still uses the old database (as long as it lives) and the next start tries again. */
+async function openStore() {
+  if (!ACCOUNTS_URL) return store.init();
+  if (await webStore.init()) { store = webStore; return; }
+  try { if (!DB_URL) throw new Error('no old database'); await store.init(); console.log('DATABASE: this start still uses the old database'); }
+  catch (e) { store = webStore; console.error('DATABASE: the old database is gone, using the account store:', e.message); }
+}
+openStore().then(() => { const server = app.listen(PORT, () => { console.log('Don\'t Eat Me server on ' + PORT); if (LAN) for (const ip of homeAddresses()) console.log('Other devices open:  http://' + ip + ':' + PORT); }); attachSockets(server); }).catch(e => { console.error(e); process.exit(1); });

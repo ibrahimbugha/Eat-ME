@@ -129,6 +129,7 @@ button{font-family:inherit}
 .logo{margin:0;font:800 clamp(34px,min(7.4vw,8.8vh),86px)/.95 var(--display);color:var(--butter);-webkit-text-stroke:9px var(--cocoa);paint-order:stroke fill;text-shadow:0 7px 0 var(--cocoa);text-align:center;text-wrap:balance;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
 .credit{margin:10px 0 0;font:800 13px var(--display);letter-spacing:.16em;color:var(--butter);-webkit-text-stroke:4px var(--cocoa);paint-order:stroke fill;direction:ltr}
+#title .tcol>div:first-child{text-align:center}@media (min-width:900px){#title .tcol>div:first-child{text-align:start}}
 .tag{margin:12px 0 0;text-align:center;font:800 clamp(14px,2.2vw,20px) var(--display);color:var(--cream);-webkit-text-stroke:5px var(--cocoa);paint-order:stroke fill}
 .chip{display:inline-flex;align-items:center;min-height:32px;gap:6px;background:var(--cream);border:4px solid var(--cocoa);border-radius:999px;box-shadow:0 4px 0 var(--cocoa);padding:3px 14px;font:800 16px var(--display);color:var(--cocoa);pointer-events:auto}
 .chip.coin{background:var(--butter)}
@@ -294,7 +295,7 @@ button.chip:hover{transform:translateY(-2px)}
 #center .combo{color:var(--berry);font-weight:800;font-size:15px;min-height:18px}
 #bossbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 142px);width:min(540px,60vw);text-align:center;font-family:var(--display);pointer-events:none}
 body.xm #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
-#bossbar .bn{font-size:20px;font-weight:800;color:var(--cream);-webkit-text-stroke:6px var(--cocoa);paint-order:stroke fill}
+#bossbar .bn{display:flex;justify-content:center;white-space:nowrap;font-size:min(20px,5.2vw);font-weight:800;color:var(--cream);-webkit-text-stroke:6px var(--cocoa);paint-order:stroke fill}
 #bossbar .bar{height:20px;border-radius:12px;background:var(--cream);border:4px solid var(--cocoa);overflow:hidden;box-shadow:0 4px 0 var(--cocoa)}
 #bossbar .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5d8f,#ff9cc2)}
 #banner{position:fixed;left:0;right:0;top:32%;text-align:center;pointer-events:none;font-family:var(--display);opacity:0;padding:0 14px}
@@ -382,14 +383,59 @@ body.xm #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) 
 #fatal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 22px var(--display);background:var(--bg)}
 @media (max-width:700px){
   .selwrap,.shopgrid{grid-template-columns:1fr}
-  .pcard{width:min(200px,44vw);padding:5px 7px;gap:6px}.av{width:40px;height:40px;font-size:22px}.hearts{font-size:12px}.pbtn{width:46px}.pring{width:36px;height:36px}.pring span{width:22px;height:22px;font-size:12px}.nm{font-size:13px}.lv{display:none}
+  .pcard{width:min(200px,44vw);padding:5px 7px;gap:6px}.av{width:40px;height:40px;font-size:22px}.hearts{font-size:12px}.pbtn{width:46px}.pname{display:none}.pring{width:36px;height:36px}.pring span{width:22px;height:22px;font-size:12px}.nm{font-size:13px}.lv{display:none}
   #center .wave{font-size:20px}#center{padding:3px 10px}
   #bossbar{top:calc(env(safe-area-inset-top,0px) + 112px)}
   .shelfgrid{grid-template-columns:repeat(3,1fr)}.item small{display:none}
   .board{max-height:calc(100vh - 240px)}
   .fgrid,.badges{grid-template-columns:repeat(2,1fr)}
 }
+/* two to four players on a phone held upright: the cards sit in pairs, the wave card is one flat line under them */
+@media (max-width:700px) and (min-height:521px){
+  #hud:has(#h1:not([hidden])){grid-template-columns:1fr 1fr;gap:7px 8px}
+  #hud:has(#h1:not([hidden])) .pcard{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:100%;grid-column:auto;justify-self:stretch}
+  #hud:has(#h1:not([hidden])) #center{grid-column:1/-1;order:9;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 9px;max-width:calc(100% - 116px);padding:1px 12px 2px;border-width:3px;border-radius:16px}
+  #hud:has(#h1:not([hidden])) #center .stage,#hud:has(#h1:not([hidden])) #center .combo:empty{display:none}
+  #hud:has(#h1:not([hidden])) #center .wave{font-size:17px}#hud:has(#h1:not([hidden])) #center .combo{min-height:0}
+  #hud:has(#h1:not([hidden])) .hearts,#hud:has(#h1:not([hidden])) .coins{white-space:nowrap}
+  body:has(#h1:not([hidden])) #bossbar{top:calc(env(safe-area-inset-top,0px) + 138px)}
+  body:has(#h2:not([hidden])) #bossbar{top:calc(env(safe-area-inset-top,0px) + 226px)}
+  body:has(#h2:not([hidden])) #pauseBtn{top:calc(env(safe-area-inset-top,0px) + 186px)}
+  body.xm #bossbar{width:48vw;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 132px)}
+}
+@media (max-width:700px) and (min-height:521px){#shop.four .shelfgrid{grid-template-columns:repeat(3,1fr);gap:9px 7px}#shop.four .item b{font-size:13px}}
+html[dir=rtl] #hud :is(.nm,.pname){direction:rtl;text-align:right}
+@media (max-height:520px){.selwrap.four{align-items:stretch}.selwrap.four .selcard:not(.empty){padding:4px 8px 8px;gap:4px;border-top-width:9px;justify-content:space-between}.selwrap.four :is(.dev,.srow,.lvrow){display:none}.selwrap.four .selnav{flex-wrap:wrap;justify-content:space-between}.selwrap.four .selname{flex:0 0 100%;order:-1}.selwrap.four .fname{font-size:18px}.selwrap.four .fsub{font-size:12px}.selwrap.four .arrow{width:52px;height:36px;border-radius:14px}.selwrap.four .selact .btn{font-size:15px;padding:7px 6px;line-height:1.15}}
+@media (max-height:520px){#shop.four .item .ico{width:42px;height:42px;font-size:18px}}
+/* picking food with friends on an upright phone: two flat cards under each other, three or four in pairs */
+@media (max-width:700px) and (min-height:521px){
+  .selwrap.withadd{grid-template-columns:1fr;gap:8px}.selwrap.withadd #slot2:not(.empty){width:auto;max-width:none}
+  .selwrap:has(#slot1:not(.empty)) .selcard:not(.empty){padding:6px 12px 10px;gap:4px;border-top-width:10px}
+  .selwrap:has(#slot1:not(.empty)) :is(.srow,.lvrow,.ssl){display:none}
+  .selwrap.four{grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.selwrap.four .selcard:not(.empty){padding:6px 8px 9px;justify-content:space-between}.selwrap.four .selcard.empty{align-self:center}
+  .selwrap.four .dev{display:none}.selwrap.four .selnav{flex-wrap:wrap;justify-content:space-between}.selwrap.four .selname{flex:0 0 100%;order:-1}.selwrap.four .fname{font-size:18px}.selwrap.four .fsub{font-size:12px}
+  .selwrap:has(#slot1:not(.empty))+.foot #diffRow{flex-wrap:nowrap}.selwrap:has(#slot1:not(.empty))+.foot #diffRow .chip{display:none}
+  .selwrap.four .arrow{width:46px;height:38px;border-radius:14px}.selwrap.four .selact .btn{font-size:15px;padding:8px 6px;line-height:1.15}
+}
+.dish:not(.mini) .nm{white-space:normal;overflow:visible}.dish:not(.mini) .nm small{line-height:1.2}
+@media (max-width:700px) and (min-height:521px){.dish.mini{padding:8px 2px}.dish.mini .nm{font-size:clamp(12px,3.45vw,15px);max-width:100%;white-space:normal;overflow:visible}.dish:not(.mini) .nm{flex:1 1 auto}.dish:not(.mini) .dots{display:none}}
+@media (max-width:379px) and (min-height:521px){#hud:has(#h1:not([hidden])) .pcard{gap:4px;padding:4px 5px;border-width:3px}#hud:has(#h1:not([hidden])) .av{width:32px;height:32px;font-size:18px;border-width:3px}#hud:has(#h1:not([hidden])) .hearts{font-size:11px;gap:0}#hud:has(#h1:not([hidden])) .pbtn{width:40px}#hud:has(#h1:not([hidden])) .pips i{width:5px;height:5px;border-width:1px}}
 @media (max-height:520px){.logo{font-size:36px;-webkit-text-stroke:6px var(--cocoa)}.tag{display:none}.board{max-height:calc(100vh - 150px)}.selcard{gap:3px;padding:6px 10px 8px}.pwr{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:13/10){
+  #title{flex-direction:row;flex-wrap:nowrap;align-items:stretch;padding-top:10px;padding-bottom:10px}
+  #title .topbar{position:absolute;inset-inline-start:var(--gl);top:10px;width:42%;flex-wrap:wrap;justify-content:flex-start;gap:6px}
+  #title .topbar .chip{font-size:14px;padding:4px 10px;min-height:44px}
+  #title .tcol{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0}
+  #title .tcol>div:first-child{flex:1;min-width:0;text-align:center;padding-top:88px}#title .tcol .logo{text-align:center}
+  #title .board{width:min(460px,54%);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);align-self:center}#title .board.wide{width:min(620px,66%)}
+  #title .foot{display:none}
+  .dish{min-height:44px}.dish.stick{min-height:40px}
+  #login .card{max-width:640px;padding:12px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+  #login .card>*{grid-column:1/-1;margin:0}#login .card>.topbar{grid-column:2;grid-row:1;width:auto}#login .card>h2{grid-column:1;grid-row:1;text-align:start;font-size:26px}
+  #lform{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lform input{margin:0;min-width:0}#lform .lbtns{grid-column:1/-1;margin:0}
+}
+.oarr{position:fixed;left:0;top:0;z-index:6;pointer-events:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 22px;border-color:transparent transparent transparent var(--pink);filter:drop-shadow(2px 0 0 var(--cocoa)) drop-shadow(-2px 0 0 var(--cocoa)) drop-shadow(0 2px 0 var(--cocoa))}.oarr.help{border-left-color:#5fd0ff;border-width:18px 0 18px 26px}.oarr[hidden]{display:none}
+.chip.tap{cursor:pointer}.chip.tap:hover{background:var(--butter)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* ---------- extras ---------- */
 .bar5{display:flex;gap:3px}.bar5 i{width:20px;height:11px;border:2px solid var(--cocoa);border-radius:6px;background:#fff}.bar5 i.on{background:var(--pink)}
@@ -426,8 +472,8 @@ body{overscroll-behavior:none;touch-action:manipulation}
 html[dir=rtl] .selwrap>.selcard,html[dir=rtl] .shopgrid>.sp{direction:rtl}
 @media (max-height:520px){
   #center .stage,#center .taste{display:none}
-  .pcard{padding:4px 8px;gap:6px;border-width:3px}.av{width:38px;height:38px;font-size:22px;border-width:3px}.hearts{font-size:12px}.pbtn{width:44px}.pring{width:34px;height:34px;border-width:3px}.pring span{width:20px;height:20px;font-size:12px}.nm{font-size:14px}.lv{display:none}
-  #center{padding:2px 12px 4px}#center .wave{font-size:22px}
+  .pcard{padding:4px 8px;gap:6px;border-width:3px}.av{width:38px;height:38px;font-size:22px;border-width:3px}.hearts{font-size:12px}.pbtn{width:auto;min-width:44px}.pname{font-size:11px;max-width:74px}.pring{width:34px;height:34px;border-width:3px}.pring span{width:20px;height:20px;font-size:12px}.nm{font-size:14px}.lv{display:none}
+  #center{padding:2px 12px 4px}#center .wave{font-size:22px}#center .combo:empty{display:none}
   #bossbar{top:calc(env(safe-area-inset-top,0px) + 70px)}
   body.xm #bossbar{width:min(380px,44vw)}
   #pauseBtn{top:calc(env(safe-area-inset-top,0px) + 76px);width:40px;height:40px}
@@ -455,8 +501,11 @@ html[dir=rtl] #center{direction:rtl}
 .overbtns .btn.cur{outline:5px solid var(--butter2);outline-offset:3px}
 .newfood{background:var(--butter);border:3px solid var(--cocoa);border-radius:16px;padding:4px 12px;display:inline-block;animation:pulse .7s ease-in-out infinite alternate}
 #tutTip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);z-index:7;width:max-content;max-width:min(600px,92vw);background:var(--butter);border:4px solid var(--cocoa);border-radius:20px;box-shadow:0 6px 0 var(--cocoa);padding:8px 18px;font:800 clamp(15px,2.2vw,19px)/1.3 var(--display);text-align:center;pointer-events:none;animation:tipin .45s cubic-bezier(.2,1.5,.4,1)}
+@media (max-height:520px){#tutTip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 92px);max-width:min(440px,54vw);padding:5px 14px;font-size:15px;border-width:3px}}
 @keyframes tipin{from{transform:translateX(-50%) scale(.7);opacity:0}}
 #skipTut{position:fixed;right:calc(var(--gr) + 54px);top:calc(env(safe-area-inset-top,0px) + 116px);z-index:8;pointer-events:auto;background:var(--butter)}
+@media (max-width:700px) and (min-height:521px){.tplay #tutTip{bottom:calc(env(safe-area-inset-bottom,0px) + 190px)}#center .taste{display:none}}
+@media (max-height:520px){#skipTut{height:44px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);right:50%;transform:translateX(50%);font-size:13px;min-height:44px}}
 .dish.lockd{opacity:.5}
 .about p{text-align:start!important;font-size:14px!important;line-height:1.45;margin:6px 10px!important}
 /* ---------- v3: game feel ---------- */
@@ -726,7 +775,7 @@ try{LANG=localStorage.getItem('dem-lang')||((navigator.language||'').slice(0,2)=
 const AR={
 'Log in to save your coins, foods and levels on any device.':'سجّل الدخول لحفظ عملاتك وأطعمتك ومستوياتك على أي جهاز.',
 'Username (3-16 letters or numbers)':'اسم المستخدم (٣-١٦ حرفاً أو رقماً)','Password (6 or more characters)':'كلمة المرور (٦ أحرف أو أكثر)',
-'Log in':'دخول','Create account':'إنشاء حساب','Play as guest (saved on this device only)':'العب كضيف (يُحفظ على هذا الجهاز فقط)',
+'Log in':'دخول','Play now':'ابدأ اللعب','You are the burger. Learn it in one minute.':'أنت البرغر. تتعلّم اللعبة في دقيقة.','Create account':'إنشاء حساب','Play as guest (saved on this device only)':'العب كضيف (يُحفظ على هذا الجهاز فقط)',
 'You are the food. They are hungry. Can you save the menu?':'أنت الطعام. وهم جائعون. هل تستطيع إنقاذ القائمة؟',
 'Paused':'إيقاف مؤقت','Press START (or P) to keep fighting.':'اضغط Start أو P للمتابعة.','Resume':'متابعة','Quit to menu':'الخروج إلى القائمة','Back':'رجوع',
 'Story Mode':'وضع القصة','Beat 20 waves and 4 bosses to win':'اهزم ٢٠ موجة و٤ زعماء لتفوز','Endless Mode':'الوضع اللانهائي','How many waves can you survive?':'كم موجة تستطيع النجاة منها؟',
@@ -765,7 +814,7 @@ const AR={
 'Solo run: no one can revive you. Collect coins, spend them between waves.':'جولة منفردة: لا أحد ينعشك. اجمع العملات واصرفها بين الموجات.',
 'The restaurant is open and YOU are the special! Survive!':'المطعم مفتوح وأنت طبق اليوم! انجُ بنفسك!','Mama Munch is coming. The customers are angrier now...':'ماما مانش قادمة. الزبائن أكثر غضباً الآن...','The festival crowd is hungry. Stay together!':'جمهور المهرجان جائع. ابقوا معاً!','The rooftop. The Grand Chef waits. This is it!':'السطح. الشيف الأعظم ينتظر. هذه هي اللحظة!',
 'Next':'التالي','Let\'s go!':'هيا بنا!','Page %1 of %2':'صفحة %1 من %2',
-'You are the food!':'أنت الطعام!','Hungry people want to eat you. Fight back with your food power, and do not get bitten 3 times!':'الناس الجائعون يريدون أكلك. قاتل بقوة طعامك ولا تدعهم يقضمونك ٣ مرات!',
+'You are the food!':'أنت الطعام!','Hungry people want to eat you. Fight back with your food power, and do not lose all your hearts!':'الناس الجائعون يريدون أكلك. قاتل بقوة طعامك ولا تخسر كل قلوبك!',
 'Move and shoot':'تحرّك وأطلق','Left stick or WASD moves. Right stick or C attacks. On a phone: left thumb moves, right thumb aims and shoots.':'العصا اليسرى أو WASD للحركة. العصا اليمنى أو C للهجوم. على الهاتف: إبهام اليسار يحرّك وإبهام اليمين يصوّب ويطلق.',
 'Roll and power':'تدحرج واستخدم القوة','Roll (V or A) to dodge. Use your food power (B or X) to blast the crowd. The round button fills up while it recharges.':'تدحرج (V أو A) لتتفادى. استخدم قوة طعامك (B أو X) لتضرب الحشد. الزر الدائري يمتلئ أثناء الشحن.',
 'Coins and friends':'العملات والأصدقاء','Grab coins, spend them in the shop between waves. If your partner gets eaten, stand next to them to revive them!':'اجمع العملات واصرفها في المتجر بين الموجات. إن أُكل شريكك فقف بجانبه لتنعشه!',
@@ -811,6 +860,10 @@ const AR={
 'Chapters cleared: %1 / 5':'الفصول المنجزة: %1 / ٥','Beat chapter %1 first':'اهزم الفصل %1 أولاً','5 chapters, 100 waves, 8 bosses':'٥ فصول، ١٠٠ موجة، ٨ زعماء',
 'Tutorial done!':'انتهى التدريب!','Chapter %1 cleared!':'تم إنهاء الفصل %1!','Chapter %1, wave %2':'الفصل %1، الموجة %2','New food unlocked: %1!':'طعام جديد مفتوح: %1!','Next chapter':'الفصل التالي','Retry chapter':'أعد الفصل',
 'You keep the upgrades you had at the start of this chapter.':'تحتفظ بالتحسينات التي كانت معك في بداية هذا الفصل.','Skip tutorial':'تخطَّ التدريب',
+'Move with your left thumb.':'تحرّك بإبهامك الأيسر.','Attack: aim with your right thumb!':'الهجوم: صوّب بإبهامك الأيمن!','Press 🌀 to roll. Nobody can bite you while you roll!':'اضغط 🌀 لتتدحرج. لا أحد يقضمك أثناء التدحرج!','Your power is ready! Press ⚡':'قوتك جاهزة! اضغط ⚡',
+'Move with W A S D.':'تحرّك بـ W A S D.','Attack: aim with the mouse, or hold C.':'الهجوم: صوّب بالفأرة، أو اضغط C مطوّلاً.','Press Space to roll. Nobody can bite you while you roll!':'اضغط المسافة لتتدحرج. لا أحد يقضمك أثناء التدحرج!','Your power is ready! Press E':'قوتك جاهزة! اضغط E',
+'Move with the arrow keys.':'تحرّك بالأسهم.','Attack: hold the comma key.':'الهجوم: اضغط الفاصلة مطوّلاً.','Press the period key to roll. Nobody can bite you while you roll!':'اضغط النقطة لتتدحرج. لا أحد يقضمك أثناء التدحرج!','Your power is ready! Press the slash key':'قوتك جاهزة! اضغط الشرطة',
+'Move with the left stick.':'تحرّك بالعصا اليسرى.','Attack: aim with the right stick!':'الهجوم: صوّب بالعصا اليمنى!','Press A to roll. Nobody can bite you while you roll!':'اضغط A لتتدحرج. لا أحد يقضمك أثناء التدحرج!','Your power is ready! Press B or X':'قوتك جاهزة! اضغط B أو X',
 'The Food King is beaten. The restaurant is closed for good... until tomorrow.':'هُزم ملك الطعام. أُغلق المطعم للأبد... حتى الغد.',
 'A hungry guest stood up!':'وقف ضيف جائع!','You rang the festival bell! Here they come!':'لقد قرعت جرس المهرجان! ها هم قادمون!',
 'Move with the left stick, WASD or the arrow keys. On a phone, use your left thumb.':'تحرّك بالعصا اليسرى أو WASD أو الأسهم. على الهاتف استخدم إبهامك الأيسر.',
@@ -833,7 +886,7 @@ Object.assign(AR,{"Online": "أونلاين", "Play with a friend on another dev
 Object.assign(AR,{'Blue magic! P%1 is shooting their friend for 4 seconds!':'سحر أزرق! اللاعب %1 يطلق النار على صديقه لمدة ٤ ثوانٍ!','Blue magic! P%1 shots miss the enemies for 4 seconds':'سحر أزرق! طلقات اللاعب %1 تخطئ الأعداء لمدة ٤ ثوانٍ','SUPER!':'سوبر!','GIANT! P%1 stomps everything for 6 seconds':'عملاق! اللاعب %1 يدوس كل شيء لمدة ٦ ثوانٍ','MAGNET! P%1 pulls every coin':'مغناطيس! اللاعب %1 يجذب كل العملات','CLONE! A copy of P%1 fights for 8 seconds':'نسخة! نسخة من اللاعب %1 تقاتل لمدة ٨ ثوانٍ','RAGE PEPPER! P%1 leaves a fire trail for 6 seconds':'فلفل الغضب! اللاعب %1 يترك أثر نار لمدة ٦ ثوانٍ'});
 Object.assign(AR,{'Vending Machine':'آلة البيع','Spin for a random food. Feeling lucky?':'اسحب طعاماً عشوائياً. هل أنت محظوظ؟','SNACK-O-MATIC':'آلة الوجبات','Spinning...':'تدور...','Spin!':'اسحب!','Foods 84% · Upgrade token 12% · Coin jackpot 4% (3x)':'أطعمة ٨٤٪ · قسيمة ترقية ١٢٪ · جائزة عملات ٤٪ (٣×)','Cheap foods come out more often. A food you already have becomes +300 XP for it.':'الأطعمة الرخيصة تخرج أكثر. الطعام الذي تملكه يصبح +٣٠٠ خبرة له.','Log in to use the vending machine':'سجّل الدخول لتستخدم آلة البيع','JACKPOT! +%1 coins':'الجائزة الكبرى! +%1 عملة','Free upgrade: %1 level %2':'ترقية مجانية: %1 المستوى %2','NEW FOOD: %1!':'طعام جديد: %1!','You already have %1: +%2 XP for it':'لديك %1 بالفعل: +%2 خبرة له','ATTACK':'هجوم','DEFENSE':'دفاع','SUPER':'سوبر','BONUS':'مكافأة','Good pick':'اختيار جيد','Lv %1/%2':'مستوى %1/%2'});
 Object.assign(AR,{'Hot stoves! Stay off the glowing burners.':'مواقد ساخنة! ابتعد عن الشعلات المتوهجة.','Chandeliers are falling! Watch for the shadows.':'الثريات تسقط! انتبه للظلال.','Fireworks! Run from the glowing circles.':'ألعاب نارية! اهرب من الدوائر المتوهجة.','Laser sweep! Roll through the beam.':'شعاع ليزر! تدحرج عبر الشعاع.','Freezing mist! It slows everyone down.':'ضباب متجمد! يبطئ الجميع.','Pan Banger':'ضارب المقلاة','Slams his frying pan on the floor near you.':'يضرب مقلاته على الأرض بقربك.','Watch the red circle and step out of it.':'راقب الدائرة الحمراء واخرج منها.','Juice Waiter':'نادل العصير','Throws sticky grape juice that slows you down.':'يرمي عصير عنب لزجاً يبطئك.','Do not stand in purple puddles.':'لا تقف في البرك البنفسجية.','Balloon Kid':'طفل البالون','Pops into two hungry kids when you beat him.':'ينفجر إلى طفلين جائعين عندما تهزمه.','Be ready for the kids that jump out.':'استعد للأطفال الذين يقفزون منه.','Neon Ghost':'شبح النيون','Almost invisible from far away, and takes half damage then.':'شبه خفي من بعيد، ويتلقى نصف الضرر حينها.','Fight him up close when he is solid.':'قاتله من قريب عندما يصبح صلباً.','Ice Cube':'مكعب الثلج','His bite freezes you and makes you slow.':'قضمته تجمّدك وتبطئك.','Keep him away with shots and rolls.':'أبعده بالطلقات والتدحرج.','Snow Thrower':'رامي الثلج','Throws big snowballs that land where you stand.':'يرمي كرات ثلج كبيرة تسقط حيث تقف.','Keep moving when you see a blue circle.':'استمر بالحركة عندما ترى دائرة زرقاء.'});
-Object.assign(AR,{'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
+Object.assign(AR,{'Tap a card to buy it · %1s':'المس بطاقة لشرائها · %1ث','✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s':'✕ / C شراء · △ / V هدية لصديق · ○ / B جاهز · %1ث','Gift: P%1':'هدية: اللاعب %1','Gift':'هدية','Buying for P%1 with your coins':'تشتري للاعب %1 بعملاتك'});
 Object.assign(AR,{'Phone connected directly':'الهاتف متصل مباشرة','Fastest: plug the phone into this computer, turn on USB tethering on the phone, then scan.':'الأسرع: صِل الهاتف بهذا الحاسوب بسلك، شغّل «الربط عبر USB» في الهاتف، ثم امسح الرمز.'});
 Object.assign(AR,{'Add player %1':'أضف اللاعب %1','Close':'إغلاق'});
 const FOOD_EMO=['🍔','🍕','🍣','🍩','🌭','🌮','🍦','🥚','🧁','🍉','🌶️','🍜','🧆','🌯','🍌','🍍','🍇','🥥','🍿','🍟','🥨','🥔','🥤','🥛','🥦'];
@@ -868,7 +921,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=tr(e.getAttribute('data-i18n'));});
   document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=tr(e.getAttribute('data-ph'));});
   const lb=LANG==='ar'?'🌐 English':'🌐 العربية';
-  $('langBtn').textContent=lb;$('langBtn2').textContent=lb;
+  $('installBtn').textContent='📲 '+tr('Install');$('langBtn').textContent=lb;$('langBtn2').textContent=lb;
   $('backBtn').textContent='← '+tr('Back');
   if(typeof tKey!=='undefined'){tKey='';menuKey.fill(null);shopKey.fill(null);hudKey.fill(null);goKey='';}
 }
@@ -1963,6 +2016,7 @@ function labelSprite(text,color){
 /* ---------- input ---------- */
 /* ---------- touch controls: two thumbs, like a twin-stick shooter ---------- */
 const touch={mx:0,mz:0,ax:0,az:0,rollL:false,powL:false,rollH:false,powH:false};
+let onlyTouch=false;try{onlyTouch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;}catch(e){}
 let touchSeen=false;
 try{touchSeen=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);}catch(e){}
 window.addEventListener('touchstart',()=>{touchSeen=true;},{passive:true});
@@ -3685,7 +3739,7 @@ function renderShop(){
   }
   for(let i=0;i<4;i++)if(!players.some(p=>p.i===i))$('sp'+i).hidden=true;
   $('shop').classList.toggle('four',viewPs().length>2);
-  $('shopp').textContent=tr('✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s',Math.max(0,Math.ceil(shopT)));
+  {const L=viewPs();$('shopp').textContent=tr(L.length===1&&L[0].dev.type==='touch'?'Tap a card to buy it · %1s':'✕ / C buy · △ / V gift to a friend · ○ / B ready · %1s',Math.max(0,Math.ceil(shopT)));}
 }
 function shopNav(c,dx,dy){
   if(c===SHOP_READY){if(dy<0)return 4;if(dy>0)return 1;return c;}
@@ -3779,6 +3833,24 @@ function renderSplit(){
   }
   renderer.setScissorTest(false);
 }
+/* a phone held upright: the whole kitchen would be a thin strip, so come twice as close, follow the player, and point at the hungry people outside the picture */
+const tallCam=()=>mode==='play'&&camera.aspect<.8&&gameType!=='chef'&&viewPs().length===1;
+const edgeEls=[];
+function edgeArrows(on){
+  let n=0;
+  if(on){
+    const W=innerWidth,H=innerHeight,v=new THREE.Vector3(),L=[];
+    for(const e of enemies){if(e.dead||e.born>0)continue;v.set(e.x,1,e.z).project(camera);if(Math.abs(v.x)>1.02)L.push([v.x,v.y,0]);}
+    for(const p of players){if(!p.downed)continue;v.set(p.x,1,p.z).project(camera);if(Math.abs(v.x)>1.02)L.push([v.x,v.y,1]);}
+    L.sort((a,b)=>b[2]-a[2]||Math.abs(a[0])-Math.abs(b[0]));
+    for(;n<L.length&&n<6;n++){
+      let e=edgeEls[n];if(!e){e=edgeEls[n]=elx('i','oarr');document.body.appendChild(e);}
+      const r=L[n][0]>0,y=clamp((1-L[n][1])/2*H,120,H-120);
+      e.hidden=false;e.className='oarr'+(L[n][2]?' help':'');e.style.transform='translate('+(r?W-24:6)+'px,'+y.toFixed(0)+'px) scaleX('+(r?1:-1)+')';e.style.opacity=clamp(1.6-Math.abs(L[n][0])*.35,.45,1).toFixed(2);
+    }
+  }
+  for(;n<edgeEls.length;n++)if(!edgeEls[n].hidden)edgeEls[n].hidden=true;
+}
 function updateCamera(dt){
   punch=Math.max(0,punch-dt*.5);
   if(mode==='menu'||mode==='title'||mode==='login'){
@@ -3787,13 +3859,14 @@ function updateCamera(dt){
   }
   let tx=0,tz=0;
   if(players.length){let sx=0,sz=0;for(const p of players){sx+=p.x;sz+=p.z;}tx=sx/players.length*.38;tz=sz/players.length*.28;}
-  let dm=1;
+  let dm=1;const tall=tallCam();
+  if(tall){const p=viewPs()[0];tx=clamp(p.x,-AW/2+8,AW/2-8);tz=clamp(p.z*.35,-3,3)+1;dm=.5;}
   if(introT>0&&introBoss&&!introBoss.dead){tx=introBoss.x*.8;tz=introBoss.z*.8;dm=.6;}
-  camZoom=lerp(camZoom,dm,Math.min(1,dt*(dm<1?6:3)));
+  camZoom=lerp(camZoom,dm,Math.min(1,dt*(dm<1?6:3)));edgeArrows(tall);
   camGoal.set(tx,0,tz);camTarget.lerp(camGoal,Math.min(1,dt*(dm<1?6:3)));
   const d=camDist*(1-punch)*camZoom;
   camera.position.set(camTarget.x,Math.sin(TILT)*d,camTarget.z+Math.cos(TILT)*d);
-  camera.lookAt(camTarget.x*1.1,0,camTarget.z*1.1);
+  camera.lookAt(camTarget.x*(tall?1:1.1),0,camTarget.z*(tall?1:1.1));
   if(shake>0){const sk=save.shake?1:0;camera.position.x+=rnd(-1,1)*shake*.5*sk;camera.position.y+=rnd(-1,1)*shake*.5*sk;shake=Math.max(0,shake-dt*2.4);}
 }
 
@@ -3992,6 +4065,7 @@ function menuStep(dt){
   const txt=netGuest()?(allReady?'Waiting for the host to start':'Waiting for everyone'):allReady?(joined.length<2?'Start SOLO (+2 bites)':'Start!'):(joined.length?'Waiting for everyone':'Pick your food first');
   if(txt!==goKey){goKey=txt;const g=$('startBtn');g.textContent=(allReady?'🍴 ':'')+tr(txt);g.className='btn big '+(allReady?'pink pulse':'dim');}
   let hint=LANG==='ar'?'ذراع: يمين/يسار للطعام، فوق/تحت للصعوبة، A للتأكيد، Start للبدء. لوحة مفاتيح P1: WASD وC. P2: الأسهم وفاصلة. على الهاتف: المس البطاقة للانضمام.':'Controller: left/right picks food, up/down picks difficulty, A locks in, Start starts. Keyboard P1: WASD + C. P2: arrows + comma. Phone: tap a card to join.';
+  if(onlyTouch&&!connectedPads().length)hint=LANG==='ar'?'المس السهمين لتغيير الطعام، ثم اضغط «تأكيد».':'Tap the arrows to change your food, then press Lock in.';
   if(padBlocked)hint=(LANG==='ar'?'أذرع اللعب محجوبة في هذا الإطار. افتح اللعبة في تبويب مستقل. ':'Controllers are blocked in this frame. Open the game in its own tab. ')+hint;
   else if(connectedPads().length)hint='🎮 '+connectedPads().length+' '+(LANG==='ar'?'ذراع متصل. ':'controller(s) connected. ')+hint;
   else if(!padSeen&&!touchSeen)hint=tr('No controller seen yet: plug one in and press a button. ')+hint;
@@ -4003,7 +4077,7 @@ function menuStep(dt){
 let bankPw='',bankAmt=1000;
 let waveHit=false,tCur=0,sCur=0,uCur=0,tView='main',tKey='',gameType='story',runGain=0,won=false,leadRows=null,busy=false,bpRef=null,runSaved=true,runErr='',runStart=0;
 /* ---------- story: a tutorial + 5 chapters of 20 waves (boss at wave 20, mini boss at wave 10) ---------- */
-const GAME_VERSION='2.1';
+const GAME_VERSION='2.2';
 const CHAPTERS=[
   {name:'Tutorial',e:'🎓',stage:0,waves:3,pool:['customer'],fresh:[],intro:'Learn the moves. It is easy, promise!'},
   {name:'The Big Kitchen',e:'🍳',stage:0,waves:20,boss:0,mini:1,pool:['customer','kid','dog','big','pan'],fresh:['dog','big','pan'],intro:'The restaurant is open and YOU are the special! Survive!',food:4},
@@ -4052,9 +4126,20 @@ const TUT_TIPS=[
   'Last test: beat the hungry crowd!',
   'This is the shop: buy an upgrade with your coins, then press Ready.'
 ];
+/* alone: only the buttons of the device in your hands. More players with different devices: the long line that names them all */
+const TUT_DEV={
+  touch:['Move with your left thumb.','Attack: aim with your right thumb!','Press 🌀 to roll. Nobody can bite you while you roll!','Your power is ready! Press ⚡'],
+  kb1:['Move with W A S D.','Attack: aim with the mouse, or hold C.','Press Space to roll. Nobody can bite you while you roll!','Your power is ready! Press E'],
+  kb2:['Move with the arrow keys.','Attack: hold the comma key.','Press the period key to roll. Nobody can bite you while you roll!','Your power is ready! Press the slash key'],
+  pad:['Move with the left stick.','Attack: aim with the right stick!','Press A to roll. Nobody can bite you while you roll!','Your power is ready! Press B or X']
+};
+function tutText(i){
+  const L=players.filter(p=>here(p)),k=L.length===1?(L[0].dev.type==='kb'?'kb'+L[0].dev.idx:L[0].dev.type):'';
+  return TUT_DEV[k]&&TUT_DEV[k][i]||TUT_TIPS[i];
+}
 function tutHold(){return gameType==='story'&&curCh===0&&wave===1&&tutStep<1;}
 function setTutTip(i){
-  const t=$('tutTip'),s=i<0?'':'💡 '+tr(TUT_TIPS[i]);
+  const t=$('tutTip'),s=i<0?'':'💡 '+tr(tutText(i));
   if(t.textContent!==s){t.textContent=s;t.hidden=!s;t.style.animation='none';void t.offsetWidth;t.style.animation='';}
 }
 function tutorialStep(){
@@ -4639,6 +4724,7 @@ function bootLogin(){
   $('rbtn').onclick=()=>doAuth('register');
   $('gbtn').onclick=()=>{if(addMode){addMode=false;enterTitle();tView='prof';tKey='';return;}acct=null;enterTitle();};
   $('skipBtn').onclick=()=>{acct=null;enterTitle();};
+  $('chipUser').onclick=()=>{if(!acct&&mode==='title'){sfx.pick();showLogin();}};
   if(token&&cached&&cached.un){
     // open right away with the last saved profile, refresh it when the server wakes up
     applyProfile(cached);minWait().then(()=>{if(mode==='login'&&!$('loading').hidden)enterTitle();});
@@ -4650,7 +4736,7 @@ function bootLogin(){
       if(e.status===401){token=null;try{localStorage.removeItem('dem-token');}catch(x){}}
       else $('lmsg').textContent=tr('Could not reach the server yet. Try Log in again in a moment, or play as guest.');
     });
-  }else health.then(async()=>{await minWait();if($('loading').hidden)return;if(JOIN){acct=null;enterTitle();return;}hideLoading();showLogin();});
+  }else health.then(async()=>{await minWait();if($('loading').hidden)return;acct=null;enterTitle();});   // no account yet: straight to the title as a guest (26 Dec), the login is one press away on the name chip
 }
 function logout(){
   if(acct){
@@ -4678,12 +4764,20 @@ function buyPerm(k){
 }
 /* ---------- tutorial ---------- */
 const TUT=[
-  {em:['🍔','😋','🍴'],t:'You are the food!',d:'Hungry people want to eat you. Fight back with your food power, and do not get bitten 3 times!'},
+  {em:['🍔','😋','🍴'],t:'You are the food!',d:'Hungry people want to eat you. Fight back with your food power, and do not lose all your hearts!'},
   {em:['🕹️','👆','💥'],t:'Move and shoot',d:'Left stick or WASD moves. Right stick or C attacks. On a phone: left thumb moves, right thumb aims and shoots.'},
   {em:['🌀','⚡','🛡️'],t:'Roll and power',d:'Roll (V or A) to dodge. Use your food power (B or X) to blast the crowd. The round button fills up while it recharges.'},
   {em:['🪙','🛒','💖'],t:'Coins and friends',d:'Grab coins, spend them in the shop between waves. If your partner gets eaten, stand next to them to revive them!'}
 ];
 let tPage=0,tutPending=false,lastBank=-1;
+/* a new player: the first line of the menu is PLAY NOW. Burger, solo, the device in their hands, playable tutorial */
+const isNew=()=>{try{return !tutSeen()&&!localStorage.getItem('dem-quick');}catch(e){return false;}};
+function quickPlay(){
+  try{localStorage.setItem('dem-quick','1');}catch(e){}
+  curCh=0;gameType='story';toSelect();if(!slots[0])joinSlot(0);if(!slots[0])return;
+  for(let i=1;i<4;i++)if(slots[i]&&slots[i].dev.type!=='net'&&slots[i].dev.type!=='remote')slots[i]=null;
+  slots[0].fi=0;slots[0].ready=true;if(slots.filter(Boolean).every(q=>q.ready)&&!netGuest())startGame();
+}
 const tutSeen=()=>{try{return !!localStorage.getItem('dem-tut');}catch(e){return true;}};
 function finishTut(){
   try{localStorage.setItem('dem-tut','1');}catch(e){}
@@ -4801,6 +4895,7 @@ function titleOk(){
   if(tView==='main'){
     if(tCur===3){tView='chal';kCur=0;tKey='';return;}if(tCur===2){tView='party';yCur=0;tKey='';return;}
     const tC=tCur>3?tCur-2:tCur;
+    if(tC===0&&isNew()){quickPlay();return;}
     if(tC===0){gameType='story';tView='chap';cCur=!tutSeen()?0:Math.min(5,chapDone()+1);}
     else if(tC===1){gameType='endless';if(!tutSeen()){tutPending=true;tView='how';tPage=0;}else toSelect();}
     else if(tC===2){tView='online';oCur=0;}
@@ -4857,7 +4952,7 @@ function renderTitle(){
   if(key===tKey)return;tKey=key;
   if(lastBank>=0&&save.bank>lastBank)floatText($('chipBank'),'+'+(save.bank-lastBank)+' 🪙');
   lastBank=save.bank;
-  $('chipUser').textContent='👤 '+(acct?acct.username:tr('Guest'));$('chipBank').textContent='🪙 '+fmt(save.bank);
+  $('chipUser').textContent='👤 '+(acct?acct.username:tr('Guest')+' · '+tr('Log in'));$('chipUser').classList.toggle('tap',!acct);$('chipBank').textContent='🪙 '+fmt(save.bank);
   const el=$('tmenu'),st0=tView===lastTView?el.scrollTop:0;lastTView=tView;el.textContent='';el.classList.toggle('wide',tView==='upg');
   const head=t=>el.appendChild(elx('h3','',t));
   const line=t=>el.appendChild(elx('p','',t));
@@ -4867,7 +4962,7 @@ function renderTitle(){
     const dr=acct?(acct.dailyReady?tr('Ready! +%1 coins',acct.dailyReward):tr('Come back tomorrow')):tr('Log in to claim');
     const nA=Object.keys(save.ach).length;
     const items=[
-      ['🍔',tr('Story Mode'),tr('5 chapters, 100 waves, 8 bosses'),chapDone()+'/5'],
+      isNew()?['▶️',tr('Play now'),tr('You are the burger. Learn it in one minute.'),'']:['🍔',tr('Story Mode'),tr('5 chapters, 100 waves, 8 bosses'),chapDone()+'/5'],
       ['♾️',tr('Endless Mode'),tr('How many waves can you survive?'),'∞'],
       ['🎉',tr('Party Games'),tr('Three new ways to play, 1 to 4 players'),tr('NEW')],
       ['🏝️',tr('Challenges'),tr('Be a food in a wild place'),Object.keys(chalWon()).length+'/'+CHALLENGES.length],
@@ -5043,7 +5138,7 @@ function titleStep(dt){
   let h=tr('Up / Down to choose, A or Enter to select. You can also click or tap.');
   if(padBlocked)h=tr('Controllers are blocked in this frame. Open the game in its own tab, or use the keyboard. ')+h;
   else if(!padSeen&&!touchSeen)h=tr('No controller seen yet: plug one in and press a button. ')+h;
-  const he=$('thint');if(he._h!==h){he._h=h;he.textContent=h;}
+  const he=$('thint');if(he._h!==h){he._h=h;he.textContent=h;}{const q=touchSeen&&!connectedPads().length;if(he.hidden!==q)he.hidden=q;}
 }
 function startGame(){
   xClear();xNoBots();
@@ -5069,6 +5164,7 @@ function endGame(){
   mode='over';overT=1.6;won=false;bankRun(false);
   if(wave>best){best=wave;try{localStorage.setItem('dem-best',String(best));}catch(e){}}
 }
+function playAgain(){$('over').hidden=true;startGame();if(netHost()){for(const s of slots)if(s&&s.gid)s.live=true;netSend(netStartMsg());}}
 function showOver(){
   if(XM[gameType]){xOver();return;}
   if(netHost()&&NET.peer)netSend({k:'over',won,wave,gt:gameType,ch:curCh,stars:lastStars,st:stageIdx});
@@ -5098,7 +5194,8 @@ function showOver(){
   if(netGuest()){c.appendChild(elx('p','small',tr('Waiting for the host to continue...')));mk(tr('Leave online game'),'pink big',()=>{netLeave();toMenu();});}else{
   if(won&&story&&curCh<5)mk('▶ '+tr('Next chapter'),'pink big',continueChapter);
   if(!won&&story)mk('🔁 '+tr('Retry chapter'),'pink big',retryChapter);
-  mk(tr('Back to menu'),won&&story&&curCh<5||!won&&story?'':'pink big',toMenu);}
+  if(!won&&!story)mk('🔁 '+tr('Play again'),'pink big',playAgain);
+  mk(tr('Back to menu'),won&&story&&curCh<5||!won?'':'pink big',toMenu);}
   c.appendChild(row);
   if(!won&&story&&chSnap)c.appendChild(elx('p','small',tr('You keep the upgrades you had at the start of this chapter.')));
   overCur=0;overBtns[0].classList.add('cur');
@@ -5391,7 +5488,7 @@ function xOver(){
   if(XS)XM[gameType].over(c);const bp=elx('p','small');bpRef=bp;refreshOverText();c.appendChild(bp);
   const row=elx('div','overbtns');overBtns=[];const mk=(txt,cls,fn)=>{const b=elx('button','btn '+cls,txt);b.type='button';b.onclick=()=>{if(mode==='over')fn();};row.appendChild(b);overBtns.push(b);};
   if(netGuest()){c.appendChild(elx('p','small',tr('Waiting for the host to continue...')));mk(tr('Leave online game'),'pink big',()=>{netLeave();toMenu();});}
-  else{mk('🔁 '+tr('Play again'),'pink big',()=>{startGame();if(netHost()){for(const s of slots)if(s&&s.gid)s.live=true;netSend(netStartMsg());}});mk(tr('Back to menu'),'',toMenu);}
+  else{mk('🔁 '+tr('Play again'),'pink big',playAgain);mk(tr('Back to menu'),'',toMenu);}
   c.appendChild(row);overCur=0;overBtns[0].classList.add('cur');$('over').hidden=false;if(won)confetti(140);
 }
 /* ---------- new giants ---------- */
@@ -5435,7 +5532,7 @@ function buildStreet(){
 }
 Object.assign(AR,{'Party Games':'ألعاب جماعية','Three new ways to play, 1 to 4 players':'٣ طرق جديدة للعب، من لاعب إلى ٤','Play as the Chef':'العب كالطباخ','One of you is the giant hungry Chef. The others must escape!':'واحد منكم هو الطباخ العملاق الجائع، والبقية يهربون!','ROUND %1 OF %2':'الجولة %1 من %2','Round %1 of %2':'الجولة %1 من %2','%1 is the CHEF!':'%1 هو الطباخ!','Foods: stand in the ring to open %1 spice jars, or survive. Shoot the Chef to make them dizzy!':'أيها الطعام: قفوا داخل الدائرة لفتح %1 مرطبانات بهار، أو اصمدوا. أطلقوا على الطباخ ليدوخ!','RUN!':'اهربوا!','The Chef is awake':'استيقظ الطباخ','Spice jar %1 of %2! The Chef sneezes...':'مرطبان %1 من %2! الطباخ يعطس...','The Chef ate everybody!':'أكل الطباخ الجميع!','+3 points for %1':'+٣ نقاط لـ %1','The foods have all the spices!':'جمع الطعام كل البهارات!','Time is up! The foods survived!':'انتهى الوقت! نجا الطعام!','+3 points for every food still standing':'+٣ نقاط لكل طعام ما زال واقفاً','Get ready!':'استعدوا!','Round over':'انتهت الجولة','Spice jars: %1 of %2':'البهارات: %1 من %2','CHEF':'الطباخ','%1 wins!':'فاز %1!','It is a draw!':'تعادل!','Everyone had a turn. Who is the hungriest Chef?':'لعب الجميع دورهم. من هو أجوع طباخ؟','%1 points':'%1 نقطة','DIZZY! Run!':'داخ! اهربوا!','The Chef: %1':'الطباخ: %1','The Chef is dizzy!':'داخ الطباخ!','BONK! The Chef hit a wall':'طاخ! اصطدم الطباخ بالحائط',
 'Super Food':'الطعام الخارق','Two players in one body: one runs, one shoots. Then you switch!':'لاعبان في جسم واحد: واحد يركض وواحد يرمي، ثم تتبادلان!','The bottom food runs and rolls. The top food aims and shoots. You switch every 24 seconds!':'الطعام السفلي يركض ويتدحرج، والعلوي يصوّب ويرمي. تتبادلان كل ٢٤ ثانية!','The super food broke apart! Revive your partner!':'انفصل الطعام الخارق! أنعش شريكك!','Together again!':'معاً من جديد!','SWITCH!':'تبديل!','%1 runs now!':'الآن يركض %1!','Switch in %1s':'التبديل بعد %1 ث','The super food saved the day!':'الطعام الخارق أنقذ الموقف!','The super food got eaten!':'أُكل الطعام الخارق!',
-'Escape the Restaurant':'الهروب من المطعم','Kitchen, freezer, sewer, street: four rooms, four giants. Get out together!':'المطبخ والثلاجة والمجاري والشارع: ٤ غرف و٤ عمالقة. اخرجوا معاً!','The Kitchen':'المطبخ','The Freezer':'الثلاجة','The Sewer':'المجاري','The Street':'الشارع','Turn off the 3 stoves':'أطفئوا الأفران الثلاثة','Stand in a red circle to turn off its stove. More players = faster!':'قف داخل الدائرة الحمراء لإطفاء الفرن. كلما زاد اللاعبون كان أسرع!','Melt the ice door':'أذيبوا باب الجليد','Bring 5 hot peppers to the ice door at the top. Warm up at the lamps or you will freeze!':'احملوا ٥ حبات فلفل حار إلى باب الجليد في الأعلى. تدفؤوا عند المصابيح وإلا تجمدتم!','Open the 3 valves':'افتحوا الصمامات الثلاثة','When the flood comes, jump on a yellow platform! Then turn the valves.':'عندما يأتي الطوفان اصعدوا على منصة صفراء! ثم أديروا الصمامات.','Push the delivery van':'ادفعوا سيارة التوصيل','Stay next to the van and it moves. Watch out for the cars!':'ابقوا بجانب السيارة لتتحرك. انتبهوا من السيارات!','ROOM %1 OF 4':'الغرفة %1 من ٤','%1 of 3 done!':'تم %1 من ٣!','%1 of 5 peppers! The door is melting.':'%1 من ٥ حبات فلفل! الباب يذوب.','P%1 is freezing! Go to a warm lamp!':'اللاعب %1 يتجمد! اذهب إلى مصباح دافئ!','FLOOD!':'طوفان!','Jump on a yellow platform!':'اصعدوا على منصة صفراء!','GIANT':'عملاق','YOU ESCAPED!':'لقد هربتم!','The way out is open!':'طريق الخروج مفتوح!','The van drives away with all of you inside. Free at last!':'انطلقت السيارة وأنتم جميعاً بداخلها. أحرار أخيراً!','Next: %1':'التالي: %1','Beat the giant!':'اهزموا العملاق!','Escape':'الهروب','You escaped the restaurant!':'هربتم من المطعم!','You reached room %1 of 4: %2.':'وصلتم إلى الغرفة %1 من ٤: %2.','Rat King':'ملك الجرذان','Sewer pizza? No. YOU!':'بيتزا المجاري؟ لا. أنتم!','Freezer Giant':'عملاق الثلاجة','Frozen food lasts longer...':'الطعام المجمد يعيش أطول...','The Garbage Truck':'شاحنة القمامة','LEFTOVERS! BEEP BEEP!':'بقايا طعام! بيب بيب!','The Chef':'الطباخ',"Today's special: YOU!":'طبق اليوم: أنتم!','Play again':'العب مجدداً','Host: %1':'استضافة: %1','Make a room for this party game':'أنشئ غرفة لهذه اللعبة'});
+'Escape the Restaurant':'الهروب من المطعم','Kitchen, freezer, sewer, street: four rooms, four giants. Get out together!':'المطبخ والثلاجة والمجاري والشارع: ٤ غرف و٤ عمالقة. اخرجوا معاً!','The Kitchen':'المطبخ','The Freezer':'الثلاجة','The Sewer':'المجاري','The Street':'الشارع','Turn off the 3 stoves':'أطفئوا الأفران الثلاثة','Stand in a red circle to turn off its stove. More players = faster!':'قف داخل الدائرة الحمراء لإطفاء الفرن. كلما زاد اللاعبون كان أسرع!','Melt the ice door':'أذيبوا باب الجليد','Bring 5 hot peppers to the ice door at the top. Warm up at the lamps or you will freeze!':'احملوا ٥ حبات فلفل حار إلى باب الجليد في الأعلى. تدفؤوا عند المصابيح وإلا تجمدتم!','Open the 3 valves':'افتحوا الصمامات الثلاثة','When the flood comes, jump on a yellow platform! Then turn the valves.':'عندما يأتي الطوفان اصعدوا على منصة صفراء! ثم أديروا الصمامات.','Push the delivery van':'ادفعوا سيارة التوصيل','Stay next to the van and it moves. Watch out for the cars!':'ابقوا بجانب السيارة لتتحرك. انتبهوا من السيارات!','ROOM %1 OF 4':'الغرفة %1 من ٤','%1 of 3 done!':'تم %1 من ٣!','%1 of 5 peppers! The door is melting.':'%1 من ٥ حبات فلفل! الباب يذوب.','P%1 is freezing! Go to a warm lamp!':'اللاعب %1 يتجمد! اذهب إلى مصباح دافئ!','FLOOD!':'طوفان!','Jump on a yellow platform!':'اصعدوا على منصة صفراء!','GIANT':'عملاق','YOU ESCAPED!':'لقد هربتم!','The way out is open!':'طريق الخروج مفتوح!','The van drives away with all of you inside. Free at last!':'انطلقت السيارة وأنتم جميعاً بداخلها. أحرار أخيراً!','Next: %1':'التالي: %1','Beat the giant!':'اهزموا العملاق!','Escape':'الهروب','You escaped the restaurant!':'هربتم من المطعم!','You reached room %1 of 4: %2.':'وصلتم إلى الغرفة %1 من ٤: %2.','Rat King':'ملك الجرذان','Sewer pizza? No. YOU!':'بيتزا المجاري؟ لا. أنتم!','Freezer Giant':'عملاق الثلاجة','Frozen food lasts longer...':'الطعام المجمد يعيش أطول...','The Garbage Truck':'شاحنة القمامة','LEFTOVERS! BEEP BEEP!':'بقايا طعام! بيب بيب!','The Chef':'الطباخ',"Today's special: YOU!":'طبق اليوم: أنتم!','Play again':'العب مجدداً','Install':'تثبيت','Host: %1':'استضافة: %1','Make a room for this party game':'أنشئ غرفة لهذه اللعبة'});
 
 /* ---------- main loop ---------- */
 let pCur=0;
