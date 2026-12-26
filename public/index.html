@@ -475,7 +475,7 @@ html[dir=rtl] .selwrap>.selcard,html[dir=rtl] .shopgrid>.sp{direction:rtl}
   #center .stage,#center .taste{display:none}
   .pcard{padding:4px 8px;gap:6px;border-width:3px}.av{width:38px;height:38px;font-size:22px;border-width:3px}.hearts{font-size:12px}.pbtn{width:auto;min-width:44px}.pname{font-size:11px;max-width:74px}.pring{width:34px;height:34px;border-width:3px}.pring span{width:20px;height:20px;font-size:12px}.nm{font-size:14px}.lv{display:none}
   #center{padding:2px 12px 4px}#center .wave{font-size:22px}#center .combo:empty{display:none}
-  #bossbar{top:calc(env(safe-area-inset-top,0px) + 70px)}
+  body:not(.xm) #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(340px,40vw)}#bossbar .bn{font-size:15px}#bossbar .bar{height:16px;border-width:3px}body:has(#bossbar:not([hidden])) #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 58px)}   /* at the top it covered the face of a boss who came in */
   body.xm #bossbar{width:min(380px,44vw)}
   #pauseBtn{top:calc(env(safe-area-inset-top,0px) + 76px);width:40px;height:40px}
   .tbtn{width:60px;height:60px}#tbPow{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}
@@ -4151,7 +4151,7 @@ function menuStep(dt){
 let bankPw='',bankAmt=1000;
 let waveHit=false,tCur=0,sCur=0,uCur=0,tView='main',tKey='',gameType='story',runGain=0,won=false,leadRows=null,busy=false,bpRef=null,runSaved=true,runErr='',runStart=0;
 /* ---------- story: a tutorial + 5 chapters of 20 waves (boss at wave 20, mini boss at wave 10) ---------- */
-const GAME_VERSION='2.3.1';
+const GAME_VERSION='2.3.2';
 const CHAPTERS=[
   {name:'Tutorial',e:'🎓',stage:0,waves:3,pool:['customer'],fresh:[],intro:'Learn the moves. It is easy, promise!'},
   {name:'The Big Kitchen',e:'🍳',stage:0,waves:20,boss:0,mini:1,pool:['customer','kid','dog','big','pan'],fresh:['dog','big','pan'],intro:'The restaurant is open and YOU are the special! Survive!',food:4},
