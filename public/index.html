@@ -709,7 +709,7 @@ const TUNING={
   coinStageGrow:.06,comboStep:10,comboMax:3,flawlessBase:10,flawlessPer:2,
   dmgCap:9,invAfterBite:1.6,
   revive:{time:5,range:3.2,hpFrac:.5,shield:3},
-  revenge:{first:15,tut:7,more:1.18,max:34,wind:1.7,time:9,grow:2.7,speed:1.5,reach:1.3,pull:7,bossBite:.035,heartEvery:6,minFoes:2,minFood:5},   // revenge: people eaten away (kills) fill the bar, then every food is a giant and the people run
+  revenge:{first:15,tut:7,more:1.18,max:34,wind:1.7,time:9,grow:2.7,speed:1.5,reach:1.3,pull:7,bossBite:.016,heartEvery:6,minFoes:2,minFood:5},   // revenge: people eaten away (kills) fill the bar, then every food is a giant and the people run
   mix:{dist:3.4,window:.8},   // super mix: stand this close, both press super within `window` seconds
   stack:{max:5,gap:1,hitCharge:.03,hold:2,cdMul:3.5},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
   mega:{time:10,speed:7.5,turn:1.6},  // MEGA MIX giant robot
@@ -3112,7 +3112,7 @@ function rvStep(dt){
     if(!e.boss)e.fear=Math.max(e.fear||0,.25);rvCalm(e);
     for(const p of players){if(p.downed)continue;
       const dx=p.x-e.x,dz=p.z-e.z,d=Math.hypot(dx,dz)||1,reach=R.reach*p.g.scale.x+e.r;
-      if(e.boss){p.rvB=(p.rvB||0)-dt;if(d<reach+.6&&p.rvB<=0){p.rvB=.42;p.sq=.3;damageEnemy(e,e.maxHp*R.bossBite*(e.mini?1.6:1),p,0,0,true,e.x,e.z);sfx.chomp();dmgNum(e.x,3.4*e.sc,e.z,tr('NOM!'),'#ffd23f',2);}}
+      if(e.boss){p.rvB=(p.rvB||0)-dt;if(d<reach+.6&&p.rvB<=0){p.rvB=.42;p.sq=.3;damageEnemy(e,e.maxHp*R.bossBite*(e.mini?1.6:1)/players.length,p,0,0,true,e.x,e.z);sfx.chomp();dmgNum(e.x,3.4*e.sc,e.z,tr('NOM!'),'#ffd23f',2);}}
       else if(d<reach){damageEnemy(e,99999,p,0,0,false,e.x,e.z);break;}
       else if(d<reach+R.pull&&!e.pilot){const f=(1-(d-reach)/R.pull)*80*dt;e.kx+=dx/d*f;e.kz+=dz/d*f;}      // a deep breath in
     }
@@ -4151,7 +4151,7 @@ function menuStep(dt){
 let bankPw='',bankAmt=1000;
 let waveHit=false,tCur=0,sCur=0,uCur=0,tView='main',tKey='',gameType='story',runGain=0,won=false,leadRows=null,busy=false,bpRef=null,runSaved=true,runErr='',runStart=0;
 /* ---------- story: a tutorial + 5 chapters of 20 waves (boss at wave 20, mini boss at wave 10) ---------- */
-const GAME_VERSION='2.3';
+const GAME_VERSION='2.3.1';
 const CHAPTERS=[
   {name:'Tutorial',e:'🎓',stage:0,waves:3,pool:['customer'],fresh:[],intro:'Learn the moves. It is easy, promise!'},
   {name:'The Big Kitchen',e:'🍳',stage:0,waves:20,boss:0,mini:1,pool:['customer','kid','dog','big','pan'],fresh:['dog','big','pan'],intro:'The restaurant is open and YOU are the special! Survive!',food:4},

@@ -2,6 +2,10 @@
 
 Every balance change goes here: what changed, and why. All numbers live in the `TUNING` table at the top of the script in `public/index.html`.
 
+## v2.3.1 (26 Dec 2026): bosses survive Revenge time
+- bossBite 0.035 -> 0.016, and shared by the players. Before: one Revenge ate a whole boss (100% in 9 s, a mini boss even with 1 player). Now: about 33% of a boss, 54% of a mini boss, with 1, 2 or 4 players.
+- Check: node tools/test-revenge-boss.js <folder> [phone] [players]
+
 ## 2026-12-26: v2.3 "Revenge time"
 - New `TUNING.revenge`: the bar is full after 15 people (7 in the first story chapter), then x1.18 more each time, at most 34. Giants are x2.7 for 9 seconds, x1.5 speed. In bot games it came about every 50 seconds with 1 and 4 players. A boss only loses 3.5% health per bite.
 - People who stand against a fridge or a table for half a second now walk around it. Reason: before, one person could stay there for ever and the wave never ended (5 of 12 bot games on the old version, 1 of 24 now).
