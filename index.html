@@ -3018,7 +3018,7 @@ function damageEnemy(e,d,owner,kx,kz,crit,ix,iz){
   e.hitSq=.14;if(crit)sfx.crit();
   if(!e.boss){e.kx+=kx*.95;e.kz+=kz*.95;if(e.sc<1.4&&!e.d.charger)e.stun=Math.max(e.stun,.18);}
   burst(px,1.2,pz,crit?0xffd23f:0xffe0a0,crit?7:3,crit?6:4,.14,.3);if(Math.random()<.6)pop(px,1.3,pz,crit?0xffd23f:0xfff1c9,crit?2.2:1.3,.16);
-  dmgNum(e.x,2.5*e.sc,e.z,d,crit?'#ffd23f':'#ffffff',crit?1.5:Math.min(1.4,.8+d*.25));
+  if(d<5e3)dmgNum(e.x,2.5*e.sc,e.z,d,crit?'#ffd23f':'#ffffff',crit?1.5:Math.min(1.4,.8+d*.25));
   sfx.hit();
   if(crit){hitstop(.035);}
   if(e.hp<=0)killEnemy(e,owner);
