@@ -609,6 +609,15 @@ html[dir=rtl] #center{direction:rtl}
     <button type="button" class="ghost" id="skipBtn" hidden data-i18n="Play as guest (saved on this device only)"></button>
   </div>
 </div>
+<script>
+// plain counters, nothing about the person: page opened, game ready, game started, wave reached. The difference says where players leave
+function playCount(w){if(location.protocol!=='https:')return;try{fetch('https://ijdvctontetoxuhxhbgj.supabase.co/rest/v1/rpc/bump',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_OtZrCp4--UhqzAB8mUIJgQ_qjaTltd3'},body:JSON.stringify({what:String(w).toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,40)})}).catch(function(){});}catch(e){}}
+playCount('eatme-page');
+// something to read while the rest of the game is still on its way (slow internet)
+(function(){var ar=false;try{var l=localStorage.getItem('dem-lang');ar=l?l==='ar':/^ar/i.test(navigator.language||'');}catch(e){}
+  var T=ar?['شوكة قادمة. لا تنظر في عينيها.','البرغر يتدرّب على الدحرجة...','الجائعون يصطفّون عند الباب...','البيتزا تبحث عن قطعتها الناقصة...']:['A fork is coming. Do not make eye contact.','The burger is practising its roll...','Hungry people are lining up at the door...','The pizza is looking for its missing slice...'];
+  var i=0,e=document.getElementById('ldtip');if(ar)e.dir='rtl';function n(){if(!window.__demReady)e.textContent=T[i++%T.length];}n();var t=setInterval(function(){window.__demReady?clearInterval(t):n();},3500);})();
+</script>
 
 <div id="login" class="overlay" hidden>
   <div class="card">
@@ -5305,6 +5314,7 @@ function titleStep(dt){
   const he=$('thint');if(he._h!==h){he._h=h;he.textContent=h;}{const q=touchSeen&&!connectedPads().length;if(he.hidden!==q)he.hidden=q;}
 }
 function startGame(){
+  playCount('eatme-play-'+gameType+(slots.filter(Boolean).length>1?'-friends':''));
   rvReset();
   xClear();xNoBots();
   ensureAudio();runAch=[];
@@ -5326,7 +5336,7 @@ function startGame(){
 }
 function endGame(){
   if(mode!=='play'||gameType==='chef')return;
-  mode='over';overT=1.6;won=false;bankRun(false);
+  mode='over';overT=1.6;won=false;playCount('eatme-lost-'+gameType+'-w'+Math.min(wave,30));bankRun(false);
   if(wave>best){best=wave;try{localStorage.setItem('dem-best',String(best));}catch(e){}}
 }
 function playAgain(){$('over').hidden=true;startGame();if(netHost()){for(const s of slots)if(s&&s.gid)s.live=true;netSend(netStartMsg());}}
@@ -6409,5 +6419,6 @@ if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__d
   killAlive(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);},get qLeft(){return qLeft();},reveal(fi){showReveal(fi);},chal(i){curChal=i;gameType='challenge';},get chalT(){return chalT;},set chalT(v){chalT=v;},get rvOpen(){return !!(rv&&rv.open);},
   setWave(n){wave=n-1;startWave(n);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},drop(t,x,z){dropPickup(x,z,t);},haz(){HAZ.t=0;for(const o of HAZ.objs)if(o.st==='idle')o.t=0;return {st:stageIdx,objs:HAZ.objs.length,fx:hzFx.length,laser:!!HAZ.laser,on:hzOn()};},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
 })();
+window.__demReady=true;playCount('eatme-ready');
 </script>
 </body></html>
