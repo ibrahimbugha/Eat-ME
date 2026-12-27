@@ -456,7 +456,9 @@ body:has(#shop:not([hidden])) #achpop{top:calc(env(safe-area-inset-top,0px) + 4p
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* ---------- extras ---------- */
 .bar5{display:flex;gap:3px}.bar5 i{width:20px;height:11px;border:2px solid var(--cocoa);border-radius:6px;background:#fff}.bar5 i.on{background:var(--pink)}
-.srow{align-items:center}.srow>span:first-child{min-width:70px;text-align:start}
+.srow{align-items:center}.srow>span:first-child{min-width:70px;text-align:start}.stats{display:flex;flex-direction:column;gap:6px}#startBtn[hidden]{display:none}
+@media (max-height:520px){.selwrap:not(.four) .stats{flex-direction:row;justify-content:space-between;gap:12px}.selwrap:not(.four) .stats .srow{flex:1 1 0;gap:6px;font-size:13px;justify-content:center}.selwrap:not(.four) .srow>span:first-child{min-width:0}.selwrap:not(.four) .stats .bar5{gap:2px}.selwrap:not(.four) .stats .bar5 i{width:10px;height:10px;border-radius:4px}.selwrap:not(.four) .lvrow{display:none}.selwrap:has(#slot0:not(.empty)):has(#slot1.empty):not(.withadd){grid-template-columns:minmax(0,64%) 1fr}.selwrap:not(.four) .selact .btn.big{font-size:19px;padding:7px 10px}}
+@media (max-width:480px){.selact .btn.big{font-size:clamp(16px,4.9vw,20px);padding-inline:8px}}
 .selact{margin-top:2px}
 .selact .btn{width:100%}
 .joinbtn{cursor:pointer;border:4px dashed var(--muted);border-radius:22px;background:rgba(255,255,255,.6);padding:14px 8px;text-align:center;font:800 17px var(--display);color:var(--muted);transition:transform .12s}
@@ -493,6 +495,8 @@ html[dir=rtl] .selwrap>.selcard,html[dir=rtl] .shopgrid>.sp{direction:rtl}
   #center{padding:2px 12px 4px}#center .wave{font-size:22px}#center .combo:empty{display:none}
   body:not(.xm) #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(340px,40vw)}#bossbar .bn{font-size:15px}#bossbar .bar{height:16px;border-width:3px}body:has(#bossbar:not([hidden])) #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 58px)}   /* at the top it covered the face of a boss who came in */
   body.xm #bossbar{width:min(380px,44vw)}
+  #achpop{top:calc(env(safe-area-inset-top,0px) + 4px)}   /* a badge no longer lies on the big WAVE CLEARED */
+  body:not(.xm) #center{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 9px;max-width:min(330px,40vw);padding:1px 12px 4px;border-width:3px;border-radius:16px}body:not(.xm) #center .wave{font-size:19px}body:not(.xm) #center #rvbar{flex:0 0 100%;height:15px;margin-top:2px}   /* flat: the two top doors stay in sight */
   #pauseBtn{top:calc(env(safe-area-inset-top,0px) + 76px);width:40px;height:40px}
   .tbtn{width:60px;height:60px}#tbPow{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}
 }
@@ -518,11 +522,12 @@ html[dir=rtl] #center{direction:rtl}
 .overbtns .btn.cur{outline:5px solid var(--butter2);outline-offset:3px}
 .newfood{background:var(--butter);border:3px solid var(--cocoa);border-radius:16px;padding:4px 12px;display:inline-block;animation:pulse .7s ease-in-out infinite alternate}
 #tutTip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);z-index:7;width:max-content;max-width:min(600px,92vw);background:var(--butter);border:4px solid var(--cocoa);border-radius:20px;box-shadow:0 6px 0 var(--cocoa);padding:8px 18px;font:800 clamp(15px,2.2vw,19px)/1.3 var(--display);text-align:center;pointer-events:none;animation:tipin .45s cubic-bezier(.2,1.5,.4,1)}
-@media (max-height:520px){#tutTip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 92px);max-width:min(440px,54vw);padding:5px 14px;font-size:15px;border-width:3px}}
+@media (max-height:520px){#tutTip{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);max-width:min(440px,46vw);padding:5px 14px;font-size:15px;border-width:3px}}
 @keyframes tipin{from{transform:translateX(-50%) scale(.7);opacity:0}}
 #skipTut{position:fixed;right:calc(var(--gr) + 54px);top:calc(env(safe-area-inset-top,0px) + 116px);z-index:8;pointer-events:auto;background:var(--butter)}
 @media (max-width:700px) and (min-height:521px){.tplay #tutTip{bottom:calc(env(safe-area-inset-bottom,0px) + 190px)}#center .taste{display:none}}
-@media (max-height:520px){#skipTut{height:44px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);right:50%;transform:translateX(50%);font-size:13px;min-height:44px}}
+@media (max-height:520px){#skipTut{height:40px;top:calc(env(safe-area-inset-top,0px) + 76px);right:calc(var(--gr) + 50px);font-size:13px;min-height:40px}}
+.glass{opacity:.26!important}#hud>*,#tutTip,#bossbar,#insp{transition:opacity .16s}
 .dish.lockd{opacity:.5}
 .about p{text-align:start!important;font-size:14px!important;line-height:1.45;margin:6px 10px!important}
 /* ---------- v3: game feel ---------- */
@@ -826,7 +831,7 @@ const AR={
 'Unlock for %1':'افتح مقابل %1','Needs %1 (you have %2)':'يحتاج %1 (لديك %2)','Lock in':'تأكيد','Ready! (tap to change)':'جاهز! (المس للتغيير)',
 'Start!':'ابدأ!','Pick your food first':'اختر طعامك أولاً','Start SOLO (+2 bites)':'ابدأ منفرداً (+٢ قضمات)','Waiting for everyone':'ننتظر الجميع',
 'Controller':'ذراع','Keyboard':'لوحة مفاتيح','Touch':'لمس',
-'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Challenges':'التحديات','Be a food in a wild place':'كن طعاماً في مكان بري','Challenge':'تحدٍّ','Challenge won!':'فزت بالتحدي!','Jungle Snack':'وجبة الغابة','Deep Sea':'أعماق البحر','The monkeys smell a banana... YOU! Survive 3 minutes, then beat King Gorilla.':'القرود شمّت رائحة موزة... إنها أنت! اصمد ٣ دقائق ثم اهزم الغوريلا الملك.','Fresh sushi in the sea? Fish and sharks are hungry! Survive 4 waves, then beat the Giant Shark.':'سوشي طازج في البحر؟ الأسماك وأسماك القرش جائعة! اصمد ٤ موجات ثم اهزم القرش العملاق.','King Gorilla':'الغوريلا الملك','Giant Shark':'القرش العملاق','OOH OOH! BANANA!':'أوه أوه! موزة!','Chomp... chomp... CHOMP!':'قضم... قضم... قضم!','The Jungle':'الغابة','The Deep Sea':'أعماق البحر','Survive %1s':'اصمد %1ث','This challenge is for %1 only':'هذا التحدي لـ%1 فقط','You ARE the food. Each place has its own hungry animals and its own goal.':'أنت الطعام. لكل مكان حيواناته الجائعة وهدفه الخاص.','Jungle King':'ملك الغابة','Win the Jungle Snack challenge':'افز بتحدي وجبة الغابة','Shark Bait':'طُعم القرش','Win the Deep Sea challenge':'افز بتحدي أعماق البحر','Camera with 2-4 players':'الكاميرا مع ٢-٤ لاعبين','Split screen':'شاشة مقسومة','Full arena':'الساحة كاملة','Player %1 is optional.':'اللاعب %1 اختياري.','TEAM MEGA!':'ميغا الفريق!','ALL %1 PLAYERS':'كل اللاعبين الـ%1','Opening a phone room...':'جارٍ فتح غرفة الهاتف...','Could not open a phone room.':'تعذّر فتح غرفة الهاتف.','Scan with the phone camera, or open':'امسح بكاميرا الهاتف، أو افتح','and type the code':'واكتب الرمز','Use a phone as controller':'استخدم الهاتف كذراع تحكم','%1 joined with a phone':'%1 انضم بالهاتف','%1 left':'%1 غادر','Phone':'هاتف','Guest (no save)':'ضيف (بلا حفظ)','Players on this device':'اللاعبون على هذا الجهاز','Make main':'اجعله الرئيسي','Add another account':'أضف حساباً آخر','Log in the second player. Press guest to cancel.':'سجّل دخول اللاعب الثاني. اضغط ضيف للإلغاء.','%1 added to this device':'تمت إضافة %1 لهذا الجهاز','Guests cannot buy. Pick another food or an account.':'الضيف لا يستطيع الشراء. اختر طعاماً آخر أو حساباً.','Who is playing? (power button)':'من يلعب؟ (زر القوة)','%1 banked %2 coins':'%1 حفظ %2 عملة','NEW CHARACTER!':'شخصية جديدة!','Super mixes with a partner':'خلطات سوبر مع شريك','with %1':'مع %1','with anyone else':'مع أي شخص آخر','Try her now':'جرّبها الآن','Later':'لاحقاً','Finishing Move':'الضربة القاضية','+12% damage to enemies under 30% health':'+١٢٪ ضرر للأعداء تحت ٣٠٪ صحة','Tray Breaker':'كاسر الصواني','your shots push through tray shields':'ضرباتك تخترق صواني الحماية','Slow Cooker':'الطنجرة البطيئة','slowly heal 1 bite over time':'تستعيد قضمة ببطء مع الوقت','Battery Pack':'حزمة البطارية','start every wave with +1 super':'ابدأ كل موجة مع +١ سوبر','Gold Hunter':'صائد الذهب','+15% damage to gold and big enemies':'+١٥٪ ضرر للأعداء الذهبيين والضخام','Thick Apron':'المريلة السميكة','+6% chance to block a bite':'+٦٪ فرصة لصد قضمة','Kitchen Fury':'غضب المطبخ','+3% damage for every 10 combo':'+٣٪ ضرر لكل ١٠ كومبو','Boss Carver':'نحّات الزعماء','+10% damage to bosses':'+١٠٪ ضرر للزعماء','+5% damage to enemies under 30% health':'+٥٪ ضرر للأعداء تحت ٣٠٪ صحة','15% chance to start a wave with +1 super':'١٥٪ فرصة لبدء الموجة مع +١ سوبر','+4% chance to block a bite':'+٤٪ فرصة لصد قضمة','+2% damage for every 10 combo':'+٢٪ ضرر لكل ١٠ كومبو','Blocked!':'تم الصد!','NEW':'جديد','New items in the shop this chapter!':'أغراض جديدة في المتجر هذا الفصل!','Beat chapter %1 to unlock this':'اهزم الفصل %1 لفتح هذا','New hungry people!':'جائعون جدد!','△ / Y / Enter / tap to start':'△ / Y / Enter / المس للبدء','Hungry Dog':'الكلب الجائع','Very fast. Runs straight at you.':'سريع جداً. يركض نحوك مباشرة.','Roll to the side at the last moment.':'تدحرج جانباً في آخر لحظة.','Big Eater':'الأكول الضخم','Slow but has lots of health.':'بطيء لكن صحته كثيرة.','Keep running and shoot from far away.':'استمر بالركض واضرب من بعيد.','Food Critic':'ناقد الطعام','Stays back and throws food at you.':'يبقى بعيداً ويرمي عليك الطعام.','Rush him. He is weak up close.':'اهجم عليه. هو ضعيف من قريب.','Tray Guard':'حارس الصينية','His tray blocks shots from the front.':'صينيته تصد الضربات من الأمام.','Go around him and hit his back.':'دُر حوله واضرب ظهره.','Magic Waiter':'النادل الساحر','Casts red, green or blue magic on you.':'يلقي عليك سحراً أحمر أو أخضر أو أزرق.','Dodge the glowing orb and hit him first.':'تفادَ الكرة المضيئة واضربه أولاً.','Party Popper':'المفرقع','Runs at you and explodes.':'يركض نحوك وينفجر.','Shoot him early or roll away.':'اضربه مبكراً أو تدحرج بعيداً.','Nurse':'الممرضة','Heals the other hungry people.':'تعالج الجائعين الآخرين.','Kill her first!':'تخلّص منها أولاً!','Blinker':'المتنقّل','Teleports next to you.':'ينتقل فجأة بجانبك.','Stay moving and watch for the flash.':'ابقَ متحركاً وانتبه للوميض.','Party Host':'مضيف الحفلة','Calls more hungry kids.':'ينادي المزيد من الأطفال الجائعين.','Focus him before the crowd grows.':'ركّز عليه قبل أن يكبر الحشد.','Coin Thief':'سارق العملات','Steals your coins and runs.':'يسرق عملاتك ويهرب.','Catch him to get your coins back.':'امسكه لتستعيد عملاتك.','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
+'Wave %1':'الموجة %1','Boss %1':'زعيم %1','%1 hungry people':'%1 من الجائعين','Wave cleared':'تم تنظيف الموجة','Challenges':'التحديات','Be a food in a wild place':'كن طعاماً في مكان بري','Challenge':'تحدٍّ','Challenge won!':'فزت بالتحدي!','Jungle Snack':'وجبة الغابة','Deep Sea':'أعماق البحر','The monkeys smell a banana... YOU! Survive 3 minutes, then beat King Gorilla.':'القرود شمّت رائحة موزة... إنها أنت! اصمد ٣ دقائق ثم اهزم الغوريلا الملك.','Fresh sushi in the sea? Fish and sharks are hungry! Survive 4 waves, then beat the Giant Shark.':'سوشي طازج في البحر؟ الأسماك وأسماك القرش جائعة! اصمد ٤ موجات ثم اهزم القرش العملاق.','King Gorilla':'الغوريلا الملك','Giant Shark':'القرش العملاق','OOH OOH! BANANA!':'أوه أوه! موزة!','Chomp... chomp... CHOMP!':'قضم... قضم... قضم!','The Jungle':'الغابة','The Deep Sea':'أعماق البحر','Survive %1s':'اصمد %1ث','This challenge is for %1 only':'هذا التحدي لـ%1 فقط','You ARE the food. Each place has its own hungry animals and its own goal.':'أنت الطعام. لكل مكان حيواناته الجائعة وهدفه الخاص.','Jungle King':'ملك الغابة','Win the Jungle Snack challenge':'افز بتحدي وجبة الغابة','Shark Bait':'طُعم القرش','Win the Deep Sea challenge':'افز بتحدي أعماق البحر','Camera with 2-4 players':'الكاميرا مع ٢-٤ لاعبين','Split screen':'شاشة مقسومة','Full arena':'الساحة كاملة','Player %1 is optional.':'اللاعب %1 اختياري.','TEAM MEGA!':'ميغا الفريق!','ALL %1 PLAYERS':'كل اللاعبين الـ%1','Opening a phone room...':'جارٍ فتح غرفة الهاتف...','Could not open a phone room.':'تعذّر فتح غرفة الهاتف.','Scan with the phone camera, or open':'امسح بكاميرا الهاتف، أو افتح','and type the code':'واكتب الرمز','Use a phone as controller':'استخدم الهاتف كذراع تحكم','%1 joined with a phone':'%1 انضم بالهاتف','%1 left':'%1 غادر','Phone':'هاتف','Guest (no save)':'ضيف (بلا حفظ)','Players on this device':'اللاعبون على هذا الجهاز','Make main':'اجعله الرئيسي','Add another account':'أضف حساباً آخر','Log in the second player. Press guest to cancel.':'سجّل دخول اللاعب الثاني. اضغط ضيف للإلغاء.','%1 added to this device':'تمت إضافة %1 لهذا الجهاز','Guests cannot buy. Pick another food or an account.':'الضيف لا يستطيع الشراء. اختر طعاماً آخر أو حساباً.','Who is playing? (power button)':'من يلعب؟ (زر القوة)','%1 banked %2 coins':'%1 حفظ %2 عملة','NEW CHARACTER!':'شخصية جديدة!','Super mixes with a partner':'خلطات سوبر مع شريك','with %1':'مع %1','with anyone else':'مع أي شخص آخر','Try her now':'جرّبها الآن','Later':'لاحقاً','Finishing Move':'الضربة القاضية','+12% damage to enemies under 30% health':'+١٢٪ ضرر للأعداء تحت ٣٠٪ صحة','Tray Breaker':'كاسر الصواني','your shots push through tray shields':'ضرباتك تخترق صواني الحماية','Slow Cooker':'الطنجرة البطيئة','slowly heal 1 bite over time':'تستعيد قضمة ببطء مع الوقت','Battery Pack':'حزمة البطارية','start every wave with +1 super':'ابدأ كل موجة مع +١ سوبر','Gold Hunter':'صائد الذهب','+15% damage to gold and big enemies':'+١٥٪ ضرر للأعداء الذهبيين والضخام','Thick Apron':'المريلة السميكة','+6% chance to block a bite':'+٦٪ فرصة لصد قضمة','Kitchen Fury':'غضب المطبخ','+3% damage for every 10 combo':'+٣٪ ضرر لكل ١٠ كومبو','Boss Carver':'نحّات الزعماء','+10% damage to bosses':'+١٠٪ ضرر للزعماء','+5% damage to enemies under 30% health':'+٥٪ ضرر للأعداء تحت ٣٠٪ صحة','15% chance to start a wave with +1 super':'١٥٪ فرصة لبدء الموجة مع +١ سوبر','+4% chance to block a bite':'+٤٪ فرصة لصد قضمة','+2% damage for every 10 combo':'+٢٪ ضرر لكل ١٠ كومبو','Blocked!':'تم الصد!','NEW':'جديد','New items in the shop this chapter!':'أغراض جديدة في المتجر هذا الفصل!','Beat chapter %1 to unlock this':'اهزم الفصل %1 لفتح هذا','New hungry people!':'جائعون جدد!','Tap to start':'المس للبدء','△ / Y / Enter / tap to start':'△ / Y / Enter / المس للبدء','Hungry Dog':'الكلب الجائع','Very fast. Runs straight at you.':'سريع جداً. يركض نحوك مباشرة.','Roll to the side at the last moment.':'تدحرج جانباً في آخر لحظة.','Big Eater':'الأكول الضخم','Slow but has lots of health.':'بطيء لكن صحته كثيرة.','Keep running and shoot from far away.':'استمر بالركض واضرب من بعيد.','Food Critic':'ناقد الطعام','Stays back and throws food at you.':'يبقى بعيداً ويرمي عليك الطعام.','Rush him. He is weak up close.':'اهجم عليه. هو ضعيف من قريب.','Tray Guard':'حارس الصينية','His tray blocks shots from the front.':'صينيته تصد الضربات من الأمام.','Go around him and hit his back.':'دُر حوله واضرب ظهره.','Magic Waiter':'النادل الساحر','Casts red, green or blue magic on you.':'يلقي عليك سحراً أحمر أو أخضر أو أزرق.','Dodge the glowing orb and hit him first.':'تفادَ الكرة المضيئة واضربه أولاً.','Party Popper':'المفرقع','Runs at you and explodes.':'يركض نحوك وينفجر.','Shoot him early or roll away.':'اضربه مبكراً أو تدحرج بعيداً.','Nurse':'الممرضة','Heals the other hungry people.':'تعالج الجائعين الآخرين.','Kill her first!':'تخلّص منها أولاً!','Blinker':'المتنقّل','Teleports next to you.':'ينتقل فجأة بجانبك.','Stay moving and watch for the flash.':'ابقَ متحركاً وانتبه للوميض.','Party Host':'مضيف الحفلة','Calls more hungry kids.':'ينادي المزيد من الأطفال الجائعين.','Focus him before the crowd grows.':'ركّز عليه قبل أن يكبر الحشد.','Coin Thief':'سارق العملات','Steals your coins and runs.':'يسرق عملاتك ويهرب.','Catch him to get your coins back.':'امسكه لتستعيد عملاتك.','Group %1 of %2 incoming!':'المجموعة %1 من %2 قادمة!','TASTINESS':'اللذاذة','COMBO %1  x%2 coins':'كومبو %1  ×%2 عملات','Waiting for revive':'بانتظار الإنعاش','READY':'جاهز','TASTY':'لذيذ','GOURMET':'فاخر',
 'Wave %1 cleared! Upgrade shop':'تم تنظيف الموجة %1! متجر التحسينات','Ready for the next wave':'جاهز للموجة التالية','📌 always here · 3 new picks every shop · A buys · B ready · %1s':'📌 موجود دائماً · ٣ خيارات جديدة كل متجر · A للشراء · B جاهز · %1ث','READY! (tap to undo)':'جاهز! (المس للتراجع)',
 'Arrows / D-pad choose, A buys, pick Ready (or press B) when done. Next wave in %1s or when everyone is ready.':'الأسهم تختار، A تشتري، اختر جاهز (أو اضغط B) عند الانتهاء. الموجة التالية بعد %1ث أو عندما يجهز الجميع.',
 'You saved the food!':'لقد أنقذت الطعام!','You got eaten!':'لقد تم أكلك!','The Grand Chef is beaten. The restaurant is closed for good... until tomorrow.':'هُزم الشيف الأعظم. أُغلق المطعم للأبد... حتى الغد.',
@@ -845,7 +850,7 @@ const AR={
 'Stay close! If your partner gets eaten, run to them to revive. Collect coins, spend them between waves.':'ابقوا قريبين! إن أُكل شريكك فاركض إليه لتنعشه. اجمع العملات واصرفها بين الموجات.',
 'Solo run: no one can revive you. Collect coins, spend them between waves.':'جولة منفردة: لا أحد ينعشك. اجمع العملات واصرفها بين الموجات.',
 'The restaurant is open and YOU are the special! Survive!':'المطعم مفتوح وأنت طبق اليوم! انجُ بنفسك!','Mama Munch is coming. The customers are angrier now...':'ماما مانش قادمة. الزبائن أكثر غضباً الآن...','The festival crowd is hungry. Stay together!':'جمهور المهرجان جائع. ابقوا معاً!','The rooftop. The Grand Chef waits. This is it!':'السطح. الشيف الأعظم ينتظر. هذه هي اللحظة!',
-'Next':'التالي','Let\'s go!':'هيا بنا!','Page %1 of %2':'صفحة %1 من %2',
+'Next':'التالي','Your left thumb moves. Your right thumb aims and shoots.':'إبهامك الأيسر للحركة. إبهامك الأيمن للتصويب والإطلاق.','Tap 🌀 to roll: nobody can bite you while you roll. Tap ⚡ when it is full to blast the crowd.':'المس 🌀 لتتدحرج: لا أحد يعضك وأنت تتدحرج. المس ⚡ عندما يمتلئ لتضرب الحشد كله.','Wrong username or password':'الاسم أو كلمة المرور غير صحيحة','Username: 3 to 16 letters, numbers or _':'الاسم: من ٣ إلى ١٦ حرفاً إنكليزياً أو رقماً أو _','Password: 6 to 64 characters':'كلمة المرور: من ٦ إلى ٦٤ حرفاً','That username is taken':'هذا الاسم محجوز، جرّب اسماً آخر','Too many tries. Wait a minute.':'محاولات كثيرة. انتظر دقيقة.','Please log in again':'سجّل الدخول مرة أخرى','Server error':'خطأ في الخادم، حاول بعد قليل','Let\'s go!':'هيا بنا!','Page %1 of %2':'صفحة %1 من %2',
 'You are the food!':'أنت الطعام!','Hungry people want to eat you. Fight back with your food power, and do not lose all your hearts!':'الناس الجائعون يريدون أكلك. قاتل بقوة طعامك ولا تخسر كل قلوبك!',
 'Move and shoot':'تحرّك وأطلق','Left stick or WASD moves. Right stick or C attacks. On a phone: left thumb moves, right thumb aims and shoots.':'العصا اليسرى أو WASD للحركة. العصا اليمنى أو C للهجوم. على الهاتف: إبهام اليسار يحرّك وإبهام اليمين يصوّب ويطلق.',
 'Roll and power':'تدحرج واستخدم القوة','Roll (V or A) to dodge. Use your food power (B or X) to blast the crowd. The round button fills up while it recharges.':'تدحرج (V أو A) لتتفادى. استخدم قوة طعامك (B أو X) لتضرب الحشد. الزر الدائري يمتلئ أثناء الشحن.',
@@ -4078,7 +4083,14 @@ function updateHud(){
   $('taste').textContent=XM[gameType]?'':st;
   {const ct=combo>=3?tr('COMBO %1  x%2 coins',combo,comboMul()):'',ce=$('combo');if(ce.textContent!==ct){ce.textContent=ct;if(ct){ce.classList.remove('bump');void ce.offsetWidth;ce.classList.add('bump');}}}
   if(combo>=20)award('combo20');
-  rvHud();xHud();
+  rvHud();xHud();glassHud();
+}
+/* a card turns to glass while a player stands behind it (v2.5.1: on a sideways phone the burger was hidden under the hint) */
+const glassV=new THREE.Vector3(),glassEls=['center','h0','h1','h2','h3','tutTip','bossbar'].map($);let glassAt=0;
+function glassHud(){
+  const now=performance.now();if(now-glassAt<120)return;glassAt=now;const pts=[];
+  if(mode==='play')for(const p of players){if(p.downed)continue;glassV.set(p.x,.7,p.z).project(camera);pts.push([(glassV.x+1)/2*innerWidth,(1-glassV.y)/2*innerHeight]);}
+  for(const e of glassEls){if(!e||e.hidden)continue;const r=pts.length?e.getBoundingClientRect():null;e.classList.toggle('glass',!!r&&pts.some(q=>q[0]>r.left-14&&q[0]<r.right+14&&q[1]>r.top-8&&q[1]<r.bottom+22));}
 }
 
 /* ---------- camera ---------- */
@@ -4169,6 +4181,15 @@ function scanJoin(){
   if(keysDown.has('KeyC')&&!hasDev('kb1'))joinDev(devFor('kb1','kb',1));
   if(keysDown.has('Comma')&&!hasDev('kb2'))joinDev(devFor('kb2','kb',2));
 }
+/* on a phone the card covered the very food you choose: now it stands on top of the card (upright) or beside it (sideways) */
+const heroV=new THREE.Vector3(),heroQ={x:0,y:0,z:3,s:1,t:0,on:false};
+function heroSpot(){
+  const L=slots.filter(Boolean);heroQ.on=L.length===1&&slots[0]===L[0]&&(innerWidth<700||innerHeight<=520);if(!heroQ.on||--heroQ.t>0)return;heroQ.t=8;
+  const b=$('slot0').getBoundingClientRect(),low=innerHeight<=520,sx=low?(b.left>innerWidth-b.right?b.left/2:(b.right+innerWidth)/2):innerWidth/2,sy=low?b.bottom-54:b.top-5,room=low?Math.min(innerHeight*.4,Math.max(b.left,innerWidth-b.right)*.8):Math.max(40,b.top-62);
+  /* sideways it stands on the floor (y 0), upright in the air at z 3, its feet on the card */
+  const at=(y,z)=>{heroV.set(sx/innerWidth*2-1,1-y/innerHeight*2,.5).unproject(camera).sub(camera.position);const k=z===null?-camera.position.y/heroV.y:(z-camera.position.z)/heroV.z;return heroV.multiplyScalar(k).add(camera.position);};
+  const q=at(sy,low?null:3);heroQ.x=q.x;heroQ.y=low?0:q.y;heroQ.z=low?q.z:3;const top=at(sy-room,heroQ.z).y;heroQ.s=clamp((top-heroQ.y)/2.5,.5,3);
+}
 function slotX(i){return(i?1:-1)*(window.innerWidth<700?0:5.6);}
 const selFoods=[{},{}];
 function getSel(i,fi){
@@ -4197,9 +4218,9 @@ function slotConfirm(i){
   const O=ownerOf(s.who);
   if(O.un[s.fi]||(gameType==='challenge'&&i===0)){s.ready=true;sfx.evolve();menuKey[i]=null;}
   else if(O.guest&&!acct){sfx.block();toast(tr('Guests cannot buy. Pick another food or an account.'),'#ff4d6d');}
-  else if(O.a){if(O.bank>=PRICE[s.fi]&&!busy){busy=true;const fi=s.fi,a=O.a;apiT('/api/unlock',{food:fi},a.t).then(r=>{a.prof=r.profile;saveAccts();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}else sfx.block();}
+  else if(O.a){if(O.bank>=PRICE[s.fi]&&!busy){busy=true;const fi=s.fi,a=O.a;apiT('/api/unlock',{food:fi},a.t).then(r=>{a.prof=r.profile;saveAccts();showReveal(fi);}).catch(e=>toast(tr(e.message),'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}else sfx.block();}
   else if(save.bank>=PRICE[s.fi]){
-    if(acct){if(!busy){busy=true;const fi=s.fi;api('/api/unlock',{food:fi}).then(r=>{applyProfile(r.profile);refreshLocks();showReveal(fi);}).catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}}
+    if(acct){if(!busy){busy=true;const fi=s.fi;api('/api/unlock',{food:fi}).then(r=>{applyProfile(r.profile);refreshLocks();showReveal(fi);}).catch(e=>toast(tr(e.message),'#ff4d6d')).finally(()=>{busy=false;menuKey.fill(null);});}}
     else{save.bank-=PRICE[s.fi];save.un[s.fi]=1;saveGame();refreshLocks();checkMeta();menuKey.fill(null);showReveal(s.fi);}
   }else sfx.block();
 }
@@ -4244,7 +4265,7 @@ function renderSlots(){
   for(let i=0;i<4;i++){
     const s=slots[i],el=$('slot'+i);el.hidden=i>=nS;if(i>=nS)continue;
     const O=s?ownerOf(s.who):null;
-    const key=s?[PH.code,s.fi,s.ready,s.dev.id,s.who,O.un[s.fi],O.bank,accts.length,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey()+PH.code+PH.busy+PH.wait+addOpen+Object.keys(PH.st).join(',');
+    const key=s?[soloTouch(),PH.code,s.fi,s.ready,s.dev.id,s.who,O.un[s.fi],O.bank,accts.length,foodLevel(s.fi),LANG,padsKey()].join('|'):'none'+LANG+touchSeen+padsKey()+PH.code+PH.busy+PH.wait+addOpen+Object.keys(PH.st).join(',');
     if(key===menuKey[i])continue;menuKey[i]=key;
     el.className='selcard s'+i+(s&&s.ready?' ready':'');
     el.textContent='';
@@ -4287,7 +4308,7 @@ function renderSlots(){
     nav.appendChild(l);nav.appendChild(nm);nav.appendChild(r);el.appendChild(nav);
     const lr=elx('div','lvrow',tr('Lv %1',lv));lr.appendChild(xpBar(s.fi));el.appendChild(lr);
     const spd=clamp(Math.round((f.speed-5)/3.6*4+1),1,5),pw=clamp(Math.round(6.2-(f.cd-4)*.55),1,5);
-    [['Speed',spd],['Damage',FOOD_DMG[s.fi]],['Power',pw]].forEach(([k,v])=>{const row=elx('div','srow');row.appendChild(elx('span','',tr(k)));row.appendChild(bars(v));el.appendChild(row);});
+    const sts=elx('div','stats');[['Speed',spd],['Damage',FOOD_DMG[s.fi]],['Power',pw]].forEach(([k,v])=>{const row=elx('div','srow');row.appendChild(elx('span','',tr(k)));row.appendChild(bars(v));sts.appendChild(row);});el.appendChild(sts);
     const pb=elx('div','pwr');pb.appendChild(elx('b','','⚡ '+tr(f.power)+': '));pb.appendChild(document.createTextNode(tr(f.pdesc)));pb.appendChild(elx('div','ssl','⚡⚡ '+tr('SUPER SUPER')+': '+tr(SS_NAME[f.key])));el.appendChild(pb);
     const act=elx('div','selact');
     const b=elx('button','btn');b.type='button';
@@ -4298,11 +4319,13 @@ function renderSlots(){
       else{b.className='btn dim';b.textContent='🔒 '+tr('Needs %1 (you have %2)',PRICE[s.fi]+' 🪙',ob);}
       b.onclick=()=>slotConfirm(i);
     }else if(s.ready){b.className='btn mint';b.textContent='✔ '+tr('Ready! (tap to change)');b.onclick=()=>slotUndo(i);}
+    else if(soloTouch()){b.className='btn pink big';b.textContent='🍴 '+tr('Start SOLO (+2 bites)');b.onclick=()=>{ensureAudio();slotConfirm(i);reqStart=true;};}      // one person with one phone: one button, not two
     else{b.className='btn pink';b.textContent=tr('Lock in');b.onclick=()=>slotConfirm(i);}
     act.appendChild(b);el.appendChild(act);
   }
 }
 let goKey='';
+function soloTouch(){const L=slots.filter(Boolean);return !NET.on&&L.length===1&&L[0].dev.type==='touch';}
 function menuStep(dt){
   if(reqPause){toTitle();return;}
   autoSwitch();scanJoin();
@@ -4320,16 +4343,18 @@ function menuStep(dt){
     if(p.upP||p.downP){const i0=DIFFS.findIndex(x=>x[0]===save.diff);setDiff(DIFFS[(i0+(p.downP?1:2))%3][0]);}
   }
   renderSlots();renderDiff();
+  heroSpot();
   const narrow=window.innerWidth<700,act=slots[0]&&slots[0].ready&&slots[1]&&!slots[1].ready?1:0;
   for(let i=0;i<2;i++){
     const s=slots[i],r=selRings[i],c=selFoods[i],show=!!s&&(!narrow||i===act)&&!slots[2]&&!slots[3]&&slotsShown()<4;
     for(const k in c)c[k].visible=!!(show&&+k===s.fi);
     r.visible=show;
     if(show){
-      const g=getSel(i,s.fi);g.visible=true;g.position.x=slotX(i);g.rotation.y+=dt*(s.ready?3:1.1);
+      const g=getSel(i,s.fi);g.visible=true;g.position.x=slotX(i);g.position.z=heroQ.on?heroQ.z:3;g.rotation.y+=dt*(s.ready?3:1.1);
       g.scale.setScalar(ownerOf(s.who).un[s.fi]?2:1.6);
       g.position.y=s.ready?Math.abs(Math.sin(time*7))*.5:0;
       r.position.set(slotX(i),.12,3);r.scale.setScalar(1.7);r.rotation.z+=dt*(s.ready?4:1.2);
+      if(heroQ.on){const k=heroQ.s*(ownerOf(s.who).un[s.fi]?1:.85);g.position.x=heroQ.x;g.position.y=heroQ.y+Math.abs(Math.sin(time*3))*.12*k;g.scale.setScalar(k);g.rotation.y=Math.sin(time*1.4)*.75;r.visible=false;}
     }
   }
   const sub=gameType==='story'?(curCh?tr('Chapter %1',curCh)+': ':'')+tr(CHAPTERS[curCh].name):XM[gameType]?tr(XM[gameType].n):tr('Endless Mode');
@@ -4339,7 +4364,9 @@ function menuStep(dt){
   const txt=netGuest()?(allReady?'Waiting for the host to start':'Waiting for everyone'):allReady?(joined.length<2?'Start SOLO (+2 bites)':'Start!'):(joined.length?'Waiting for everyone':'Pick your food first');
   if(txt!==goKey){goKey=txt;const g=$('startBtn');g.textContent=(allReady?'🍴 ':'')+tr(txt);g.className='btn big '+(allReady?'pink pulse':'dim');}
   let hint=LANG==='ar'?'ذراع: يمين/يسار للطعام، فوق/تحت للصعوبة، A للتأكيد، Start للبدء. لوحة مفاتيح P1: WASD وC. P2: الأسهم وفاصلة. على الهاتف: المس البطاقة للانضمام.':'Controller: left/right picks food, up/down picks difficulty, A locks in, Start starts. Keyboard P1: WASD + C. P2: arrows + comma. Phone: tap a card to join.';
-  if(onlyTouch&&!connectedPads().length)hint=LANG==='ar'?'المس السهمين لتغيير الطعام، ثم اضغط «تأكيد».':'Tap the arrows to change your food, then press Lock in.';
+  const st1=soloTouch();if($('startBtn').hidden!==st1)$('startBtn').hidden=st1;
+  if(st1)hint=LANG==='ar'?'المس السهمين لتغيير الطعام، ثم اضغط «ابدأ».':'Tap the arrows to change your food, then press Start.';
+  else if(onlyTouch&&!connectedPads().length)hint=LANG==='ar'?'المس السهمين لتغيير الطعام، ثم اضغط «تأكيد».':'Tap the arrows to change your food, then press Lock in.';
   if(padBlocked)hint=(LANG==='ar'?'أذرع اللعب محجوبة في هذا الإطار. افتح اللعبة في تبويب مستقل. ':'Controllers are blocked in this frame. Open the game in its own tab. ')+hint;
   else if(connectedPads().length)hint='🎮 '+connectedPads().length+' '+(LANG==='ar'?'ذراع متصل. ':'controller(s) connected. ')+hint;
   else if(!padSeen&&!touchSeen)hint=tr('No controller seen yet: plug one in and press a button. ')+hint;
@@ -4569,15 +4596,17 @@ function closeReveal(tryIt){
 var SILH;  // made on first use: refreshLocks() runs before this line during startup
 function silh(g,on){g.traverse(o=>{if(!o.isMesh)return;if(!o.userData.realMat)o.userData.realMat=o.material;const m=o.userData.realMat;o.material=on&&m.side!==THREE.BackSide?(SILH||(SILH=new THREE.MeshBasicMaterial({color:0x1d1220}))):m;});}
 function showEnemyIntro(C,after){
-  const list=(C.fresh||[]).filter(k=>ENEMY_INFO[k]);
+  let met=[];try{met=JSON.parse(localStorage.getItem('dem.met')||'[]');}catch(e){}      // you meet everybody once: a retry goes straight into the kitchen
+  const list=(C.fresh||[]).filter(k=>ENEMY_INFO[k]&&!met.includes(k));
   if(!list.length||NET.peer)return false;
+  try{localStorage.setItem('dem.met',JSON.stringify(met.concat(list)));}catch(e){}
   mode='intro';
   if(!eIntro){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(1);r.setSize(256,256);const sc=new THREE.Scene();
     sc.add(new THREE.HemisphereLight(0xffffff,0x8a6a78,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,6,5);sc.add(dl);
     const cam=new THREE.PerspectiveCamera(30,1,.1,100);eIntro={r,sc,cam,items:[]};}
   for(const it of eIntro.items)eIntro.sc.remove(it.g);eIntro.items=[];eIntro.after=after;eIntro.grace=.7;
   $('eiTitle').textContent=tr('New hungry people!');
-  $('eiSkip').textContent=tr('△ / Y / Enter / tap to start');
+  $('eiSkip').textContent=tr(onlyTouch?'Tap to start':'△ / Y / Enter / tap to start');
   const box=$('eiCards');box.textContent='';
   list.forEach((k,i)=>{
     const I=ENEMY_INFO[k],c=elx('div','eicard'),cv=document.createElement('canvas');cv.width=cv.height=256;c.style.animationDelay=(i*.15)+'s';
@@ -4701,7 +4730,7 @@ function bankRun(win){
   }
   runSaved=false;
   const body={mode:gameType,won:!!win,wave,chapter:story?curCh:0,coins:g-(gameType==='challenge'?0:bonus),kills,foods:mine.map(p=>p.fi),secs:Math.round((performance.now()-runStart)/1000)};
-  api('/api/run',body).then(r=>{applyProfile(r.profile);runGain=r.gain;runSaved=true;refreshOverText();}).catch(e=>{runErr=e.message;refreshOverText();});
+  api('/api/run',body).then(r=>{applyProfile(r.profile);runGain=r.gain;runSaved=true;refreshOverText();}).catch(e=>{runErr=tr(e.message);refreshOverText();});
 }
 function winGame(){
   if(mode!=='play')return;
@@ -4986,7 +5015,7 @@ async function doAuth(kind){
     if(addMode){addMode=false;const i=accts.findIndex(a=>a.u===r.profile.username),rec={u:r.profile.username,t:r.token,prof:r.profile};if(i<0)accts.push(rec);else accts[i]=rec;saveAccts();$('lp').value='';$('lu').value='';enterTitle();tView='prof';tKey='';toast(tr('%1 added to this device',r.profile.username),'#b6f2df');setLoginBusy(false);return;}
     token=r.token;try{localStorage.setItem('dem-token',token);}catch(e){}
     applyProfile(r.profile);$('lp').value='';enterTitle();
-  }catch(e){$('lmsg').textContent=e.name==='AbortError'?tr('The server did not answer. Try again, or play as guest.'):(e.message==='Failed to fetch'?tr('Cannot reach the server. Check your internet, or play as guest.'):e.message);}
+  }catch(e){$('lmsg').textContent=e.name==='AbortError'?tr('The server did not answer. Try again, or play as guest.'):(e.message==='Failed to fetch'?tr('Cannot reach the server. Check your internet, or play as guest.'):tr(e.message));}
   setLoginBusy(false);
 }
 function bootLogin(){
@@ -5029,7 +5058,7 @@ function claimDaily(){
   if(!acct){toast(tr('Log in to claim your daily reward'),'#ffd23f');return;}
   if(busy)return;busy=true;
   api('/api/daily',{}).then(r=>{applyProfile(r.profile);toast(tr('Daily reward: +%1 coins! Streak: %2',r.reward,r.streak),'#ffd23f');sfx.evolve();award('daily');confetti(40);})
-    .catch(e=>toast(e.message,'#ff4d6d')).finally(()=>{busy=false;tKey='';});
+    .catch(e=>toast(tr(e.message),'#ff4d6d')).finally(()=>{busy=false;tKey='';});
 }
 function buyPerm(k){
   if(!acct){toast(tr('Log in to buy permanent upgrades'),'#ffd23f');return;}
@@ -5037,13 +5066,13 @@ function buyPerm(k){
   if(u&&u.ch&&chapDone()<u.ch){sfx.block();toast(tr('Beat chapter %1 to unlock this',u.ch),'#ff4d6d');return;}
   if(u&&save.bank<permPrice(u)){sfx.block();toast(tr('Not enough coins'),'#ff4d6d');return;}
   if(busy)return;busy=true;
-  api('/api/perm',{key:k}).then(r=>{applyProfile(r.profile);sfx.buy();confetti(18);}).catch(e=>{toast(e.message,'#ff4d6d');sfx.block();}).finally(()=>{busy=false;tKey='';});
+  api('/api/perm',{key:k}).then(r=>{applyProfile(r.profile);sfx.buy();confetti(18);}).catch(e=>{toast(tr(e.message),'#ff4d6d');sfx.block();}).finally(()=>{busy=false;tKey='';});
 }
 /* ---------- tutorial ---------- */
 const TUT=[
   {em:['🍔','😋','🍴'],t:'You are the food!',d:'Hungry people want to eat you. Fight back with your food power, and do not lose all your hearts!'},
-  {em:['🕹️','👆','💥'],t:'Move and shoot',d:'Left stick or WASD moves. Right stick or C attacks. On a phone: left thumb moves, right thumb aims and shoots.'},
-  {em:['🌀','⚡','🛡️'],t:'Roll and power',d:'Roll (V or A) to dodge. Use your food power (B or X) to blast the crowd. The round button fills up while it recharges.'},
+  {em:['🕹️','👆','💥'],t:'Move and shoot',d:'Left stick or WASD moves. Right stick or C attacks. On a phone: left thumb moves, right thumb aims and shoots.',p:'Your left thumb moves. Your right thumb aims and shoots.'},
+  {em:['🌀','⚡','🛡️'],t:'Roll and power',d:'Roll (V or A) to dodge. Use your food power (B or X) to blast the crowd. The round button fills up while it recharges.',p:'Tap 🌀 to roll: nobody can bite you while you roll. Tap ⚡ when it is full to blast the crowd.'},
   {em:['🪙','🛒','💖'],t:'Coins and friends',d:'Grab coins, spend them in the shop between waves. If your partner gets eaten, stand next to them to revive them!'}
 ];
 let tPage=0,tutPending=false,lastBank=-1;
@@ -5323,9 +5352,9 @@ function renderTitle(){
   }else if(tView==='how'){
     const pg=TUT[tPage];
     const t=elx('div','tut');const im=elx('div','tutimg');pg.em.forEach(e=>im.appendChild(elx('span','',e)));t.appendChild(im);
-    t.appendChild(elx('h4','',tr(pg.t)));t.appendChild(elx('p','',tr(pg.d)));
+    t.appendChild(elx('h4','',tr(pg.t)));t.appendChild(elx('p','',tr(onlyTouch&&pg.p||pg.d)));
     const dots=elx('div','pgdots');TUT.forEach((x,i)=>dots.appendChild(elx('i',i===tPage?'on':'')));t.appendChild(dots);
-    const nb=elx('button','btn pink',tPage<TUT.length-1?tr('Next')+' ▶':tr("Let's go!"));nb.type='button';nb.onclick=()=>{ensureAudio();titleOk();};t.appendChild(nb);
+    const nb=elx('button','btn pink',tPage<TUT.length-1?tr('Next')+(LANG==='ar'?' ◀':' ▶'):tr("Let's go!"));nb.type='button';nb.onclick=()=>{ensureAudio();titleOk();};t.appendChild(nb);
     el.appendChild(t);
     dish(el,'↩️',tr('Back'),'','',false,()=>{tutPending=false;tView='main';tKey='';});
   }else if(tView==='prof'){
