@@ -61,3 +61,8 @@ Every new string through `tr()` with Arabic entry. Single HTML file stays. Commi
 ## v2.4 (27 Dec 2026): a giant hand, and a page that never goes offline
 - From wave 2 (story: wave 3) a giant hand comes for a snack: its shadow follows somebody, get out of the shadow and it takes the hungry people instead. If it gets you: wiggle left and right, or a friend stands under it and tickles. All numbers: `TUNING.hand`. Test: `node tools/test-hand.js FOLDER [tall|phone|ar] [players]`.
 - Two addresses, one repo: `donteatme.onrender.com` is only files (Render static site, folder `public`), it never sleeps and uses no server hours. Accounts and online rooms go to the old server `dont-eat-me.onrender.com`, called only by players with an account or in an online room. Test: `node tools/test-static.js`. Links for friends and phones open the address the player is on.
+
+## v2.4.2 (27 Dec 2026): played like a new player on a phone
+- Found: the shop said "press Ready" while the Ready button was hidden (under the tip on an upright phone, below the edge on a sideways phone). Now Ready is always in sight, the tip sits above the cards, and one player gets the full width.
+- Top buttons, hearts and the badge message no longer wrap; the tutorial card leaves after 2 s; the loading screen has something to read.
+- Check: `node tools/np-dem.js 9396 en upright 45` in the studio folder plays it like a beginner and takes a picture every 2 s.

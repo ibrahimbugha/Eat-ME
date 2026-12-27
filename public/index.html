@@ -406,6 +406,22 @@ body.xm #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) 
 }
 @media (max-width:700px) and (min-height:521px){#shop.four .shelfgrid{grid-template-columns:repeat(3,1fr);gap:9px 7px}#shop.four .item b{font-size:13px}}
 html[dir=rtl] #hud :is(.nm,.pname){direction:rtl;text-align:right}
+/* the shop on a phone: Ready always in sight, the tip above the cards and not on them, one player gets the full width */
+.shopbtns{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:6}
+#shop{justify-content:safe center}
+.shopgrid:has(#sp1[hidden]):has(#sp2[hidden]){grid-template-columns:minmax(0,1fr);max-width:640px}
+body:has(#shop:not([hidden])) #tutTip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
+@media (max-width:700px),(max-height:520px){body:has(#shop:not([hidden])):has(#tutTip:not([hidden])) .shoptop{visibility:hidden}}
+@media (max-height:520px){
+  .shopgrid:has(#sp1[hidden]):has(#sp2[hidden]){max-width:100%}
+  .shopgrid:has(#sp1[hidden]):has(#sp2[hidden]) .shelfgrid{grid-template-columns:repeat(6,1fr)}
+  #shop:not(.four) .shoptop h2{font-size:20px;-webkit-text-stroke:6px var(--cocoa);display:inline-block;margin-inline-end:10px}#shop .shoptop p{margin:0}
+}
+#achpop{width:max-content;max-width:92vw}
+.chip{white-space:nowrap}
+body:has(#shop:not([hidden])) #achpop{top:calc(env(safe-area-inset-top,0px) + 4px)}
+@media (max-width:420px) and (min-height:521px){#hud:has(#h1[hidden]) .pcard{gap:5px;width:46vw}#hud:has(#h1[hidden]) .av{width:30px;height:30px;font-size:17px;border-width:3px}#hud:has(#h1[hidden]) :is(.hearts,.coins){white-space:nowrap;flex-wrap:nowrap}#hud:has(#h1[hidden]) .hearts{font-size:11px;gap:0}#hud:has(#h1[hidden]) .pbtn{width:36px}#hud:has(#h1[hidden]) .pring{width:32px;height:32px}#hud:has(#h1[hidden]) .nm{white-space:nowrap}}
+@media (max-width:420px){#title .topbar{gap:5px}#title .topbar>*{gap:5px!important}#title .topbar .chip{font-size:12.5px;padding:3px 8px;border-width:3px;gap:4px}}
 @media (max-height:520px){.selwrap.four{align-items:stretch}.selwrap.four .selcard:not(.empty){padding:4px 8px 8px;gap:4px;border-top-width:9px;justify-content:space-between}.selwrap.four :is(.dev,.srow,.lvrow){display:none}.selwrap.four .selnav{flex-wrap:wrap;justify-content:space-between}.selwrap.four .selname{flex:0 0 100%;order:-1}.selwrap.four .fname{font-size:18px}.selwrap.four .fsub{font-size:12px}.selwrap.four .arrow{width:52px;height:36px;border-radius:14px}.selwrap.four .selact .btn{font-size:15px;padding:7px 6px;line-height:1.15}}
 @media (max-height:520px){#shop.four .item .ico{width:42px;height:42px;font-size:18px}}
 /* picking food with friends on an upright phone: two flat cards under each other, three or four in pairs */
@@ -4514,7 +4530,7 @@ function startChapter(ch){
   chBites=0;chDowns=0;tutStep=0;
   chSnap=players.map(p=>({up:Object.assign({},p.up),coins:p.coins,kills:p.kills,tier:p.tier}));
   wave=0;startWave(1);setupTwist();hudKey.fill(null);
-  const card=()=>{bigCard(C.e,ch?tr('Chapter %1',ch):tr('Story Mode'),tr(C.name),tr(C.intro),3.4,'');sfx.chapter();if(UPG.some(u=>u.ch===ch))setTimeout(()=>toast(tr('New items in the shop this chapter!'),'#ffd23f'),3600);};
+  const card=()=>{bigCard(C.e,ch?tr('Chapter %1',ch):tr('Story Mode'),tr(C.name),tr(C.intro),ch?3.4:2,'');sfx.chapter();if(UPG.some(u=>u.ch===ch))setTimeout(()=>toast(tr('New items in the shop this chapter!'),'#ffd23f'),3600);};
   if(!showEnemyIntro(C,card))card();
 }
 function restoreSnap(){
