@@ -292,7 +292,7 @@ button.chip:hover{transform:translateY(-2px)}
 #center .wave{font-size:28px;font-weight:800;line-height:1;color:var(--berry)}
 #center .sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 #center .taste{color:var(--butter2);-webkit-text-stroke:3px var(--cocoa);paint-order:stroke fill;letter-spacing:.1em}
-#rvbar{position:relative;width:min(210px,40vw);height:20px;margin:3px auto 0;border:3px solid var(--cocoa);border-radius:999px;background:#fff6ea;overflow:hidden}#rvbar[hidden]{display:none}#rvbar i{position:absolute;inset:0 auto 0 0;width:100%;transform-origin:left;background:linear-gradient(180deg,#ff8fa6,#ff4d6d)}[dir=rtl] #rvbar i{transform-origin:right}#rvbar b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;line-height:1;font-weight:800;letter-spacing:.06em;color:var(--cocoa)}#rvbar.on{animation:rvb .34s infinite alternate}#rvbar.on i{background:linear-gradient(180deg,#ffe27a,#ffb02e)}@keyframes rvb{to{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){#rvbar.on{animation:none}}@media (max-width:700px) and (orientation:portrait){#rvbar{width:calc(100% - 46px);margin-inline:0 auto;height:18px}#rvbar b{font-size:9px;letter-spacing:0}}
+#insp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:7;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:94vw;box-shadow:0 5px 0 var(--cocoa);padding:4px 14px 4px 9px;border:3px solid var(--cocoa);border-radius:999px;background:#b6f2df;color:var(--cocoa);font-weight:800;font-size:clamp(14px,2.1vw,20px);line-height:1.15;white-space:nowrap}#insp[hidden]{display:none}#insp svg{width:44px;height:28px;flex:none;overflow:hidden;border-radius:50%}#insp path{fill:#fff}#insp circle:nth-of-type(1){fill:#2b7fb8}#insp circle:nth-of-type(2){fill:#1b1226}#insp rect{fill:#e2a27c;transition:transform .16s}#insp.warn{background:#ffe27a}#insp.warn rect{transform:translateY(-32px)}#insp.look{background:#ff4d6d;color:#fff;font-size:clamp(26px,4.4vw,44px);animation:inlook .22s ease-out}#insp.look rect{transform:translateY(-66px)}@keyframes inlook{0%{transform:translateX(-50%) scale(1.6)}100%{transform:translateX(-50%) scale(1)}}@media(orientation:portrait){#insp{bottom:27vh}}@media(max-height:480px){#insp{bottom:auto;top:92px}}#insee{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .15s;box-shadow:inset 0 0 90px 26px rgba(255,40,80,.62)}#insee.on{opacity:1}#rvbar{position:relative;width:min(210px,40vw);height:20px;margin:3px auto 0;border:3px solid var(--cocoa);border-radius:999px;background:#fff6ea;overflow:hidden}#rvbar[hidden]{display:none}#rvbar i{position:absolute;inset:0 auto 0 0;width:100%;transform-origin:left;background:linear-gradient(180deg,#ff8fa6,#ff4d6d)}[dir=rtl] #rvbar i{transform-origin:right}#rvbar b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;line-height:1;font-weight:800;letter-spacing:.06em;color:var(--cocoa)}#rvbar.on{animation:rvb .34s infinite alternate}#rvbar.on i{background:linear-gradient(180deg,#ffe27a,#ffb02e)}@keyframes rvb{to{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){#rvbar.on{animation:none}}@media (max-width:700px) and (orientation:portrait){#rvbar{width:calc(100% - 46px);margin-inline:0 auto;height:18px}#rvbar b{font-size:9px;letter-spacing:0}}
 #center .combo{color:var(--berry);font-weight:800;font-size:15px;min-height:18px}
 #bossbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 142px);width:min(540px,60vw);text-align:center;font-family:var(--display);pointer-events:none}
 body.xm #bossbar{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
@@ -569,7 +569,8 @@ html[dir=rtl] #center{direction:rtl}
 
 </style>
 <canvas id="c"></canvas>
-<div id="vig" hidden></div><div id="flash"></div>
+<div id="vig" hidden></div><div id="flash"></div><div id="insee"></div>
+<div id="insp" hidden><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M4 30Q50 -14 96 30Q50 74 4 30Z"/><circle cx="50" cy="30" r="17"/><circle cx="50" cy="30" r="8"/><rect x="0" y="-2" width="100" height="64"/></svg><b></b></div>
 <div id="cutin" hidden><div class="ci-band"><span class="ci-a"></span><div class="ci-tx"><b></b><small></small></div><span class="ci-b"></span></div></div>
 
 <div id="hud" hidden>
@@ -736,6 +737,7 @@ const TUNING={
   revive:{time:5,range:3.2,hpFrac:.5,shield:3},
   revenge:{first:15,tut:7,more:1.18,max:34,wind:1.7,time:9,grow:2.7,speed:1.5,reach:1.3,pull:7,bossBite:.016,heartEvery:6,minFoes:2,minFood:5},   // revenge: people eaten away (kills) fill the bar, then every food is a giant and the people run
   hand:{first:9,every:[34,52],wave:2,waveStory:3,minFoes:3,minLeft:4,warn:2.7,lock:.75,follow:3.4,fall:.2,r:3.5,maxTake:8,hold:5.5,wiggle:9,wiggleCo:26,tickle:1.3,tickleR:4,coins:8,safe:2,size:1.15,high:11,lift:3.4,lean:.16},   // the giant hand: seconds between visits, lock = the shadow stands still that long before it falls, tickle = seconds a friend needs, wiggle = turns of the stick alone
+  insp:{first:16,every:[48,70],wave:3,waveStory:4,minFoes:3,minLeft:5,come:2.6,back:[2.6,4.6],turn:.85,look:[1.7,2.5],looks:3,grace:.22,netGrace:.5,itch:[1,1,2],maxOut:7,coins:14,safe:6,size:1.75},   // the food inspector: come = he walks in, back = he writes (fight!), turn = warning, look = nobody may move, itch = hungry people who cannot stand still at look 1, 2, 3
   mix:{dist:3.4,window:.8},   // super mix: stand this close, both press super within `window` seconds
   stack:{max:5,gap:1,hitCharge:.03,hold:2,cdMul:3.5},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
   mega:{time:10,speed:7.5,turn:1.6},  // MEGA MIX giant robot
@@ -802,7 +804,7 @@ scene.add(sun);
 let LANG='en';
 try{LANG=localStorage.getItem('dem-lang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en');}catch(e){}
 const AR={
-'WHO IS HUNGRY NOW?':'من الجائع الآن؟','They are food now. Eat them!':'صاروا هم الطعام. كُلوهم!','BUUURP!':'بُووورب!','A GIANT HAND WANTS A SNACK! Out of the shadow!':'يد عملاقة تريد وجبة! اخرج من الظل!','THE HAND IS HUNGRY AGAIN!':'اليد جاعت من جديد!','IT GOT P%1!':'أمسكت اللاعب %1!','IT GOT YOU!':'أمسكت بك!','Wiggle! Left, right, left, right!':'تحرّك! يمين يسار يمين يسار!','Run under the hand and tickle it!':'اركض تحت اليد ودغدغها!','HA HA HA!':'هاهاها!','HA!':'ها!','That tickles! It let go.':'هذا يدغدغ! تركتك اليد.','YUCK! It spits you out.':'يع! رمتك اليد.','It took %1 hungry people instead!':'أخذت %1 من الجائعين بدلاً منك!','It got nothing. Bye bye, hand!':'لم تمسك شيئاً. وداعاً أيتها اليد!','You ate %1 people':'أكلتم %1 من الناس','AAAH!':'آآآه!','NOM!':'هَم!','REVENGE':'الانتقام','REVENGE IS READY':'الانتقام جاهز','EAT THEM! %1':'كُلوهم! %1',
+'WHO IS HUNGRY NOW?':'من الجائع الآن؟','THE FOOD INSPECTOR! When he looks: DO NOT MOVE!':'مفتش الطعام! عندما ينظر: لا تتحرك!','THE INSPECTOR IS BACK! Remember: do not move!':'عاد المفتش! تذكّر: لا تتحرك!','The inspector is coming':'المفتش قادم','He is writing. Fight!':'إنه يكتب. قاتل!','He turns around!':'إنه يلتفت!','DO NOT MOVE!':'لا تتحرك!','%1 MOVED!':'%1 تحرّك!','YOU MOVED!':'لقد تحركت!','A warning. Next time it costs a heart!':'هذا تحذير. المرة القادمة تكلّفك قلبًا!','ACHOO!':'هاتشو!','OUT!':'إلى الخارج!','5 STARS! Nobody saw you move.':'٥ نجوم! لم يرك أحد تتحرك.','%1 of 5 stars. He saw you move.':'%1 من ٥ نجوم. لقد رآك تتحرك.','He threw out %1 hungry people!':'طرد %1 من الجائعين!','They are food now. Eat them!':'صاروا هم الطعام. كُلوهم!','BUUURP!':'بُووورب!','A GIANT HAND WANTS A SNACK! Out of the shadow!':'يد عملاقة تريد وجبة! اخرج من الظل!','THE HAND IS HUNGRY AGAIN!':'اليد جاعت من جديد!','IT GOT P%1!':'أمسكت اللاعب %1!','IT GOT YOU!':'أمسكت بك!','Wiggle! Left, right, left, right!':'تحرّك! يمين يسار يمين يسار!','Run under the hand and tickle it!':'اركض تحت اليد ودغدغها!','HA HA HA!':'هاهاها!','HA!':'ها!','That tickles! It let go.':'هذا يدغدغ! تركتك اليد.','YUCK! It spits you out.':'يع! رمتك اليد.','It took %1 hungry people instead!':'أخذت %1 من الجائعين بدلاً منك!','It got nothing. Bye bye, hand!':'لم تمسك شيئاً. وداعاً أيتها اليد!','You ate %1 people':'أكلتم %1 من الناس','AAAH!':'آآآه!','NOM!':'هَم!','REVENGE':'الانتقام','REVENGE IS READY':'الانتقام جاهز','EAT THEM! %1':'كُلوهم! %1',
 'Log in to save your coins, foods and levels on any device.':'سجّل الدخول لحفظ عملاتك وأطعمتك ومستوياتك على أي جهاز.',
 'Username (3-16 letters or numbers)':'اسم المستخدم (٣-١٦ حرفاً أو رقماً)','Password (6 or more characters)':'كلمة المرور (٦ أحرف أو أكثر)',
 'Log in':'دخول','Play now':'ابدأ اللعب','You are the burger. Learn it in one minute.':'أنت البرغر. تتعلّم اللعبة في دقيقة.','Create account':'إنشاء حساب','Play as guest (saved on this device only)':'العب كضيف (يُحفظ على هذا الجهاز فقط)',
@@ -1053,6 +1055,12 @@ const sfx={
   scream:()=>{const f=rnd(620,980);tone(f,.32,'sawtooth',.018,rnd(120,340));tone(f*1.5,.3,'triangle',.014,200,.03);},
   giant:()=>{tone(92,.9,'sawtooth',.075,-30);tone(138,.8,'triangle',.07,-46,.05);tone(70,1,'sine',.12,-18);noise(.9,.05,180,2,0,null,'lowpass');},
   slam:()=>{tone(70,.5,'sine',.24,-42);noise(.35,.2,420,1,0,null,'lowpass');},
+  /* the food inspector */
+  hum:i=>{const m=[392,440,494,440,392,330,392,440,523,494,440,392];tone(m[i%12],.2,'sine',.05,6);tone(m[i%12]*2,.16,'sine',.012,8);},
+  huh:()=>{tone(300,.12,'square',.05,260);tone(620,.34,'square',.06,380,.13);},
+  clock:()=>{tone(1250,.03,'square',.03,0);noise(.02,.03,3500,3);},
+  achoo:()=>{tone(420,.28,'sine',.05,260);noise(.22,.16,1800,1.1,0,.3);tone(520,.16,'sawtooth',.05,-300,.3);},
+  ref:()=>{for(let i=0;i<7;i++)tone(2350+(i%2)*170,.05,'square',.035,0,i*.05);},
   giggle:()=>{for(let i=0;i<6;i++){tone(210-i*6,.11,'sawtooth',.06,40,i*.13);tone(315-i*8,.1,'triangle',.05,50,i*.13);}},
   burp:()=>{tone(150,.75,'sawtooth',.09,-85);tone(104,.8,'square',.06,-45,.04);noise(.7,.12,240,2,0,null,'lowpass');},
   tick:()=>{const n=performance.now();if(n-lastTick<40)return;lastTick=n;tone(1500,.035,'square',.012,0);},
@@ -1115,7 +1123,7 @@ function musicTick(){
   if(!ac||ac.state!=='running')return;
   const calm=mode==='title'||mode==='login'||mode==='menu',isBoss=mode==='play'&&!!boss,paused=mode==='pause'||mode==='over';
   const want=!save.music||!save.vol?0:(paused?.18:(mode==='shop'?.4:.55));
-  musBus.gain.setTargetAtTime(want,ac.currentTime,.15);
+  const shh=mode==='play'&&(IN.ph===3||IN.ph===4);musBus.gain.setTargetAtTime(shh?0:want,ac.currentTime,shh?.03:.15);      // the inspector looks: complete silence
   master.gain.setTargetAtTime(save.vol/3*.9,ac.currentTime,.05);
   if(!want){MUS.next=0;return;}
   const SG=!calm&&!isBoss&&SONGS[stageIdx]||SONGS[0],bpm=isBoss?152:(calm?96:SG.bpm),spb=60/bpm/2,now=ac.currentTime;
@@ -1523,7 +1531,7 @@ function buildPerson(kind){
   if(kind==='healer'){
     bm.color.setHex(0x7bd8b8);
     inner.add(part(gCyl,M(0xffffff),0,2.38,0,.4,.3,.4));
-    inner.add(part(gBox,M(0xe5483b),0,2.4,.41,.22,.07,.02,false));inner.add(part(gBox,M(0xe5483b),0,2.4,.41,.07,.22,.02,false));
+    for(const h of[-1,1])inner.add(part(gSph,M(0xe5483b),h*.06,2.44,.41,.075,.075,.03,false));{const h=part(gBox,M(0xe5483b),0,2.39,.41,.105,.105,.03,false);h.rotation.z=Math.PI/4;inner.add(h);}      /* a heart */
     orb=part(gSph,BM(0x7bd88f),-.62,1.6,.7,.2,.2,.2,false);inner.add(orb);
   }
   if(kind==='teleporter'){
@@ -1916,9 +1924,8 @@ function splat(x,z,r,col){
 const numTex={};
 function numTexture(txt,col){
   const k=txt+col;if(numTex[k])return numTex[k];
-  const c=document.createElement('canvas');c.width=192;c.height=96;const x=c.getContext('2d');
-  x.font='800 66px "Baloo 2",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
-  x.lineWidth=12;x.lineJoin='round';x.strokeStyle='#1b1226';x.strokeText(txt,96,50);x.fillStyle=col;x.fillText(txt,96,50);
+  const c=document.createElement('canvas');c.width=192;c.height=96;let x=c.getContext('2d');const F='800 66px "Baloo 2",Arial,sans-serif';x.font=F;c.width=Math.min(900,Math.max(192,Math.ceil(x.measureText(txt).width)+26));const mid=c.width/2;x.font=F;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=12;x.lineJoin='round';x.strokeStyle='#1b1226';x.strokeText(txt,mid,50);x.fillStyle=col;x.fillText(txt,mid,50);
   return numTex[k]=new THREE.CanvasTexture(c);
 }
 function dmgNum(x,y,z,v,col,size){
@@ -1929,7 +1936,7 @@ function dmgNum(x,y,z,v,col,size){
   nums.push({s,t:0,vy:rnd(4,6),vx:rnd(-1.2,1.2),size:size||1});
 }
 function launchCorpse(e,kx,kz){
-  if(ghCatch(e))return;
+  if(ghCatch(e)||inThrow(e))return;
   const a=Math.atan2(kx||rnd(-1,1),kz||rnd(-1,1));e.g.rotation.set(0,a+Math.PI,0);if(e.hpb){e.g.remove(e.hpb);e.hpb=null;}
   dying.push({g:e.g,x:e.g.position.x,z:e.g.position.z,dx:Math.sin(a),dz:Math.cos(a),t:0,sc:e.sc,boss:e.boss,crumb:false,col:e.g.userData.bm?e.g.userData.bm.color.getHex():0xffb3a0});
 }
@@ -1955,14 +1962,14 @@ function updateFx(dt){
   for(const n of nums){
     n.t+=dt;n.s.position.y+=n.vy*dt;n.vy*=Math.pow(.06,dt);n.s.position.x+=n.vx*dt;
     const k=n.t/.9,pop=n.t<.1?n.t/.1*1.4:(n.t<.25?lerp(1.4,1,(n.t-.1)/.15):1);
-    n.s.scale.set(2.1*n.size*pop,1.05*n.size*pop,1);n.s.material.opacity=k>.6?1-(k-.6)/.4:1;
+    n.s.scale.set(1.05*n.size*pop*n.s.material.map.image.width/96,1.05*n.size*pop,1);n.s.material.opacity=k>.6?1-(k-.6)/.4:1;
     if(k>=1){scene.remove(n.s);n.s.material.dispose();n.dead=true;}
   }
   nums=nums.filter(n=>!n.dead);
   for(const s of splats){s.life-=dt;s.m.material.opacity=.55*Math.min(1,s.life/2);if(s.life<=0){scene.remove(s.m);s.m.material.dispose();s.dead=true;}}
   splats=splats.filter(s=>!s.dead);
   for(const d of dying){
-    d.t+=dt;if(d.eat){rvSwallow(d);continue;}if(d.hand){ghHang(d,dt);continue;}const g=d.g,T=d.boss?1.1:.55,fall=Math.min(1,d.t/.14);
+    d.t+=dt;if(d.eat){rvSwallow(d);continue;}if(d.hand){ghHang(d,dt);continue;}if(d.out){inFly(d,dt);continue;}const g=d.g,T=d.boss?1.1:.55,fall=Math.min(1,d.t/.14);
     // knocked flat on the floor, slide a little, then squash into crumbs and vanish
     g.rotation.x=-1.45*fall*fall;g.position.y=Math.sin(fall*Math.PI)*.35;
     g.position.x=d.x+d.dx*1.1*fall;g.position.z=d.z+d.dz*1.1*fall;
@@ -3029,6 +3036,7 @@ function edgeSpawn(){
 }
 function damageEnemy(e,d,owner,kx,kz,crit,ix,iz){
   if(e.dead)return;
+  if(IN.ph===4&&!e.boss&&d<9000&&!netGuest()&&e.born<=0){inOut(e,owner);return;}      // he sees it jump
   if(e.pilot!==undefined&&!netGuest()){if(!owner||e.diz>0||e.imm>0||e.born>0||XS.ph!=='play')return;d=Math.min(d,9);}
   if(e.d&&e.d.ghost&&(e.fade===undefined?1:e.fade)<.4)d*=.5;
   if(netGuest()){e.flash=.1;e.hitSq=.14;return;}
@@ -3129,7 +3137,7 @@ function rvEnd(){
 function rvStep(dt){
   if(!rvOn()||!players.length)return;const R=TUNING.revenge,live=enemies.filter(e=>!e.dead&&e.born<=0);
   if(!RV.ph){
-    if(RV.m>=1){if(!RV.ready){RV.ready=true;sfx.star(2);}if(wstate==='fight'&&introT<=0&&!fusion&&!GH.ph&&(live.length>=R.minFoes&&live.length+spawnQ.filter(q=>q.k!=='gap').length>=R.minFood||boss&&!boss.dead&&boss.born<=0))rvStart();}
+    if(RV.m>=1){if(!RV.ready){RV.ready=true;sfx.star(2);}if(wstate==='fight'&&introT<=0&&!fusion&&!GH.ph&&!IN.ph&&(live.length>=R.minFoes&&live.length+spawnQ.filter(q=>q.k!=='gap').length>=R.minFood||boss&&!boss.dead&&boss.born<=0))rvStart();}
     return;
   }
   RV.t-=dt;if(wstate==='fight'){gapT=99;spawnCd=Math.min(spawnCd,.22);}      // the doors open: more food
@@ -3152,6 +3160,85 @@ function rvStep(dt){
   if(RV.t<=0||wstate!=='fight')rvEnd();
 }
 function rvCalm(e){if(e.shoot!==undefined)e.shoot=Math.max(e.shoot,.7);if(!e.boss){e.sl=0;e.bl=null;if(e.fuse!==undefined)e.fuse=undefined;}}      // nobody attacks a giant
+/* ---------- THE FOOD INSPECTOR (v2.5): "DO NOT MOVE!" ----------
+   IN.ph: 0 waiting, 1 walks in, 2 writes with his back to the room (fight!), 3 turns around, 4 LOOKS (nobody may move, all stands still), 5 leaves.
+   Who moves while he looks is out: a player loses a heart (never the last one), a hungry person flies out of the room. Whatever still hits them makes them jump: shoot just before he turns!
+   All numbers: TUNING.insp. Online the host decides, guests get IN with every picture and draw the rest themselves. */
+const IN={ph:0,t:0,d:0,x:0,z:0,n:0,out:0,bad:0,who:-1,next:0,old:0,oldWho:-1,seen:0,visits:0,g:null,itch:[],shout:0,hum:0,lookOut:0,yaw:0};
+const inOn=()=>!XM[gameType]&&gameType!=='challenge'&&(gameType==='story'?curCh>=1&&wave>=TUNING.insp.waveStory:wave>=TUNING.insp.wave);
+function inReset(){IN.ph=IN.old=0;IN.n=IN.out=IN.bad=0;IN.who=IN.oldWho=-1;IN.itch=[];if(IN.beam)IN.beam.visible=false;if(IN.g)IN.g.visible=false;$('insp').hidden=true;$('insee').classList.remove('on');for(const d of dying)if(d.out){scene.remove(d.g);d.dead=true;}}
+function inBuild(){      // a serious man: long coat, tie, moustache, round hat, a very big magnifying glass
+  const g=new THREE.Group(),b=new THREE.Group(),coat=M(0xf4f1e6),dark=M(0x2b2f3f),skin=M(0xe9b48c),ink=M(0x1b1226);g.add(b);IN.legs=[];
+  for(const s of[-1,1]){const l=part(gCyl,dark,s*.2,.35,0,.15,.7,.15);b.add(l);IN.legs.push(l);}
+  b.add(part(gCyl,coat,0,1.25,0,.5,1.2,.44));b.add(part(gCyl,coat,0,.78,0,.56,.4,.5));b.add(part(gBox,M(0xd0394f),0,1.42,.44,.13,.62,.04,false));b.add(part(gBox,dark,0,1.86,.02,.5,.1,.5));
+  b.add(part(gSph,skin,0,2.3,0,.44));for(const s of[-1,1]){b.add(part(gSph,M(0xffffff),s*.17,2.36,.34,.13,.14,.08,false));b.add(part(gSph,ink,s*.17,2.36,.42,.06,.07,.04,false));const br=part(gBox,ink,s*.18,2.56,.37,.24,.07,.05,false);br.rotation.z=s*.32;b.add(br);const m=part(gSph,ink,s*.13,2.11,.41,.16,.06,.07,false);m.rotation.z=s*-.25;b.add(m);}
+  b.add(part(gSph,M(0xd99a74),0,2.24,.46,.08,.08,.09,false));b.add(part(gCyl,dark,0,2.63,0,.62,.07,.62));b.add(part(gDome,dark,0,2.64,0,.42,.42,.42));b.add(part(gCyl,M(0xd0394f),0,2.71,0,.43,.09,.43,false));
+  const A=IN.arm=new THREE.Group();A.position.set(.55,1.65,.1);const ar=part(gCyl,coat,0,-.02,.35,.12,.75,.12);ar.rotation.x=Math.PI/2;A.add(ar);A.add(part(gSph,skin,0,0,.76,.14));A.add(part(gCyl,M(0x7a4a2a),0,.22,.78,.05,.4,.05));const gl=part(gRing,M(0xe0a92e),0,.78,.78,.4,.4,.4,false);A.add(gl);A.add(part(gCyl,BM(0xbfeaff,{transparent:true,opacity:.45,depthWrite:false}),0,.78,.78,.38,.02,.38,false));A.children[4].rotation.x=Math.PI/2;b.add(A);
+  const L=new THREE.Group();L.position.set(-.5,1.5,.35);const al=part(gCyl,coat,0,.05,-.05,.12,.6,.12);al.rotation.x=1.1;L.add(al);const cb=part(gBox,M(0xb5793f),.12,.08,.32,.5,.05,.62,false);cb.rotation.x=.5;L.add(cb);const pp=part(gBox,M(0xffffff),.12,.12,.33,.4,.03,.5,false);pp.rotation.x=.5;L.add(pp);b.add(L);IN.b=b;IN.L=L;
+  outline(g,.05);g.scale.setScalar(TUNING.insp.size);g.visible=false;scene.add(g);IN.g=g;
+  IN.beam=new THREE.Group();for(const[w,o]of[[.62,.2],[.4,.2],[.2,.22]]){const f=flatMesh(new THREE.CircleGeometry(1,24,-Math.PI/2-w,w*2),0xfff3b0,o,.09);IN.beam.add(f);}IN.beam.visible=false;scene.add(IN.beam);
+}
+function inNext(ph,d){IN.ph=ph;IN.t=0;IN.d=d||0;}
+function inOut(e,owner){      // this hungry person moved: out! (host)
+  if(e.dead||e.boss||IN.lookOut>=TUNING.insp.maxOut)return;IN.lookOut++;IN.out++;e.exploded=true;if(e.d&&e.d.split)e.d=Object.assign({},e.d,{split:0});killEnemy(e,owner||players.find(p=>!p.downed)||players[0]);
+}
+function inThrow(e){      // the body flies out of the kitchen. true = the inspector has it
+  if(IN.ph!==4||e.boss||!e.g)return false;if(e.hpb){e.g.remove(e.hpb);e.hpb=null;}const a=Math.atan2(e.g.position.x-IN.x,e.g.position.z-IN.z)+rnd(-.4,.4);
+  dying.push({g:e.g,out:1,vx:Math.sin(a)*rnd(9,13),vz:Math.cos(a)*5-9,vy:rnd(15,19),t:0,sc:e.sc,s:Math.random()<.5?-1:1,col:0});dmgNum(e.g.position.x,3.4,e.g.position.z,tr('OUT!'),'#ff4d6d',2);sfx.scream();sfx.slam();burst(e.g.position.x,.4,e.g.position.z,0xfff1c9,10,6,.2,.5);shake=Math.max(shake,.35);return true;
+}
+function inFly(d,dt){const g=d.g;d.vy-=30*dt;g.position.x+=d.vx*dt;g.position.z+=d.vz*dt;g.position.y+=d.vy*dt;g.rotation.x+=dt*11*d.s;g.rotation.z+=dt*7;if(d.t>1.5||g.position.y<-3){scene.remove(g);d.dead=true;}}
+function inStill(e,dt){      // hungry people act normal: they stand, look at the ceiling and whistle; one of them cannot hold it
+  const k=IN.itch.find(q=>q.e===e),w=k?Math.max(0,1-(k.at-IN.t)/.8):0;e.g.position.y=0;e.g.rotation.z=Math.sin(time*(k?34:3)+e.x)*(k?.03+.13*w:.035);e.g.rotation.x=-.12;e.vx=e.vz=0;
+  if(Math.random()<dt*.55)dmgNum(e.x+.5,3.1*Math.max(1,e.sc*.8),e.z,Math.random()<.5?'♪':'♫','#ffffff',1.5);
+  if(k&&!k.said&&IN.t>k.at-.32){k.said=1;sfx.achoo();}
+  if(k&&IN.t>=k.at){IN.itch=IN.itch.filter(q=>q!==k);dmgNum(e.x,4,e.z,tr('ACHOO!'),'#ffd23f',2.6);inOut(e,null);}
+}
+function inHost(dt){
+  const R=TUNING.insp,alive=players.filter(p=>!p.downed&&!p.chef),foes=enemies.filter(e=>!e.dead&&!e.boss&&e.born<=0);
+  if(!IN.ph){
+    if(!inOn()||wstate!=='fight'||boss||RV.ph||GH.ph||fusion||introT>0||!alive.length)return;if(wave!==IN.wv){if(IN.wv===undefined||wave<IN.wv)IN.next=R.first;IN.wv=wave;}IN.next-=dt;if(IN.next>0||foes.length<R.minFoes||qLeft()+foes.length<R.minLeft)return;
+    const cx=alive.reduce((a,p)=>a+p.x,0)/alive.length,cz=alive.reduce((a,p)=>a+p.z,0)/alive.length;IN.x=clamp(cx,-HX+4,HX-4);IN.z=clamp(cz-7.5,-HZ+1.2,HZ-6);IN.n=IN.out=IN.bad=0;IN.who=-1;IN.visits++;inNext(1,R.come);return;
+  }
+  IN.t+=dt;
+  if(IN.ph<5&&IN.ph!==4&&(wstate!=='fight'||boss||RV.ph||fusion||!alive.length||IN.ph===2&&!foes.length&&!qLeft())){inNext(5,1);return;}
+  if(IN.ph===1){if(IN.t>=IN.d)inNext(2,rnd(R.back[0],R.back[1]));}
+  else if(IN.ph===2){      // he strolls along with you, writing
+    const cx=alive.reduce((a,p)=>a+p.x,0)/alive.length,cz=alive.reduce((a,p)=>a+p.z,0)/alive.length,k=Math.min(1,dt*.8);IN.x+=(clamp(cx,-HX+4,HX-4)-IN.x)*k;IN.z+=(clamp(cz-7.5,-HZ+1.2,HZ-6)-IN.z)*k;if(IN.t>=IN.d)inNext(3,R.turn);
+  }else if(IN.ph===3){
+    if(IN.t<IN.d)return;inNext(4,rnd(R.look[0],R.look[1]));IN.lookOut=0;IN.who=-1;for(const p of players)p.inOK=false;
+    IN.itch=foes.filter(e=>!e.held&&!e.thrown).sort(()=>Math.random()-.5).slice(0,R.itch[Math.min(IN.n,2)]).map((e,i)=>({e,at:.75+i*.55+Math.random()*.3}));
+  }else if(IN.ph===4){
+    for(const p of alive){const s=p.inp||{},net=p.dev.type==='net';if(p.inOK||p.rideOn||IN.t<(net?R.netGrace:R.grace))continue;
+      if(Math.hypot(p.imx||0,p.imz||0)>.3||s.fire||s.rollP||s.powerP||s.power||p.rollT>0||p.dashT>0){p.inOK=true;inBust(p);}}
+    if(IN.t>=IN.d){IN.n++;IN.itch=[];if(IN.n>=R.looks||!enemies.some(e=>!e.dead)&&!qLeft())inNext(5,1);else inNext(2,rnd(R.back[0],R.back[1]));}
+  }else if(IN.t>2.2){IN.ph=0;IN.next=rnd(R.every[0],R.every[1]);GH.next=Math.max(GH.next,R.safe);}
+}
+function inBust(p){
+  IN.bad++;IN.who=p.i+10*IN.bad;let first=false;try{first=p.i===0&&!localStorage.getItem('dem-insp');if(first)localStorage.setItem('dem-insp','1');}catch{}p.slowT=Math.max(p.slowT,1.2);
+  if(first)IN.shout=1;else if(p.hp>1){p.inv=0;const k=p.lunch;p.hp-=k?0:1;if(k){p.lunch=false;p.lunchN=0;}waveHit=true;p.inv=1.4;hudBump(p.i);}
+}
+function inStep(dt){
+  if(!netGuest())inHost(dt);else if(IN.ph)IN.t+=dt;
+  if(!IN.ph&&!IN.old)return;if(!IN.g)inBuild();
+  const R=TUNING.insp,ph=IN.ph,box=$('insp'),say=(c,t)=>{box.hidden=false;box.className=c;box.lastElementChild.textContent=tr(t);};
+  if(IN.who!==IN.oldWho){IN.oldWho=IN.who;if(IN.who>=0){const p=players[IN.who%10];if(p){const me=players.length===1;sfx.ref();toast(IN.shout?tr('A warning. Next time it costs a heart!'):me?tr('YOU MOVED!'):tr('%1 MOVED!','P'+(p.i+1)),'#ff4d6d');dmgNum(p.x,4,p.z,me?tr('YOU MOVED!'):tr('%1 MOVED!','P'+(p.i+1)),'#ff4d6d',2.6);IN.shout=0;IN.sawX=p.x;IN.sawZ=p.z;flashScreen('#ff4d6d');shake=Math.max(shake,.7);rumble(p,300,1,1);burst(p.x,1,p.z,0xff4d6d,14,6,.2,.5);}}}
+  if(ph!==IN.old){const was=IN.old;IN.old=ph;
+    if(ph===1){sfx.bell();toast(tr(IN.seen++?'THE INSPECTOR IS BACK! Remember: do not move!':'THE FOOD INSPECTOR! When he looks: DO NOT MOVE!'),'#ffd23f');say('','The inspector is coming');for(const d of doors)if(d.side===0)d.open=.7;}
+    else if(ph===2){say('','He is writing. Fight!');IN.hum=0;}
+    else if(ph===3){sfx.huh();say('warn','He turns around!');dmgNum(IN.x,7.2,IN.z,'?!','#ffd23f',3);}
+    else if(ph===4){sfx.slam();say('look','DO NOT MOVE!');IN.sawX=null;punch=Math.max(punch,.05);IN.tick=0;}
+    else if(ph===5&&was){box.hidden=true;const st=Math.max(1,5-IN.bad*2);if(IN.n>0){sfx.star(2);sfx.star(3);toast(IN.bad?tr('%1 of 5 stars. He saw you move.',LANG==='ar'?st.toLocaleString('ar-EG'):st):tr('5 STARS! Nobody saw you move.'),IN.bad?'#ffd23f':'#7bd88f');dmgNum(IN.x,7,IN.z,'★'.repeat(st)+'☆'.repeat(5-st),'#ffd23f',2.8);if(!IN.bad)dropCoins(IN.x,IN.z+3,R.coins,1);if(IN.out>1)setTimeout(()=>{if(mode==='play')toast(tr('He threw out %1 hungry people!',IN.out),'#7bd88f');},1500);}}
+    $('insee').classList.toggle('on',ph===4);if(!ph){IN.g.visible=IN.beam.visible=false;box.hidden=true;return;}
+  }
+  const g=IN.g,walk=ph===1||ph===2||ph===5,q=ph===1?clamp(IN.t/R.come,0,1):1;g.visible=true;let z=IN.z,y=0;
+  if(ph===1)z=lerp(-HZ-3,IN.z,1-(1-q)*(1-q));if(ph===5){z=IN.z-Math.pow(Math.max(0,IN.t-.7),2)*9;}
+  const face=ph===4?(IN.sawX!=null?Math.atan2(IN.sawX-IN.x,IN.sawZ-IN.z):Math.sin(IN.t*2.6)*.6):ph===3?lerp(Math.PI,0,clamp((IN.t-.25)/(R.turn-.3),0,1)):ph===1?0:Math.PI;IN.yaw+=(face-IN.yaw)*Math.min(1,dt*(ph>=3?18:9));
+  if(walk)y=Math.abs(Math.sin(time*7))*.12;g.position.set(IN.x,y,z);g.rotation.y=IN.yaw;IN.b.rotation.x=ph===4?.16:0;IN.b.rotation.z=walk?Math.sin(time*7)*.05:0;const k=walk?Math.sin(time*7)*.5:0;IN.legs[0].rotation.x=k;IN.legs[1].rotation.x=-k;
+  IN.arm.rotation.x=lerp(IN.arm.rotation.x,ph===4?-.15:.75,Math.min(1,dt*14));IN.arm.rotation.y=lerp(IN.arm.rotation.y,ph===4?-.62:0,Math.min(1,dt*14));IN.L.rotation.z=ph===2?Math.sin(time*22)*.05:0;
+  if(ph===2||ph===1){IN.hum-=dt;if(IN.hum<=0){IN.hum=.27;IN.hi=(IN.hi||0)+1;sfx.hum(IN.hi);if(ph===2&&IN.hi%4===0)dmgNum(IN.x+.8,6.6,IN.z,'♪','#ffffff',1.7);}}
+  IN.beam.visible=ph===4;if(ph===4){IN.beam.position.set(IN.x,0,IN.z);IN.beam.rotation.y=IN.yaw;IN.beam.scale.setScalar(26*Math.min(1,IN.t/.18));}
+  if(ph===4){IN.tick-=dt;if(IN.tick<=0){IN.tick=.42;sfx.clock();}if(netGuest())for(const e of enemies)if(!e.dead&&Math.random()<dt*.5)dmgNum(e.x+.5,3.1,e.z,'♪','#ffffff',1.5);}
+}
 /* ---------- THE GIANT HAND (v2.4): somebody huge wants a snack ----------
    GH.ph: 0 waiting, 1 shadow follows you, 2 falls, 3 closed on the floor, 4 holds a player, 5 flies away with what it has.
    All numbers: TUNING.hand. Online the host decides, guests get GH with every picture and draw the rest themselves. */
@@ -3183,7 +3270,7 @@ function ghFree(ate){      // host: the hand lets the player go
 function ghHost(dt){
   const R=TUNING.hand,alive=players.filter(p=>!p.downed&&!p.chef);
   if(!GH.ph){
-    if(!ghOn()||wstate!=='fight'||boss||RV.ph||fusion||introT>0||!alive.length)return;
+    if(!ghOn()||wstate!=='fight'||boss||RV.ph||IN.ph||fusion||introT>0||!alive.length)return;
     GH.next-=dt;if(GH.next>0||enemies.filter(e=>!e.dead&&e.born<=0).length<R.minFoes||qLeft()+enemies.length<R.minLeft)return;
     const p=alive[Math.random()*alive.length|0];GH.ph=1;GH.t=0;GH.w=p.i;GH.x=clamp(p.x,-HX+2,HX-2);GH.z=clamp(p.z,-HZ+2,HZ-2);GH.v=-1;GH.m=0;GH.took=0;GH.ow=0;GH.n++;return;
   }
@@ -3247,6 +3334,7 @@ function updateEnemies(dt){
     let tgt=null,bd=1e9;
     for(const p of players){if(p.downed)continue;const d=((p.x-e.x)**2+(p.z-e.z)**2)*(p.f.key==='broccoli'&&players.length>1?3:1);if(d<bd){bd=d;tgt=p;}}
     const ud=e.g.userData;
+    if(IN.ph===4&&!e.boss&&!e.held&&!e.thrown&&e.born<=0){inStill(e,dt);continue;}
     if(e.pilot!==undefined){chefBody(e,dt);continue;}
     if(e.held){e.x=e.held.x;e.z=e.held.z;e.g.position.set(e.x,1.5,e.z);e.g.rotation.z=Math.sin(e.t*12)*.4;continue;}
     if(e.thrown){const T=e.thrown;T.t-=dt;e.x+=T.vx*dt;e.z+=T.vz*dt;e.g.position.set(e.x,.6+Math.sin(Math.max(0,T.t)/T.d*Math.PI)*2.5,e.z);e.g.rotation.x+=dt*14;
@@ -3457,7 +3545,7 @@ function updateBullets(dt){
   }
   if(netHost()&&NET.peer)for(const b of pB)if(b.dead&&b.nid&&b.life>.05)netEv('X',[b.nid]);
   pB=pB.filter(b=>!b.dead);
-  for(const b of eB){
+  if(IN.ph!==4)for(const b of eB){
     b.life-=dt;b.x+=b.vx*dt;b.z+=b.vz*dt;b.g.position.x=b.x;b.g.position.z=b.z;if(b.magic)b.g.position.y=1.2+Math.sin(b.life*10)*.15;
     if(b.life<=0||blocked(b.x,b.z)){b.dead=true;scene.remove(b.g);continue;}
     for(const p of players){
@@ -3669,7 +3757,7 @@ function composeGroup(cnt,n){
   return q;
 }
 function clearWorld(){
-  ghReset();clearFx();clearHazards();
+  ghReset();inReset();clearFx();clearHazards();
   for(const e of enemies){scene.remove(e.g);if(e.tele)clearTele(e);}
   for(const d of dying)scene.remove(d.g);
   for(const b of pB)scene.remove(b.m);for(const b of eB)scene.remove(b.g);
@@ -5756,7 +5844,7 @@ function playStep(dt){
   if(reqPause){setPause(true);return;}
   updateTwist(dt);if(tut)tutorialStep();
   comboT-=dt;if(comboT<=0)combo=0;
-  updateMix(dt);updateMixFx(dt);updateDoors(dt);rvStep(dt);updateEnemies(dt);ghStep(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);updateHazards(dt);waveStep(dt);updateHud();
+  updateMix(dt);updateMixFx(dt);updateDoors(dt);rvStep(dt);updateEnemies(dt);ghStep(dt);inStep(dt);updateBullets(dt);updatePickups(dt);updateCoins(dt,wstate==='inter');updateZonesEggs(dt);if(IN.ph!==4){updateHazards(dt);waveStep(dt);}updateHud();
   xDraw();if(mode==='play'&&players.length&&!players.some(p=>!p.downed||p.autoRev>0))endGame();
 }
 function pauseStep(){
@@ -6019,6 +6107,7 @@ function netPoll(dev){
 function botOn(dev){if(dev.type==='bot')return true;if(dev.type!=='net')return false;const s=slots[dev.idx],g=s&&NET.G.get(s.gid);return !g||!g.on||(NET.inT[dev.idx]>0&&performance.now()-NET.inT[dev.idx]>4000);}
 function botPoll(dev){
   const s=netEmpty(),p=players.find(q=>q.dev===dev);if(!p||p.downed||mode!=='play')return s;
+  if(IN.ph===4||IN.ph===3&&IN.t>.25)return s;      /* the inspector looks: bots stand still too */
   const e=nearestEnemy(p.x,p.z,60),hurtM=players.find(q=>q!==p&&q.downed&&!q.chef),m=players.filter(q=>q!==p&&!q.downed).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
   let tx=0,tz=0;const go=(x,z,k)=>{const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)||1;tx+=dx/d*k;tz+=dz/d*k;};
   if(GH.ph===4&&players[GH.v]===p){s.mx=Math.sin(time*9);return s;}if(GH.ph===4){go(GH.x,GH.z,1);if(Math.hypot(GH.x-p.x,GH.z-p.z)<2.5)tx=tz=0;s.mx=tx;s.mz=tz;s.fire=!!e;return s;}if((GH.ph===1||GH.ph===2)&&Math.hypot(GH.x-p.x,GH.z-p.z)<TUNING.hand.r+1.2)go(GH.x+.01,GH.z,-4);      /* out of the shadow; tickle the hand for a friend */
@@ -6074,7 +6163,7 @@ function netSnapshot(){
     FP:fusion?[players.indexOf(fusion.a),players.indexOf(fusion.b)]:0,
     F:fusion?[fusion.kind==='mega'?1:0,fusion.style==='spin'?1:0,r1(fusion.x),r1(fusion.z),r2(fusion.yaw),fusion.arms?r2(fusion.arms[0].ang):0,fusion.arms?r2(fusion.arms[1].ang):0,fusion.col||0,r1(fusion.t),fusion.inner?r2(fusion.inner.rotation.x):0,r2(fusion.g.rotation.y)]:0,
     ev:NET.evq};
-  s.rv=[RV.ph,r2(RV.t),r2(RV.m),RV.ate];if(GH.ph)s.gh=[GH.ph,r2(GH.t),r2(GH.x),r2(GH.z),GH.v,r2(GH.m),GH.took,GH.ow];
+  s.rv=[RV.ph,r2(RV.t),r2(RV.m),RV.ate];if(IN.ph)s.ins=[IN.ph,r2(IN.t),r2(IN.d),r2(IN.x),r2(IN.z),IN.n,IN.out,IN.bad,IN.who];if(GH.ph)s.gh=[GH.ph,r2(GH.t),r2(GH.x),r2(GH.z),GH.v,r2(GH.m),GH.took,GH.ow];
   if(XS)s.X=XS;
   if(mode==='shop')s.S=[Math.ceil(shopT),players.map(p=>[p.shop.cur,p.shop.ready?1:0,p.shop.gift?1:0,p.up,p.special?[p.special.k,p.special.bought?1:0]:0,p.stkBuys||0,p.shop.items])];
   NET.evq=[];NET.sk=0;NET.pu=0;
@@ -6115,6 +6204,7 @@ function netApplySnap(s){
   wave=s.w;wstate=s.ws?'fight':'inter';NET.left=s.l;combo=s.cb;mixReady=!!s.mr;
   if(s.sk)shake=Math.max(shake,s.sk);if(s.pu)punch=Math.max(punch,s.pu);
   if(s.rv){RV.ph=s.rv[0];RV.t=s.rv[1];RV.m=s.rv[2];RV.ate=s.rv[3];}
+  if(s.ins){const a=s.ins;if(IN.ph!==a[0]||Math.abs(IN.t-a[1])>.15)IN.t=a[1];IN.ph=a[0];IN.d=a[2];IN.x=a[3];IN.z=a[4];IN.n=a[5];IN.out=a[6];IN.bad=a[7];IN.who=a[8];}else IN.ph=0;
   if(s.gh){const a=s.gh;if(GH.ph!==a[0]||Math.abs(GH.t-a[1])>.15)GH.t=a[1];GH.ph=a[0];GH.x=a[2];GH.z=a[3];GH.v=a[4];GH.m=a[5];GH.took=a[6];GH.ow=a[7];}else GH.ph=0;
   // players
   s.P.forEach((a,i)=>{const p=players[i];if(!p)return;
@@ -6302,7 +6392,7 @@ function guestStep(dt){
     else{updatePlayer(P,dt,XS&&XM[gameType]&&XM[gameType].input?XM[gameType].input(P,L[k]):L[k]);const ex=P.nx-P.x,ez=P.nz-P.z;if(Math.hypot(ex,ez)>(XS?3.2:6)){P.x=P.nx;P.z=P.nz;}}
   });
   for(const p of players)if(!here(p))netAnimPlayer(p,dt);
-  netAnimEnemies(dt);netAnimWorld(dt);ghStep(dt);updateBullets(dt);updateCoins(dt,false);updateHud();xDraw();
+  netAnimEnemies(dt);netAnimWorld(dt);ghStep(dt);inStep(dt);updateBullets(dt);updateCoins(dt,false);updateHud();xDraw();
   if(performance.now()-NET.lastSnap>3000&&!NET.warned){NET.warned=true;toast(tr('Waiting for the host...'),'#ff4d6d');}else if(performance.now()-NET.lastSnap<1000)NET.warned=false;
 }
 function guestShopStep(dt){
@@ -6430,10 +6520,10 @@ $('rvTry').onclick=()=>closeReveal(true);$('rvLater').onclick=()=>closeReveal(fa
 $('eintro').addEventListener('click',()=>{if(eIntro&&eIntro.grace<=0)closeEnemyIntro();});
 fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
-if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={RV,GH,TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
+if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={RV,GH,IN,TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
   killAll(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);spawnQ=[];},
   killAlive(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);},get qLeft(){return qLeft();},reveal(fi){showReveal(fi);},chal(i){curChal=i;gameType='challenge';},get chalT(){return chalT;},set chalT(v){chalT=v;},get rvOpen(){return !!(rv&&rv.open);},
-  setWave(n){wave=n-1;startWave(n);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},drop(t,x,z){dropPickup(x,z,t);},haz(){HAZ.t=0;for(const o of HAZ.objs)if(o.st==='idle')o.t=0;return {st:stageIdx,objs:HAZ.objs.length,fx:hzFx.length,laser:!!HAZ.laser,on:hzOn()};},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
+  setWave(n){wave=n-1;startWave(n);},hit(e,d){damageEnemy(e,d,players[0],0,0,false);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},drop(t,x,z){dropPickup(x,z,t);},haz(){HAZ.t=0;for(const o of HAZ.objs)if(o.st==='idle')o.t=0;return {st:stageIdx,objs:HAZ.objs.length,fx:hzFx.length,laser:!!HAZ.laser,on:hzOn()};},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
 })();
 window.__demReady=true;playCount('eatme-ready');
 </script>

@@ -66,3 +66,11 @@ Every new string through `tr()` with Arabic entry. Single HTML file stays. Commi
 - Found: the shop said "press Ready" while the Ready button was hidden (under the tip on an upright phone, below the edge on a sideways phone). Now Ready is always in sight, the tip sits above the cards, and one player gets the full width.
 - Top buttons, hearts and the badge message no longer wrap; the tutorial card leaves after 2 s; the loading screen has something to read.
 - Check: `node tools/np-dem.js 9396 en upright 45` in the studio folder plays it like a beginner and takes a picture every 2 s.
+
+## v2.5 (27 Dec 2026): the food inspector, DO NOT MOVE!
+- He walks in (endless from wave 3, story from wave 4), writes with his back to the room (fight!), turns round, and LOOKS three times. While he looks everything stands still: music off, a clock, a light over the floor, hungry people whistle and act normal.
+- Who moves is out. A player loses a heart (the very first time only a warning, never the last heart). A hungry person who sneezes or is hit by a shot that is still flying is thrown out of the kitchen. So: shoot just before he turns. Up to 7 per look.
+- Nobody moved: 5 stars and coins. Numbers: `TUNING.insp`. Code: `IN`, `inHost` (host decides), `inStep` (draws, also for online guests).
+- Never together with the hand, Revenge time, a boss or a robot. Bots stand still too.
+- Tests: `node tools/test-insp.js <folder> [phone|tall|ar] [players]`; two phones online: `node ../../studio/tools/test-dem-insp-online.js`.
+- Long words over heads are no longer cut off. The healer wears a heart instead of a cross.
