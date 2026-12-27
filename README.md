@@ -2,12 +2,23 @@
 
 3D co-op food brawler for 1 to 4 players (made by Ibrahim Bugha) with accounts and a saved economy.
 
-- Play: https://dont-eat-me.onrender.com (server version) or https://ibrahimbugha.github.io/eat-me/
+- Play: https://donteatme.onrender.com (files only, never sleeps) or https://ibrahimbugha.github.io/eat-me/
 - `server.js`: Node + Postgres API (accounts, bank, unlocks, upgrades, daily reward, leaderboard)
 - `public/index.html`: the game. `index.html` in the root is a copy for GitHub Pages: after editing the game, run `cp public/index.html index.html`.
 - `TUNING_LOG.md`: every balance change and why. `PLAN.md`: the full plan.
 - Online: one device hosts, up to 3 more join with a 4-letter code or an invite link. Any device can hold several players. Devices talk directly (WebRTC) when they can, through the server when they cannot.
 - At home with no internet: double-click `PLAY AT HOME.bat` on a Windows computer with Node, then Online > Host, and scan the QR code with the other devices (same Wi-Fi, hotspot or USB tethering).
+
+## Surprises in a normal game
+Something big can walk in from wave 2 or 3 on. All numbers are in `TUNING`, every surprise has its own test in `tools/`.
+- **The giant hand** (v2.4): out of the shadow, or it takes you. Friends tickle it. `test-hand.js`
+- **Revenge time** (v2.3): a full bar makes every food a giant for some seconds. `test-revenge.js`
+- **The food inspector** (v2.5): when he looks, do not move. `test-insp.js`
+- **The lost egg** (v2.6): keep it warm, a giant chicken comes out. `test-egg.js`
+- **The giant cat** (v2.7): she pushes everything off the floor. Pet her paw and she works for you. `test-cat.js`
+- **Lights out** (v2.8): only their eyes are left. Stand still and they lose you, walk and they hear you. Find the green switch. `test-dark.js`
+
+New version online: `sh tools/release.sh v2.7 "What is new"` (tests, saves, pushes, looks at the live page).
 
 ## Party Games (v2.1)
 - **Play as the Chef**: one player is the giant Chef and hunts the others. Everyone gets a turn.

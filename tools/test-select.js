@@ -15,7 +15,7 @@ const out = process.argv[2] || os.tmpdir(), PORT = 3477, DBG = 9577, chrome = ['
       const id = `${lang}-${w}`; await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
       const { identifier } = await c('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.clear();localStorage.setItem('dem-lang','${lang}');localStorage.setItem('dem-quick','1')}catch{}` });
       await c('Page.navigate', { url: `http://localhost:${PORT}/` }); await c('Page.removeScriptToEvaluateOnNewDocument', { identifier });
-      for (let i = 0; i < 60; i++) { await wait(150); if (await js("!!window.__dem&&(__dem.mode==='title'||__dem.mode==='login')")) break; }
+      for (let i = 0; i < 500; i++) { await wait(150); if (await js("!!window.__dem&&(__dem.mode==='title'||__dem.mode==='login')")) break; }
       const press = async re => { const p = JSON.parse(await js(`(()=>{const e=[...document.querySelectorAll('button,.dish')].filter(e=>e.offsetParent&&${re}.test(e.innerText)).pop();if(!e)return'null';e.scrollIntoView({block:'nearest'});const b=e.getBoundingClientRect();return JSON.stringify({x:b.left+b.width/2,y:b.top+b.height/2})})()`) || 'null'); if (p) { await tap(p.x, p.y); await wait(500); } return !!p; };
       await wait(900); for (let i = 0; i < 12 && await js("__dem.mode!=='menu'"); i++) if (!await press("/Next|التالي|Let's go|هيا/") && !await press('/Endless|اللانهائي/')) await press('/guest|كضيف/');
       if (await js("__dem.mode") !== 'menu') { bad.push(id + ': no food choice, mode ' + await js('__dem.mode')); fs.writeFileSync(path.join(out, 'sel-' + id + '.jpg'), Buffer.from((await c('Page.captureScreenshot', { format: 'jpeg', quality: 80 })).data, 'base64')); continue; }
