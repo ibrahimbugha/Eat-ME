@@ -3552,7 +3552,8 @@ function spHide(){SP.rope.visible=SP.rope2.visible=SP.g.visible=SP.ball.visible=
 const spEnds=()=>{const L=SP.ids.map(i=>players[i]).filter(Boolean);return SP.meat?[SP.mb,...L]:L;},spSize=()=>TUNING.spag.size+Math.min(TUNING.spag.most,SP.got)*TUNING.spag.grow;
 function spBuild(){
   const N=TUNING.spag.segs*3,geo=new THREE.CylinderGeometry(1,1,1,8,1,true),mk=m=>{const r=new THREE.InstancedMesh(geo,m,N);r.frustumCulled=false;r.visible=false;scene.add(r);return r;};
-  SP.rope=mk(M(0xffd978).clone());SP.rope.castShadow=true;SP.rope2=mk(OUTM);
+  SP.rope=mk(M(0xffd978).clone());SP.rope.castShadow=true;SP.rope2=mk(OUTM);SP.rope3=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),SP.rope.material,N);SP.rope3.frustumCulled=false;scene.add(SP.rope3);      // round joints: no dark gaps where it bends
+ 
   const g=SP.g=new THREE.Group(),b=SP.bum=new THREE.Group(),br=M(0x8a4b2a),d2=M(0x6d3719);b.add(part(gSph,br,0,0,0,1));for(let i=0;i<9;i++){const a=i*2.4,y=1-2*(i+.5)/9,r=Math.sqrt(1-y*y);b.add(part(gSph,i%2?d2:br,Math.cos(a)*r*.86,y*.86,Math.sin(a)*r*.86,.3,.3,.3,false));}outline(b,.09);g.add(b);
   const f=SP.face=new THREE.Group();for(const s of[-1,1]){f.add(part(gSph,M(0xffffff),s*.36,.2,.84,.27,.32,.2,false));f.add(part(gSph,M(0x1b1226),s*.36,.18,1.01,.13,.17,.08,false));}f.add(part(gSph,M(0xe5483b),0,.86,0,.72,.3,.72,false));g.add(f);g.visible=false;scene.add(g);
   const B=SP.ball=new THREE.Group(),R=SP.roll=new THREE.Group(),C=SP.core=new THREE.Group();C.add(part(gSph,M(0xe9b13c),0,0,0,.93));for(let i=0;i<15;i++){const t=new THREE.Mesh(SP.tg||(SP.tg=new THREE.TorusGeometry(.95,.085,6,26)),M([0xffd978,0xffe7a6,0xf6c556][i%3]));t.rotation.set(i*1.7,i*2.3,i*.9);C.add(t);}
@@ -3611,14 +3612,14 @@ function spPull(dt){      // nobody gets further away than the spaghetti is long
 }
 function spRope(){      // draw: loose = it lies on the floor in waves, tight = a straight line that shakes
   const R=TUNING.spag,P=spEnds(),N=R.segs,ph=SP.ph,m=SP.m4||(SP.m4=new THREE.Matrix4()),q=SP.q||(SP.q=new THREE.Quaternion()),up=SP.up||(SP.up=new THREE.Vector3(0,1,0)),d=new THREE.Vector3(),c=new THREE.Vector3(),s=new THREE.Vector3(),wind=ph===3?clamp(SP.t/R.wind,0,1):0;let n=0,hot=0;
-  const show=ph===1||ph===2||ph===3&&wind<1||ph===4&&!SP.win&&SP.t<.6;SP.rope.visible=show;SP.rope2.visible=show&&save.gfx!=='low';if(!show)return;
+  const show=ph===1||ph===2||ph===3&&wind<1||ph===4&&!SP.win&&SP.t<.6;SP.rope.visible=SP.rope3.visible=show;SP.rope2.visible=show&&save.gfx!=='low';if(!show)return;
   const th=ph===4?Math.max(.01,1-SP.t/.6):1,fall=ph===1?Math.pow(1-clamp(SP.t/R.drop/.8,0,1),1.6)*15:0;
   for(let k=0;k<Math.min(3,P.length-1);k++){let a=P[k],b=P[k+1];if(wind)a={x:lerp(a.x,SP.b.x,wind),z:lerp(a.z,SP.b.z,wind),meat:a.meat},b={x:lerp(b.x,SP.b.x,wind),z:lerp(b.z,SP.b.z,wind)};
     const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||.01,T=ph===4||ph===1?0:clamp((L-R.tight*.72)/(R.tight*.28),0,1),nx=-dz/L,nz=dx/L,A=(1-T)*Math.min(1.7,1.1+(R.tight-L)*.12);if(T>=1)hot=1;let px,py,pz;
     for(let j=0;j<=N;j++){const u=j/N,e=Math.pow(Math.abs(2*u-1),4),w=Math.sin(u*Math.PI),off=A*w*Math.sin(u*10+k*2+time*1.2)+(T>=1?Math.sin(time*46+u*6)*.05*w:0),x=a.x+dx*u+nx*off,z=a.z+dz*u+nz*off,y=Math.max(.16,lerp(.95*e,.95-.14*w,T)*th)+fall*(1+.5*w);
-      if(j){d.set(x-px,y-py,z-pz);const l=d.length()||.001;c.set((x+px)/2,(y+py)/2,(z+pz)/2);q.setFromUnitVectors(up,d.multiplyScalar(1/l));const r=R.thick*th;m.compose(c,q,s.set(r,l*1.12,r));SP.rope.setMatrixAt(n,m);m.compose(c,q,s.set(r+.075,l*1.12,r+.075));SP.rope2.setMatrixAt(n,m);n++;}
+      if(j){d.set(x-px,y-py,z-pz);const l=d.length()||.001;c.set((x+px)/2,(y+py)/2,(z+pz)/2);q.setFromUnitVectors(up,d.multiplyScalar(1/l));const r=R.thick*th;m.compose(c,q,s.set(r,l*1.12,r));SP.rope.setMatrixAt(n,m);m.compose(c,q,s.set(r+.075,l*1.02,r+.075));SP.rope2.setMatrixAt(n,m);c.set(x,y,z);m.compose(c,q,s.set(r,r,r));SP.rope3.setMatrixAt(n,m);n++;}
       px=x;py=y;pz=z;}}
-  SP.rope.material.color.setHex(hot?0xffc21f:0xffe08a);SP.rope.count=SP.rope2.count=n;SP.rope.instanceMatrix.needsUpdate=SP.rope2.instanceMatrix.needsUpdate=true;
+  SP.rope.material.color.setHex(hot?0xffc21f:0xffe08a);SP.rope.count=SP.rope2.count=SP.rope3.count=n;SP.rope3.instanceMatrix.needsUpdate=true;SP.rope.instanceMatrix.needsUpdate=SP.rope2.instanceMatrix.needsUpdate=true;
 }
 function spStep(dt){
   const guest=netGuest(),R=TUNING.spag;for(const e of enemies)if(e.tripW>0)e.tripW-=dt;else if(e.trip<0){e.tripW=-e.trip;e.trip=0;}
