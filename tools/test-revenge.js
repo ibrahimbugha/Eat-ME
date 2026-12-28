@@ -1,7 +1,7 @@
 // Revenge time (v2.3) in a real browser: fills the bar, looks at every phase, then bots play whole waves. About 40 s.
 // node tools/test-revenge.js <folder for pictures> [phone|tall|ar] [players 1-4]
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os'), wait = ms => new Promise(r => setTimeout(r, ms));
-const out = process.argv[2], how = process.argv[3] || '', N = +process.argv[4] || 1, PORT = 3390 + N + how.length * 5, DBG = PORT + 6100;
+const out = process.argv[2], how = process.argv[3] || '', N = +process.argv[4] || 1, PORT = 3700 + N + how.length * 5, DBG = PORT + 6100;
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find(f => fs.existsSync(f));
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dem-rv-')), errs = [], bad = [], srv = spawn(process.execPath, ['server.js'], { cwd: path.join(__dirname, '..'), env: { ...process.env, PORT, DATABASE_URL: '', NEON_URL: '' }, stdio: 'ignore' });
