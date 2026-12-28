@@ -4643,6 +4643,7 @@ function updateCamera(dt){
   camGoal.set(tx,0,tz);camTarget.lerp(camGoal,Math.min(1,dt*(dm<1?6:3)));
   const d=camDist*(1-punch)*camZoom;
   camera.position.set(camTarget.x,Math.sin(TILT)*d,camTarget.z+Math.cos(TILT)*d);
+  if(scene.fog){const F=scene.fog;if(F.n0===undefined){F.n0=F.near;F.f0=F.far;}const far=Math.max(0,Math.hypot(camera.position.y,camera.position.z-camTarget.z)-F.n0*.72);F.near=F.n0+far*1.35;F.far=F.f0+far*1.35;}      // a far camera (upright phone) must not stand in the fog
   camera.lookAt(camTarget.x*(tall?1:1.1),0,camTarget.z*(tall?1:1.1));
   if(shake>0){const sk=save.shake?1:0;camera.position.x+=rnd(-1,1)*shake*.5*sk;camera.position.y+=rnd(-1,1)*shake*.5*sk;shake=Math.max(0,shake-dt*2.4);}
 }
