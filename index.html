@@ -824,7 +824,7 @@ scene.add(sun);
 let LANG='en';
 try{LANG=localStorage.getItem('dem-lang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en');}catch(e){}
 const AR={
-'A CORN IN A HOT PAN! Shoot it!':'ذرة في مقلاة ساخنة! أطلقوا عليها!','POPCORN TIME AGAIN!':'عاد وقت الفشار!','POPCORN FOR EVERYBODY! They forget you.':'فشار للجميع! لقد نسوك.','%1 people are full. They go home.':'%1 شبعوا وعادوا إلى بيوتهم.','One sad little pop. Shoot faster next time!':'فرقعة صغيرة حزينة. أسرع في المرة القادمة!','They eat! %1 are full':'إنهم يأكلون! شبع %1','They only want popcorn now!':'لا يريدون الآن إلا الفشار!','Almost! Keep shooting!':'اقتربت! واصل الإطلاق!','Shoot the corn! Or stand next to it.':'أطلق على الذرة! أو قف بجانبها.','POP!':'فرقع!','YUM!':'لذيذ!','MORE!':'أكثر!','MMMH!':'ممم!','BURP!':'تكريع!','ONE SPAGHETTI FOR TWO! Trip the hungry people!':'سباغيتي واحدة لاثنين! أوقعوا الجائعين!','ONE SPAGHETTI FOR EVERYBODY! Trip the hungry people!':'سباغيتي واحدة للجميع! أوقعوا الجائعين!','A MEATBALL ON A SPAGHETTI! Run around it!':'كرة لحم على خيط سباغيتي! اركض حولها!','SPAGHETTI TIME AGAIN!':'عاد وقت السباغيتي!','TIGHT! Trip them all!':'مشدودة! أوقعوهم جميعًا!','Run apart! Pull the spaghetti tight.':'ابتعدوا عن بعضكم! شدّوا السباغيتي.','Run around the meatball! Pull it tight.':'اركض حول كرة اللحم! شدّ السباغيتي.','THE SPAGHETTI BALL! It rolls them all up!':'كرة السباغيتي! إنها تلفّهم جميعًا!','It rolls and grows! %1':'تتدحرج وتكبر! %1','%1 hungry people in one spaghetti ball!':'%1 من الجائعين في كرة سباغيتي واحدة!','The spaghetti fell down. Pull it tight next time!':'سقطت السباغيتي. شدّوها في المرة القادمة!','OOPS!':'أوبس!','TRIP!':'تعثّر!','MY NOSE!':'أنفي!','Two foods, one spaghetti. Run apart and pull it tight.':'طعامان وسباغيتي واحدة. ابتعدا وشدّاها.',
+'You are the Chef! Catch the foods with your left thumb.':'أنت الطباخ! طارد الأطعمة بإبهامك الأيسر.','Swing the pan with your right thumb!':'لوّح بالمقلاة بإبهامك الأيمن!','Press 🌀 to charge at them!':'اضغط 🌀 لتندفع نحوهم!','Press ⚡ to stomp the floor!':'اضغط ⚡ لتضرب الأرض بقدمك!','You are the Chef! Catch the foods with W A S D.':'أنت الطباخ! طارد الأطعمة بالمفاتيح W A S D.','Swing the pan: aim with the mouse, or hold C!':'لوّح بالمقلاة: صوّب بالفأرة أو اضغط C باستمرار!','Press Space to charge at them!':'اضغط المسافة لتندفع نحوهم!','Press E to stomp the floor!':'اضغط E لتضرب الأرض بقدمك!','You are the Chef! Catch the foods with the arrow keys.':'أنت الطباخ! طارد الأطعمة بأسهم لوحة المفاتيح.','Swing the pan: hold the comma key!':'لوّح بالمقلاة: اضغط مفتاح الفاصلة باستمرار!','Press the period key to charge at them!':'اضغط مفتاح النقطة لتندفع نحوهم!','Press the slash key to stomp the floor!':'اضغط مفتاح الشرطة المائلة لتضرب الأرض بقدمك!','You are the Chef! Catch the foods with the left stick.':'أنت الطباخ! طارد الأطعمة بالعصا اليسرى.','Swing the pan with the right stick!':'لوّح بالمقلاة بالعصا اليمنى!','Press A to charge at them!':'اضغط A لتندفع نحوهم!','Press B or X to stomp the floor!':'اضغط B أو X لتضرب الأرض بقدمك!','A CORN IN A HOT PAN! Shoot it!':'ذرة في مقلاة ساخنة! أطلقوا عليها!','POPCORN TIME AGAIN!':'عاد وقت الفشار!','POPCORN FOR EVERYBODY! They forget you.':'فشار للجميع! لقد نسوك.','%1 people are full. They go home.':'%1 شبعوا وعادوا إلى بيوتهم.','One sad little pop. Shoot faster next time!':'فرقعة صغيرة حزينة. أسرع في المرة القادمة!','They eat! %1 are full':'إنهم يأكلون! شبع %1','They only want popcorn now!':'لا يريدون الآن إلا الفشار!','Almost! Keep shooting!':'اقتربت! واصل الإطلاق!','Shoot the corn! Or stand next to it.':'أطلق على الذرة! أو قف بجانبها.','POP!':'فرقع!','YUM!':'لذيذ!','MORE!':'أكثر!','MMMH!':'ممم!','BURP!':'تكريع!','ONE SPAGHETTI FOR TWO! Trip the hungry people!':'سباغيتي واحدة لاثنين! أوقعوا الجائعين!','ONE SPAGHETTI FOR EVERYBODY! Trip the hungry people!':'سباغيتي واحدة للجميع! أوقعوا الجائعين!','A MEATBALL ON A SPAGHETTI! Run around it!':'كرة لحم على خيط سباغيتي! اركض حولها!','SPAGHETTI TIME AGAIN!':'عاد وقت السباغيتي!','TIGHT! Trip them all!':'مشدودة! أوقعوهم جميعًا!','Run apart! Pull the spaghetti tight.':'ابتعدوا عن بعضكم! شدّوا السباغيتي.','Run around the meatball! Pull it tight.':'اركض حول كرة اللحم! شدّ السباغيتي.','THE SPAGHETTI BALL! It rolls them all up!':'كرة السباغيتي! إنها تلفّهم جميعًا!','It rolls and grows! %1':'تتدحرج وتكبر! %1','%1 hungry people in one spaghetti ball!':'%1 من الجائعين في كرة سباغيتي واحدة!','The spaghetti fell down. Pull it tight next time!':'سقطت السباغيتي. شدّوها في المرة القادمة!','OOPS!':'أوبس!','TRIP!':'تعثّر!','MY NOSE!':'أنفي!','Two foods, one spaghetti. Run apart and pull it tight.':'طعامان وسباغيتي واحدة. ابتعدا وشدّاها.',
 'WHO TURNED OFF THE LIGHTS?':'من أطفأ الأنوار؟','LIGHTS OUT AGAIN!':'انطفأت الأنوار مرة أخرى!','Stand still: they cannot see you.':'قف مكانك: لا يستطيعون رؤيتك.','They hear your steps! Find the green light.':'يسمعون خطواتك! ابحث عن الضوء الأخضر.','Turning the light on...':'جارٍ إشعال الضوء...','LIGHT! Look at their faces!':'نور! انظر إلى وجوههم!','The light is back.':'عاد النور.','%1 of them never saw it coming!':'%1 منهم لم يتوقعوا ذلك أبدًا!','A GIANT CAT! She pushes everything off the floor!':'قطة عملاقة! إنها تدفع كل شيء خارج المكان!','THE GIANT CAT IS BACK! Pet her paw!':'عادت القطة العملاقة! داعب كفّها!','PURRRR... The giant cat is your friend!':'خرررر... القطة العملاقة صديقتك!','Good cat!':'قطة رائعة!','She pushed %1 hungry people off the floor. Good cat!':'دفعت %1 من الجائعين إلى الخارج. قطة رائعة!','You can pet her next time.':'يمكنك مداعبتها في المرة القادمة.','OFF YOU GO!':'إلى الخارج!','PURRRR... She helps you!':'خرررر... إنها تساعدك!','She likes it! Do not stop!':'أعجبها ذلك! لا تتوقف!','Stand next to the paw: PET IT!':'قف بجانب الكفّ وداعبها!','Bye bye, hungry people!':'مع السلامة أيها الجائعون!','She looks at you... and pushes.':'تنظر إليك... وتدفع.','A LOST EGG! Stay close and keep it warm!':'بيضة ضائعة! ابقَ قريبًا ودفّئها!','ANOTHER LOST EGG! Keep it warm!':'بيضة ضائعة أخرى! دفّئها!','HE STOLE THE EGG! Get him!':'سرق البيضة! الحقه!','You saved the egg!':'أنقذتَ البيضة!','GET THE EGG BACK!':'استعد البيضة!','Too cold! Go to the egg':'باردة جدًا! اذهب إلى البيضة','Stay close, keep it warm':'ابقَ قريبًا، دفّئها','Something moves inside...':'شيء يتحرك في الداخل...','Almost there!':'أوشكت!','What is THAT?':'ما هذا؟!','THAT IS A BIG CHICKEN!':'يا لها من دجاجة كبيرة!','RUN, HUNGRY PEOPLE! %1':'اهربوا أيها الجائعون! %1','Bock bock! Thank you!':'قاق قاق! شكرًا!','They took the egg home. Next time stay closer!':'أخذوا البيضة إلى بيتهم. في المرة القادمة ابقَ أقرب!','Mama?':'ماما؟','MAMAAA!':'مامااا!','BOCK!':'قاق!','Brrr':'بررر',
 'WHO IS HUNGRY NOW?':'من الجائع الآن؟','THE FOOD INSPECTOR! When he looks: DO NOT MOVE!':'مفتش الطعام! عندما ينظر: لا تتحرك!','THE INSPECTOR IS BACK! Remember: do not move!':'عاد المفتش! تذكّر: لا تتحرك!','The inspector is coming':'المفتش قادم','He is writing. Fight!':'إنه يكتب. قاتل!','He turns around!':'إنه يلتفت!','DO NOT MOVE!':'لا تتحرك!','%1 MOVED!':'%1 تحرّك!','YOU MOVED!':'لقد تحركت!','A warning. Next time it costs a heart!':'هذا تحذير. المرة القادمة تكلّفك قلبًا!','ACHOO!':'هاتشو!','OUT!':'إلى الخارج!','5 STARS! Nobody saw you move.':'٥ نجوم! لم يرك أحد تتحرك.','%1 of 5 stars. He saw you move.':'%1 من ٥ نجوم. لقد رآك تتحرك.','He threw out %1 hungry people!':'طرد %1 من الجائعين!','They are food now. Eat them!':'صاروا هم الطعام. كُلوهم!','BUUURP!':'بُووورب!','A GIANT HAND WANTS A SNACK! Out of the shadow!':'يد عملاقة تريد وجبة! اخرج من الظل!','THE HAND IS HUNGRY AGAIN!':'اليد جاعت من جديد!','IT GOT P%1!':'أمسكت اللاعب %1!','IT GOT YOU!':'أمسكت بك!','Wiggle! Left, right, left, right!':'تحرّك! يمين يسار يمين يسار!','Run under the hand and tickle it!':'اركض تحت اليد ودغدغها!','HA HA HA!':'هاهاها!','HA!':'ها!','That tickles! It let go.':'هذا يدغدغ! تركتك اليد.','YUCK! It spits you out.':'يع! رمتك اليد.','It took %1 hungry people instead!':'أخذت %1 من الجائعين بدلاً منك!','It got nothing. Bye bye, hand!':'لم تمسك شيئاً. وداعاً أيتها اليد!','You ate %1 people':'أكلتم %1 من الناس','AAAH!':'آآآه!','NOM!':'هَم!','REVENGE':'الانتقام','REVENGE IS READY':'الانتقام جاهز','EAT THEM! %1':'كُلوهم! %1',
 'Log in to save your coins, foods and levels on any device.':'سجّل الدخول لحفظ عملاتك وأطعمتك ومستوياتك على أي جهاز.',
@@ -4941,8 +4941,8 @@ function tutText(i){
   return TUT_DEV[k]&&TUT_DEV[k][i]||TUT_TIPS[i];
 }
 function tutHold(){return gameType==='story'&&curCh===0&&wave===1&&tutStep<1;}
-function setTutTip(i){
-  $('touch').dataset.tut=i;const t=$('tutTip'),s=i<0?'':'💡 '+tr(tutText(i));
+function setTutTip(i,own){
+  $('touch').dataset.tut=i;const t=$('tutTip'),s=i<0?'':'💡 '+tr(own||tutText(i));
   if(t.textContent!==s){t.textContent=s;t.hidden=!s;t.style.animation='none';void t.offsetWidth;t.style.animation='';}
 }
 function tutorialStep(){
@@ -4954,6 +4954,30 @@ function tutorialStep(){
   else if(tutStep===4)ok=wave>=2;
   if(ok&&tutStep<5){tutStep++;sfx.ok();if(tutStep===3)for(const p of P){p.stk=Math.max(1,p.stk);p.usedPow=false;}if(tutStep===2)for(const p of P)p.rolled=false;}
   setTutTip(tutStep);
+}
+/* somebody who never saw the tutorial and starts another mode: the same two pictures, where to move and where to shoot, once per device (shooting: at most 14 s) */
+const CHEF_TIPS={
+  touch:['You are the Chef! Catch the foods with your left thumb.','Swing the pan with your right thumb!','Press 🌀 to charge at them!','Press ⚡ to stomp the floor!'],
+  kb1:['You are the Chef! Catch the foods with W A S D.','Swing the pan: aim with the mouse, or hold C!','Press Space to charge at them!','Press E to stomp the floor!'],
+  kb2:['You are the Chef! Catch the foods with the arrow keys.','Swing the pan: hold the comma key!','Press the period key to charge at them!','Press the slash key to stomp the floor!'],
+  pad:['You are the Chef! Catch the foods with the left stick.','Swing the pan with the right stick!','Press A to charge at them!','Press B or X to stomp the floor!']
+};
+const chefC={st:-1,t:0,x:0,z:0,go:0};
+function chefCoach(p){      // the first time somebody is the Chef: walk, swing, charge, stomp. Each goes away when it was done (or after 9 s)
+  const C=chefC;if(C.st===-1){let seen=true;try{seen=!!localStorage.getItem('dem-chef');}catch(e){}C.st=seen?4:0;}
+  if(C.st>3||!XS||XS.ph!=='play'){setTutTip(-1);return;}
+  if(!C.t){C.t=time;C.x=p.x;C.z=p.z;C.go=0;}const d=Math.hypot(p.x-C.x,p.z-C.z);if(d<3)C.go+=d;C.x=p.x;C.z=p.z;
+  if(C.st===0?C.go>4:XS.cd&&XS.cd[C.st-1]>.2||time-C.t>9){C.st++;C.t=time;if(C.st>3)try{localStorage.setItem('dem-chef','1');}catch(e){}}
+  if(C.st>3){setTutTip(-1);return;}const k=p.dev.type==='kb'?'kb'+p.dev.idx:padLike(p.dev)?'pad':p.dev.type;setTutTip(C.st,(CHEF_TIPS[k]||CHEF_TIPS.pad)[C.st]);
+}
+let coach=-1,coachT=0;
+function coachStep(){
+  if(coach===-1){let seen=true;try{seen=!!(localStorage.getItem('dem-tut')||localStorage.getItem('dem-ctl'));}catch(e){}coach=seen?2:0;}
+  if(mode==='play'&&gameType==='chef'){const c=players.find(q=>q.chef&&here(q)&&q.dev.type!=='bot');if(c){chefCoach(c);return;}}
+  const p=mode==='play'&&coach<2&&introT<=0?players.filter(q=>here(q)&&q.dev.type!=='bot')[0]:null;
+  if(!p||p.chef||p.downed){setTutTip(-1);return;}
+  if(!coachT)coachT=time;if(coach===0&&(p.moved||0)>5){coach=1;coachT=time;p.coachK=p.kills;}if(coach===1&&(p.kills>(p.coachK||0)||time-coachT>14)){coach=2;try{localStorage.setItem('dem-ctl','1');}catch(e){}}
+  setTutTip(coach<2?coach:-1);
 }
 function skipTutorial(){
   try{localStorage.setItem('dem-tut','1');}catch(e){}
@@ -5967,7 +5991,7 @@ function startGame(){
   if(gameType==='challenge'){stageIdx=-1;startChallenge();return;}
   if(gameType==='story'){stageIdx=-1;startChapter(curCh);if(curCh===0)return;}
   else{clearTwist();if(stageIdx!==0)buildStage(0);stageIdx=0;startWave(1);}
-  toast(tr(players.length>1?'Stay close! If your partner gets eaten, run to them to revive. Collect coins, spend them between waves.':'Solo run: no one can revive you. Collect coins, spend them between waves.'),'#fff7e8');
+  if(players.length>1||tutSeen())toast(tr(players.length>1?'Stay close! If your partner gets eaten, run to them to revive. Collect coins, spend them between waves.':'Solo run: no one can revive you. Collect coins, spend them between waves.'),'#fff7e8');
 }
 function endGame(){
   if(mode!=='play'||gameType==='chef')return;
@@ -7046,7 +7070,7 @@ function frame(now){
     netTick(dt);
     if(mode!=='pause'){updateFx(dt);if(snow.length)updateSnow(dt);}
     updateVig(dt);
-    if(!(gameType==='story'&&curCh===0&&(mode==='play'||mode==='shop'||mode==='pause')))setTutTip(-1);
+    if(!(gameType==='story'&&curCh===0&&(mode==='play'||mode==='shop'||mode==='pause')))coachStep();
   }catch(err){console.error(err);if(!errShown){errShown=true;toast('⚠️ '+tr('Oops, something went wrong. The game keeps going.'),'#ff4d6d');}}
   if(mode!==lastMode){lastMode=mode;document.body.classList.toggle('playing',mode==='play'||mode==='pause'||mode==='shop'||mode==='over');}
   {const tv=mode==='play'&&players.some(p=>p.dev.type==='touch');if(tv!==touchOn){touchOn=tv;$('touch').hidden=!tv;document.body.classList.toggle('tplay',tv);}}
