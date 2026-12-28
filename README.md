@@ -32,5 +32,6 @@ New version online: `sh tools/release.sh v2.7 "What is new"` (tests, saves, push
 - All three work on one screen, online and at home. Empty seats are filled by helpers, so they also work alone.
 
 ## Newest
+- v3.4 (28 Dec): **Fair together.** The escape froze when the giant of the sewer fell while the flood was running and a computer friend played along: fixed. Two players got fewer hearts than one: now +1 each in challenges, +2 in the escape, and a calmer first room (`TUNING.team`). Test: `tools/test-party.js`, difficulty: `tools/chal-bots.js`. When a frame fails on somebody's device, one plain count `eatme-err-<version>-<function>-<mode>` arrives; after 3 s of errors the pause menu opens.
 - v3.3: starting chapter 2 to 5 from the menu gives a bag of upgrades (`chapBag`, `TUNING.chapKit`). Test: `tools/test-bag.js`. Measure the story: `tools/story-bots.js`.
 - v3.2: birthday guest (`BD`), v3.1.1: dog day ends with the wolf (`EK.wolf`), v3.1: dish of the day and stamp card.

@@ -750,6 +750,7 @@ const TUNING={
   eliteFrom:6,eliteChance:.025,eliteChanceMax:.22,eliteHp:2.4,eliteSp:1.12,eliteScale:1.22,eliteCoin:3,
   diff:{easy:{hp:.72,cnt:.85,coin:.85,boss:.75},normal:{hp:1,cnt:1,coin:1,boss:1},hard:{hp:1.4,cnt:1.15,coin:1.3,boss:1.35}},
   solo:{hp:.85,cnt:.65},
+  team:{heart:1,esc:2,more:1,wait:6,slow:.7,less:2},  // together in a challenge: hearts more for each (esc: in the escape), hungry people more for each. Escape, first room: seconds before the first one comes, seconds more between them, how many less
   coinStageGrow:.06,comboStep:10,comboMax:3,flawlessBase:10,flawlessPer:2,
   dmgCap:9,invAfterBite:1.6,
   revive:{time:5,range:3.2,hpFrac:.5,shield:3},
@@ -2298,7 +2299,7 @@ function makePlayer(i,fi,dev){
 }
 function recalc(p){
   p.critB=p.f.key==='chips'?.75:0;
-  p.maxHp=p.xhp||3+p.up.hp+(p.solo?2:0)+PL('hp',p)+(p.f.key==='coconut'?1:0);
+  p.maxHp=p.xhp||3+p.up.hp+(p.solo?2:players.length>1?(gameType==='challenge'?TUNING.team.heart:gameType==='escape'?TUNING.team.esc:0):0)+PL('hp',p)+(p.f.key==='coconut'?1:0);
   p.pcd=p.f.cd*TUNING.stack.cdMul*(1-.1*(p.tier-1))*Math.pow(.88,p.up.cd)*(1-.03*PL('cd',p));
   p.crit=.05+.08*p.up.crit+.02*PL('crit',p);
 }
@@ -4924,7 +4925,7 @@ function menuStep(dt){
 let bankPw='',bankAmt=1000;
 let waveHit=false,tCur=0,sCur=0,uCur=0,tView='main',tKey='',gameType='story',runGain=0,won=false,leadRows=null,busy=false,bpRef=null,runSaved=true,runErr='',runStart=0;
 /* ---------- story: a tutorial + 5 chapters of 20 waves (boss at wave 20, mini boss at wave 10) ---------- */
-const GAME_VERSION='2.3.2';
+const GAME_VERSION='3.5';
 const CHAPTERS=[
   {name:'Tutorial',e:'🎓',stage:0,waves:3,pool:['customer'],fresh:[],intro:'Learn the moves. It is easy, promise!'},
   {name:'The Big Kitchen',e:'🍳',stage:0,waves:20,boss:0,mini:1,pool:['customer','kid','dog','big','pan'],fresh:['dog','big','pan'],intro:'The restaurant is open and YOU are the special! Survive!',food:4},
@@ -5111,7 +5112,7 @@ function chalWon(){try{return JSON.parse(localStorage.getItem('dem-chal')||'{}')
 function startChallenge(){
   const X=chalX();
   clearWorld();clearTwist();buildStage(X.stage);introT=0;introBoss=null;chalT=0;chalBoss=false;
-  players.forEach((p,i)=>{p.x=players.length>1?-6+i*(12/(players.length-1)):0;p.z=8;p.vx=p.vz=0;p.g.position.set(p.x,0,p.z);p.g.visible=true;p.hp=p.maxHp;p.coinsEarned=0;});
+  players.forEach((p,i)=>{p.x=players.length>1?-6+i*(12/(players.length-1)):0;p.z=8;p.vx=p.vz=0;p.g.position.set(p.x,0,p.z);p.g.visible=true;recalc(p);p.hp=p.maxHp;p.coinsEarned=0;});
   wave=0;startWave(1);hudKey.fill(null);
   bigCard(X.day?X.spice.e:X.e,tr(X.day?'Dish of the day':'Challenge'),tr(X.name),tr(X.intro),3.6,'');sfx.chapter();
 }
@@ -5120,7 +5121,7 @@ function chalStep(dt){
   if(X.spice)daySpice(X.spice.k,dt);
   if(X.goal!=='time'||chalBoss)return;
   chalT+=dt;
-  if(qLeft()<4)spawnQ.push(...composeGroup(6+2*players.length,wave));
+  if(qLeft()<4)spawnQ.push(...composeGroup(7+TUNING.team.more*players.length,wave));
   if(chalT>=X.time){chalBoss=true;spawnQ=[{k:'boss',bk:X.boss}];banner(tr('BOSS WAVE!'),tr(BOSS_DEF[X.boss].n));}
 }
 function chalWin(){
@@ -6252,11 +6253,11 @@ escape:{e:'🚪',n:'Escape the Restaurant',d:'Kitchen, freezer, sewer, street: f
      {st:4,n:'The Freezer',o:'Melt the ice door',i:'Bring 5 hot peppers to the ice door at the top. Warm up at the lamps or you will freeze!',bk:11,pool:['customer','kid','icecube','snowman'],e:'🌶️'},
      {st:7,n:'The Sewer',o:'Open the 3 valves',i:'When the flood comes, jump on a yellow platform! Then turn the valves.',bk:10,pool:['kid','dog','dog','ninja','ghost'],e:'🚰'},
      {st:8,n:'The Street',o:'Push the delivery van',i:'Stay next to the van and it moves. Watch out for the cars!',bk:12,pool:['customer','bomber','charger','dog','critic'],e:'🚚'}],
-  start(){xBots(2);XS={m:'escape',r:0,ph:'obj'};clearTwist();this.room(0);},
+  start(){xBots(2);players.forEach(recalc);XS={m:'escape',r:0,ph:'obj'};clearTwist();this.room(0);},
   room(r){
     const S=XS,D=this.R[r];clearWorld();netClearHost();buildStage(D.st);wave=r+1;wstate='fight';spawnQ=[];startSpecials();
     for(const p of players){const hp=p.hp;xUp(p);p.hp=Math.min(p.maxHp,hp+1);p.lives=PL('life',p)+1;p.inv=2.5;}xPlace(players,10);
-    Object.assign(S,{r,ph:'obj',t:0,sp:3,pd:null,it:null,car:null,van:null,fl:null,fr:null,plat:null,lamp:null,bt:0});
+    Object.assign(S,{r,ph:'obj',t:0,sp:r?3:TUNING.team.wait,pd:null,it:null,car:null,van:null,fl:null,fr:null,plat:null,lamp:null,bt:0});
     if(r===0)S.pd=[[-12.5,1,0],[12.5,1,0],[0,-7.5,0]];
     if(r===1){S.it=[];for(let k=0;k<5;k++)S.it.push([...xSpot(S.it.concat([[0,-12]]),6),-1]);S.dr=[0,-12.2];S.lamp=[[-9,3],[9,2]];S.fr=[0,0,0,0];}
     if(r===2){S.pd=[[-13,-7,0],[14,6,0],[2,10,0]];S.plat=[[-7,1],[7,-3],[-15,8],[16,-9]];S.fl={t:11,on:0,x:0,d:1};}
@@ -6268,7 +6269,7 @@ escape:{e:'🚪',n:'Escape the Restaurant',d:'Kitchen, freezer, sewer, street: f
     if(S.ph==='clear'){S.t2-=dt;if(S.t2<=0){if(S.r>=3){won=true;for(const p of players)p.coinsEarned+=150;xFinish();}else openShop();}return;}
     if(S.ph==='obj'){
       const n=enemies.filter(e=>!e.dead).length;S.sp-=dt;
-      if(S.sp<=0&&n<3+players.length*2+S.r){const p=edgeSpawn();spawnEnemy(D.pool[(Math.random()*D.pool.length)|0],p.x,p.z,Math.random()<.04+.04*S.r);S.sp=Math.max(.55,2.1-.28*players.length-.15*S.r);}
+      if(S.sp<=0&&n<3+players.length*2+S.r-(S.r?0:TUNING.team.less)){const p=edgeSpawn();spawnEnemy(D.pool[(Math.random()*D.pool.length)|0],p.x,p.z,Math.random()<.04+.04*S.r);S.sp=Math.max(.55,2.1-.28*players.length-.15*S.r)+(S.r?0:TUNING.team.slow);}
     }
     if(S.pd){for(const d of S.pd){if(d[2]>=1)continue;const n=up.filter(p=>Math.hypot(p.x-d[0],p.z-d[1])<2.7).length;
       if(n){const o=d[2];d[2]=Math.min(1,d[2]+dt*(.55+.45*n)/7);if(Math.random()<dt*8)burst(d[0]+rnd(-2,2),.5,d[1]+rnd(-2,2),S.r?0x6fc8ff:0xff7a3d,2,3,.16,.4);if((d[2]*4|0)!==(o*4|0))sfx.tick();
@@ -6302,7 +6303,7 @@ escape:{e:'🚪',n:'Escape the Restaurant',d:'Kitchen, freezer, sewer, street: f
   giant(){const S=XS,D=this.R[S.r];S.ph='boss';S.bt=0;for(const o of S.it||[])if(o[2]!==9)o[2]=9;
     const e=spawnBoss(D.bk);e.sc=4;e.r=2.2;e.sp*=.85;for(const p of players)p.inv=Math.max(p.inv,1.5);e.hp=e.maxHp=Math.round((120+80*S.r)*(.45+.55*players.length)*DF().boss);
     netEv('bc',['👑',tr('GIANT'),tr(BOSS_DEF[D.bk].n),'"'+tr(BOSS_DEF[D.bk].q)+'"',2.6,'boss']);},
-  clear(){const S=XS;S.ph='clear';S.t2=3.6;S.fl=null;S.car=null;S.pd=null;S.lamp=null;S.fr=null;S.plat=null;
+  clear(){const S=XS;S.ph='clear';S.t2=3.6;XB=null;/* the bots were still running to a platform that is gone: the game froze */S.fl=null;S.car=null;S.pd=null;S.lamp=null;S.fr=null;S.plat=null;
     for(const e of enemies.slice())if(!e.dead)damageEnemy(e,9999,null,0,0,false);
     const n=S.r+1;for(const p of players){if(p.downed)revive(p,2);p.coins+=40+20*n;p.coinsEarned+=40+20*n;}
     xCard(n>3?'🌅':'🚪',tr('ROOM %1 OF 4',n),tr(n>3?'YOU ESCAPED!':'The way out is open!'),tr(n>3?'The van drives away with all of you inside. Free at last!':'Next: %1',n>3?'':tr(this.R[n].n)),3.6,'');sfx.win();for(let k=0;k<4;k++)confettiAt(rnd(-12,12),rnd(-6,8));},
@@ -7157,6 +7158,13 @@ function onlineNav(up,dn,ok){
   if(ok){if(oCur>=n-1){tView='main';tKey='';}else{NET.items[oCur][3]();tKey='';}}
 }
 
+/* smoke detector (28 Dec: the escape stood still and nobody could tell): the maker gets one plain count with version, function and mode. The same error for a second: let go of what the friends were doing; for three seconds: open the pause menu, so there is always a way out */
+let errRun=0;const errTold=new Set();
+function smoke(err){
+  const f=(String(err&&err.stack||'').split('\n').find(l=>/at [^(<]*[\w$]+ \(/.test(l))||'').match(/at (?:Object\.|new )?([\w$.]+) \(/),k='eatme-err-'+GAME_VERSION.replace(/\D/g,'')+'-'+(f?f[1]:'x').slice(0,14)+'-'+mode+'-'+(mode==='play'?gameType:'');
+  if(!errTold.has(k)&&errTold.size<3){errTold.add(k);playCount(k);}
+  errRun++;if(errRun===50)XB=null;if(errRun===180&&mode==='play'&&!netGuest()){mode='pause';$('pause').hidden=false;pCur=0;renderPause();}
+}
 function frame(now){
   requestAnimationFrame(frame);
   const rawMs=now-last;let dt=Math.min(.05,rawMs/1000);last=now;
@@ -7164,7 +7172,7 @@ function frame(now){
   if(hitStop>0){hitStop-=dt;dt*=.08;}
   time+=dt;
   try{
-    if(rv&&rv.open){revealStep(dt);netTick(dt);updateVig(dt);return;}
+    if(rv&&rv.open){revealStep(dt);netTick(dt);updateVig(dt);errRun=0;return;}
     if(mode==='login'||!$('loading').hidden)loginPadStep();
     if(mode==='title')titleStep(dt);else if(mode==='menu')menuStep(dt);else if(mode==='login'){for(const g of showFoods)g.rotation.y+=dt*.9;for(const l of lockLbl)l.visible=false;}
     else if(mode==='play'){if(netGuest())guestStep(dt);else playStep(dt);}
@@ -7176,7 +7184,7 @@ function frame(now){
     if(mode!=='pause'){updateFx(dt);if(snow.length)updateSnow(dt);}
     updateVig(dt);
     if(!(gameType==='story'&&curCh===0&&(mode==='play'||mode==='shop'||mode==='pause')))coachStep();
-  }catch(err){console.error(err);if(!errShown){errShown=true;toast('⚠️ '+tr('Oops, something went wrong. The game keeps going.'),'#ff4d6d');}}
+  errRun=0;}catch(err){console.error(err);smoke(err);if(!errShown){errShown=true;toast('⚠️ '+tr('Oops, something went wrong. The game keeps going.'),'#ff4d6d');}}
   if(mode!==lastMode){lastMode=mode;document.body.classList.toggle('playing',mode==='play'||mode==='pause'||mode==='shop'||mode==='over');}
   {const tv=mode==='play'&&players.some(p=>p.dev.type==='touch');if(tv!==touchOn){touchOn=tv;$('touch').hidden=!tv;document.body.classList.toggle('tplay',tv);}}
   {const c=mouse.on&&mode==='play'&&players.some(p=>p.dev.id==='kb1')?'crosshair':'';if(document.body.style.cursor!==c)document.body.style.cursor=c;}
@@ -7188,7 +7196,7 @@ $('rvTry').onclick=()=>closeReveal(true);$('rvLater').onclick=()=>closeReveal(fa
 $('eintro').addEventListener('click',()=>{if(eIntro&&eIntro.grace<=0)closeEnemyIntro();});
 fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
-if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={shopPick:(p,i)=>{shopGrace=0;shopPick(p,i);},cont:()=>continueChapter(),retry:()=>retryChapter(),get won(){return won;},give:()=>{won=true;},UPG,BD,hitE:damageEnemy,day99(){curChal=99;gameType='challenge';},dayMake,dayDish,daySave,DAY_SPICE,set day(k){DAY=k;},AG,autoGfx,applyGfx,RV,GH,IN,EG,CT,DK,SP,PO,skipIntro:()=>{if(mode==='intro')closeEnemyIntro();},lights:()=>[hemi.intensity,sun.intensity],TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
+if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={shopPick:(p,i)=>{shopGrace=0;shopPick(p,i);},cont:()=>continueChapter(),retry:()=>retryChapter(),get won(){return won;},give:()=>{won=true;},UPG,BD,hitE:damageEnemy,day99(){curChal=99;gameType='challenge';},dayMake,dayDish,daySave,DAY_SPICE,set day(k){DAY=k;},AG,autoGfx,applyGfx,RV,GH,IN,EG,CT,DK,SP,PO,skipIntro:()=>{if(mode==='intro')closeEnemyIntro();},lights:()=>[hemi.intensity,sun.intensity],TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},get errTold(){return[...errTold];},breakXB(f){XB=f;},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
   killAll(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);spawnQ=[];},
   killAlive(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);},get qLeft(){return qLeft();},reveal(fi){showReveal(fi);},chal(i){curChal=i;gameType='challenge';},get chalT(){return chalT;},set chalT(v){chalT=v;},get rvOpen(){return !!(rv&&rv.open);},
   setWave(n){wave=n-1;startWave(n);},hit(e,d){damageEnemy(e,d,players[0],0,0,false);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},drop(t,x,z){dropPickup(x,z,t);},haz(){HAZ.t=0;for(const o of HAZ.objs)if(o.st==='idle')o.t=0;return {st:stageIdx,objs:HAZ.objs.length,fx:hzFx.length,laser:!!HAZ.laser,on:hzOn()};},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
