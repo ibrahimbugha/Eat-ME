@@ -18,6 +18,7 @@ Something big can walk in from wave 2 or 3 on. All numbers are in `TUNING`, ever
 - **The giant cat** (v2.7): she pushes everything off the floor. Pet her paw and she works for you. `test-cat.js`
 - **Lights out** (v2.8): only their eyes are left. Stand still and they lose you, walk and they hear you. Find the green switch. `test-dark.js`
 - **One long spaghetti** (v2.9): it ties the players together. Pull it tight and people trip, then it rolls them all into one ball. Alone, a meatball holds the other end. `test-spag.js`
+- **Dish of the day** (v3.1): one small challenge a day, the same for everybody: a food (also one you do not own), a place and one of 8 surprises (`DAY_SPICE`), all made from the date (`dayMake`). A win gives a stamp, 7 stamps fill the card (+450 coins). A missed day costs nothing. Test: `node tools/test-day.js OUT phone|tall [ar]`.
 - **Automatic sharpness** (v3.1): a phone that draws fewer than 40 pictures a second gets a less sharp picture, then no shadows (`AG`, `autoGfx`). A step that does not help is taken back. Settings: Graphics = Automatic or Low. Test: `node tools/test-gfx.js`.
 - **Controls for everybody** (v3.0.1 to 3.1): a moving stick shows where the thumb goes, once in every mode (`coachStep`); the giant Chef has four lessons of his own (`chefCoach`).
 - **Popcorn** (v3.0): shoot the corn in the hot pan. When it is full the room fills with popcorn, and the people eat that instead of you, get round and go home. `test-pop.js`
