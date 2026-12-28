@@ -6043,7 +6043,7 @@ function endGame(){
 function playAgain(){$('over').hidden=true;startGame();if(netHost()){for(const s of slots)if(s&&s.gid)s.live=true;netSend(netStartMsg());}}
 function showOver(){
   if(XM[gameType]){xOver();return;}
-  if(netHost()&&NET.peer)netSend({k:'over',won,wave,cc:curChal,gt:gameType,ch:curCh,stars:lastStars,st:stageIdx});
+  if(netHost()&&NET.peer)netSend({k:'over',won,wave,cc:curChal,dk:curChal===99?dayDish().day:0,gt:gameType,ch:curCh,stars:lastStars,st:stageIdx});
   const c=$('overcard'),story=gameType==='story',C=CHAPTERS[curCh],fin=won&&curCh===5;c.textContent='';c.classList.add('receipt');
   {const d=new Date(),h=elx('div','rhead','🍽️ '+tr("DON'T EAT ME DINER")+'\n');h.appendChild(elx('div','',tr('Order #%1',String(1000+Math.floor(Math.random()*9000)))+'  ·  '+d.toLocaleDateString()+' '+d.toTimeString().slice(0,5)));c.appendChild(h);}
   const chX=gameType==='challenge'?chalX():null;
@@ -6360,7 +6360,7 @@ function chefBot(p,e){
 }
 /* ---------- the end card of a party mode ---------- */
 function xOver(){
-  if(netHost()&&NET.peer){netSend(netSnapshot());netSend({k:'over',won,wave,cc:curChal,gt:gameType,ch:curCh,stars:0,st:stageIdx});}
+  if(netHost()&&NET.peer){netSend(netSnapshot());netSend({k:'over',won,wave,cc:curChal,dk:curChal===99?dayDish().day:0,gt:gameType,ch:curCh,stars:0,st:stageIdx});}
   const c=$('overcard');c.textContent='';c.classList.add('receipt');c.appendChild(elx('div','rhead','🍽️ '+tr("DON'T EAT ME DINER")+' · '+tr(XM[gameType].n)));
   if(XS)XM[gameType].over(c);const bp=elx('p','small');bpRef=bp;refreshOverText();c.appendChild(bp);
   const row=elx('div','overbtns');overBtns=[];const mk=(txt,cls,fn)=>{const b=elx('button','btn '+cls,txt);b.type='button';b.onclick=()=>{if(mode==='over')fn();};row.appendChild(b);overBtns.push(b);};
@@ -6647,7 +6647,7 @@ function netHostCame(m){
   if(m.why==='closed'||m.why==='left'){toast(tr('The host closed the game'),'#ff4d6d');const ing=mode!=='title'&&mode!=='login';netLeave(true);if(ing)toMenu();return;}
   NET.status=tr('The host disconnected. Waiting...');toast(NET.status,'#ff4d6d');
 }
-function netStartMsg(re){return{k:'start',v:2,gt:gameType,ch:curCh,F:players.map(p=>[p.i,p.fi,(slots[p.i]&&slots[p.i].gid)||0,p.perm,r2(p.x),r2(p.z)]),st:Math.max(0,stageIdx),diff:save.diff,re:re?1:0,m:mode,n:NET.n};}
+function netStartMsg(re){return{k:'start',v:2,cc:curChal,dk:curChal===99?dayDish().day:0,gt:gameType,ch:curCh,F:players.map(p=>[p.i,p.fi,(slots[p.i]&&slots[p.i].gid)||0,p.perm,r2(p.x),r2(p.z)]),st:Math.max(0,stageIdx),diff:save.diff,re:re?1:0,m:mode,n:NET.n};}
 /* ---------- messages ---------- */
 function netData(d,id){
   if(netHost()){
@@ -6695,7 +6695,7 @@ function dropIn(i){
   toast(tr('P%1 jumped in!',i+1),PHEX[i]);sfx.evolve();addRing(p.x,p.z,5,.5,PCOL[i]);netSend(netStartMsg(true));
 }
 function guestLobby(d){
-  NET.lob=d;gameType=d.gt;curCh=d.ch;NET.gt=d.gt;NET.ch=d.ch;
+  NET.lob=d;gameType=d.gt;netChal(d);curCh=d.ch;NET.gt=d.gt;NET.ch=d.ch;
   if(mode!=='menu'&&mode!=='title')return;
   for(let i=0;i<4;i++){const a=d.S[i],s=slots[i],my=s&&!far(s.dev);
     if(a&&a[0]===NET.id)continue;
@@ -6783,7 +6783,7 @@ function netSnapshot(){
 }
 /* ---------- guest: start, players, snapshots ---------- */
 function guestStart(d){
-  ensureAudio();runAch=[];NET.gt=d.gt;NET.ch=d.ch;gameType=d.gt;curCh=d.ch;
+  ensureAudio();runAch=[];NET.gt=d.gt;NET.ch=d.ch;gameType=d.gt;curCh=d.ch;netChal(d);
   $('menu').hidden=true;$('title').hidden=true;$('over').hidden=true;$('shop').hidden=true;$('pause').hidden=true;$('hud').hidden=false;showroom.visible=false;
   xClear();netClearReplicas();clearWorld();for(const p of players)scene.remove(p.g);players=[];
   hudEls.forEach(h=>{h.hidden=true;});hudKey.fill(null);
@@ -7022,9 +7022,10 @@ function guestPauseStep(dt){
   if(reqQuit){reqQuit=false;netLeave();toMenu();return;}
   if(reqPause){reqPause=false;netSend({k:'resume'});}
 }
+function netChal(d){if(d.cc===undefined)return;curChal=d.cc;if(d.dk&&(!DAY||DAY.day!==d.dk))DAY=dayMake(d.dk);}      // which challenge the host chose; its date counts, not mine
 function guestOver(d){
   if(mode==='menu'||mode==='title')return;
-  won=!!d.won;wave=d.wave;gameType=d.gt;if(d.cc!==undefined)curChal=d.cc;dayGot=dayReward();curCh=d.ch;lastStars=d.stars||0;newFood=-1;stageIdx=d.st;
+  won=!!d.won;wave=d.wave;gameType=d.gt;netChal(d);dayGot=dayReward();curCh=d.ch;lastStars=d.stars||0;newFood=-1;stageIdx=d.st;
   mode='over';overT=-1;$('shop').hidden=true;$('pause').hidden=true;
   bankRun(won);if(won&&gameType==='challenge'&&curChal===99)dayWon();showOver();
 }
@@ -7044,7 +7045,7 @@ function netTick(dt){
   }
   if(NET.peer){
     NET.lobT-=dt;
-    if(netHost()){const run=inRun(),gone=s=>s.gid&&!(NET.G.get(s.gid)||{}).on,d={k:'lob',gt:gameType,ch:curCh,df:save.diff,run:run?1:0,S:slots.map(s=>!s||(run&&gone(s))?null:[s.gid||0,s.fi,s.ready?1:0,s.gid?s.dev.nm||'':netName()]),O:slots.map((s,i)=>s&&run&&gone(s)?i:-1).filter(i=>i>=0)},key=JSON.stringify(d);
+    if(netHost()){const run=inRun(),gone=s=>s.gid&&!(NET.G.get(s.gid)||{}).on,d={k:'lob',cc:curChal,dk:curChal===99?dayDish().day:0,gt:gameType,ch:curCh,df:save.diff,run:run?1:0,S:slots.map(s=>!s||(run&&gone(s))?null:[s.gid||0,s.fi,s.ready?1:0,s.gid?s.dev.nm||'':netName()]),O:slots.map((s,i)=>s&&run&&gone(s)?i:-1).filter(i=>i>=0)},key=JSON.stringify(d);
       if(key!==NET.lobKey||NET.lobT<=0){NET.lobKey=key;NET.lobT=1;netSend(d);}}
     else if(mode==='menu'&&NET.got){const d={k:'mine',nm:netName(),pm:save.perm,S:slots.map((s,i)=>s&&!far(s.dev)?[i,s.fi,s.ready?1:0,s.dev.type==='pad'?1:0]:0).filter(Boolean)},key=JSON.stringify(d);
       if(key!==NET.lobKey||NET.lobT<=0){NET.lobKey=key;NET.lobT=1;netSend(d);}}
