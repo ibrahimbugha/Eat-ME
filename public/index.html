@@ -805,6 +805,10 @@ try{const r=JSON.parse(localStorage.getItem('dem-save2')||'null');if(r)Object.as
 for(let i=0;i<25;i++)if(save.un[i]===undefined)save.un[i]=0;
 try{const st=JSON.parse(localStorage.getItem('dem-settings')||'null');if(st&&st.diff&&!localStorage.getItem('dem-save2'))save.diff=st.diff;}catch(e){}
 if(!TUNING.diff[save.diff])save.diff='normal';
+const AG={k:[1,.8,.62,.5],lv:0,n:0,t:0,c:0,sum:0,skip:2,stop:0,fast:0,from:0,was:0,up:0,top:0,no:0,fps:0};/* automatic sharpness, see autoGfx */
+try{AG.lv=clampLv(localStorage.getItem('dem-auto'));}catch(e){}
+function clampLv(v){return Math.max(0,Math.min(3,v|0));}
+function lowG(){return save.gfx==='low'||AG.lv>=2;}
 function saveGame(){try{if(acct)localStorage.setItem('dem-settings',JSON.stringify({vol:save.vol,shake:save.shake,music:save.music,diff:save.diff,gfx:save.gfx,nums:save.nums,cam:save.cam}));else localStorage.setItem('dem-save2',JSON.stringify(save));}catch(e){}}
 
 if(!window.THREE){$('fatal').hidden=false;return;}
@@ -929,7 +933,7 @@ const AR={
 'Last test: beat the hungry crowd!':'الاختبار الأخير: اهزم الحشد الجائع!',
 'This is the shop: buy an upgrade with your coins, then press Ready.':'هذا هو المتجر: اشترِ تحسيناً بعملاتك ثم اضغط جاهز.',
 'Graduate':'متخرج','Finish the tutorial':'أنهِ التدريب','Kitchen hero':'بطل المطبخ','Clear chapter 1':'أنهِ الفصل ١','Table turner':'قالب الطاولات','Clear chapter 2':'أنهِ الفصل ٢','Festival star':'نجم المهرجان','Clear chapter 3':'أنهِ الفصل ٣','Roof runner':'عدّاء السطح','Clear chapter 4':'أنهِ الفصل ٤','Fridge champion':'بطل الثلاجة','Clear chapter 5':'أنهِ الفصل ٥','Perfect chef':'الطاهي المثالي','Get 3 stars on a chapter':'احصل على ٣ نجوم في فصل','Beat all 5 chapters':'اهزم الفصول الخمسة',
-'Graphics':'الرسوميات','High':'عالية','Low (faster)':'منخفضة (أسرع)','Full screen':'ملء الشاشة','About & privacy':'حول اللعبة والخصوصية','About':'حول اللعبة',
+'Graphics':'الرسوميات','Automatic':'تلقائية','Low (faster)':'منخفضة (أسرع)','Full screen':'ملء الشاشة','About & privacy':'حول اللعبة والخصوصية','About':'حول اللعبة',
 'A cute co-op food fight for 1 to 4 players.':'معركة طعام لطيفة من لاعب إلى ٤ لاعبين.','Made by Ibrahim Bugha · Barada Games. Code help from Claude.':'صنعها Ibrahim Bugha · Barada Games. مساعدة في البرمجة من Claude.',
 'Privacy: we only save your username, your scrambled password and your game progress. No ads. No tracking.':'الخصوصية: نحفظ فقط اسم المستخدم وكلمة المرور المشفّرة وتقدّمك في اللعبة. بلا إعلانات. بلا تتبّع.',
 'Version %1':'الإصدار %1','Oops, something went wrong. The game keeps going.':'عذراً، حدث خطأ. اللعبة مستمرة.'
@@ -993,7 +997,7 @@ const OUTM=new THREE.MeshBasicMaterial({color:0x3a1d2c,side:THREE.BackSide});
 const gInfo=new Map();
 function geoInfo(geo){let e=gInfo.get(geo);if(!e){geo.computeBoundingBox();const b=geo.boundingBox;e={h:[(b.max.x-b.min.x)/2||1,(b.max.y-b.min.y)/2||1,(b.max.z-b.min.z)/2||1],c:[(b.max.x+b.min.x)/2,(b.max.y+b.min.y)/2,(b.max.z+b.min.z)/2]};gInfo.set(geo,e);}return e;}
 function outline(root,t){
-  if(save.gfx==='low')return root;
+  if(lowG())return root;
   const list=[];
   root.traverse(m=>{if(m.isMesh&&m.castShadow&&!m.userData.ol&&m.material&&!m.material.transparent&&m.material.type!=='MeshBasicMaterial')list.push(m);});
   for(const m of list){
@@ -3623,7 +3627,7 @@ function spPull(dt){      // nobody gets further away than the spaghetti is long
 }
 function spRope(){      // draw: loose = it lies on the floor in waves, tight = a straight line that shakes
   const R=TUNING.spag,P=spEnds(),N=R.segs,ph=SP.ph,m=SP.m4||(SP.m4=new THREE.Matrix4()),q=SP.q||(SP.q=new THREE.Quaternion()),up=SP.up||(SP.up=new THREE.Vector3(0,1,0)),d=new THREE.Vector3(),c=new THREE.Vector3(),s=new THREE.Vector3(),wind=ph===3?clamp(SP.t/R.wind,0,1):0;let n=0,hot=0;
-  const show=ph===1||ph===2||ph===3&&wind<1||ph===4&&!SP.win&&SP.t<.6;SP.rope.visible=SP.rope3.visible=show;SP.rope2.visible=show&&save.gfx!=='low';if(!show)return;
+  const show=ph===1||ph===2||ph===3&&wind<1||ph===4&&!SP.win&&SP.t<.6;SP.rope.visible=SP.rope3.visible=show;SP.rope2.visible=show&&!lowG();if(!show)return;
   const th=ph===4?Math.max(.01,1-SP.t/.6):1,fall=ph===1?Math.pow(1-clamp(SP.t/R.drop/.8,0,1),1.6)*15:0;
   for(let k=0;k<Math.min(3,P.length-1);k++){let a=P[k],b=P[k+1];if(wind)a={x:lerp(a.x,SP.b.x,wind),z:lerp(a.z,SP.b.z,wind),meat:a.meat},b={x:lerp(b.x,SP.b.x,wind),z:lerp(b.z,SP.b.z,wind)};
     const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||.01,T=ph===4||ph===1?0:clamp((L-R.tight*.72)/(R.tight*.28),0,1),nx=-dz/L,nz=dx/L,A=(1-T)*Math.min(1.7,1.1+(R.tight-L)*.12);if(T>=1)hot=1;let px,py,pz;
@@ -3683,7 +3687,7 @@ function poBuild(){
   const P=[],N=[],C=[],ic=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),q=ic.attributes.position;ic.computeVertexNormals();const nn=ic.attributes.normal;
   for(const [bx,by,bz,r,w] of[[.36,.1,.08,.56,1],[-.32,.14,.22,.5,1],[0,.42,-.16,.52,1],[-.02,-.16,-.12,.4,0]])for(let i=0;i<q.count;i++){P.push(q.getX(i)*r+bx,q.getY(i)*r+by,q.getZ(i)*r+bz);N.push(nn.getX(i),nn.getY(i),nn.getZ(i));C.push(...(w?[1,.97,.88]:[1,.76,.2]));}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
-  const m=M(0xffffff).clone();m.vertexColors=true;const n=PO.N=save.gfx==='low'?300:640,K=PO.kr=new THREE.InstancedMesh(geo,m,n);K.frustumCulled=false;scene.add(K);
+  const m=M(0xffffff).clone();m.vertexColors=true;const n=PO.N=lowG()?300:640,K=PO.kr=new THREE.InstancedMesh(geo,m,n);K.frustumCulled=false;scene.add(K);
   const nx=Math.ceil(Math.sqrt(n*HX/HZ)),nz=Math.ceil(n/nx);PO.k=[];for(let i=0;i<n;i++)PO.k.push({x:((i%nx+.5)/nx*2-1)*(HX+.6)+rnd(-.5,.5),z:(((i/nx|0)+.5)/nz*2-1)*(HZ+.4)+rnd(-.5,.5),y:Math.random()<.35?rnd(.8,1.5):rnd(.15,.6),r:rnd(0,TAU),s:rnd(.85,1.3),a:-1});poHide();
 }
 function poHit(n,x,z){      // the corn gets hotter
@@ -5918,7 +5922,7 @@ function renderTitle(){
     dish(el,'🎵',tr('Music')+': '+tr(save.music?'On':'Off'),tr('Left / Right or A to toggle'),'',sCur===1,()=>{sCur=1;titleOk();});
     dish(el,'📳',tr('Screen shake')+': '+tr(save.shake?'On':'Off'),tr('Left / Right or A to toggle'),'',sCur===2,()=>{sCur=2;titleOk();});
     dish(el,'🌐',tr('Language')+': '+(LANG==='ar'?'العربية':'English'),'','',sCur===3,()=>{sCur=3;titleOk();});
-    dish(el,'✨',tr('Graphics')+': '+tr(save.gfx==='low'?'Low (faster)':'High'),tr('Left / Right or A to toggle'),'',sCur===4,()=>{sCur=4;titleOk();});
+    dish(el,'✨',tr('Graphics')+': '+tr(save.gfx==='low'?'Low (faster)':'Automatic'),tr('Left / Right or A to toggle'),'',sCur===4,()=>{sCur=4;titleOk();});
     dish(el,'⛶',tr('Full screen'),'','',sCur===5,()=>{sCur=5;titleOk();});
     dish(el,'🔢',tr('Damage numbers')+': '+tr(save.nums===0?'Off':'On'),tr('Left / Right or A to toggle'),'',sCur===6,()=>{sCur=6;titleOk();});
     dish(el,'🎥',tr('Camera with 2-4 players')+': '+tr(save.cam==='split'?'Split screen':'Full arena'),tr('Left / Right or A to toggle'),'',sCur===7,()=>{sCur=7;titleOk();});
@@ -6448,7 +6452,18 @@ function bindUi(){
   $('skipTut').onclick=()=>{reqSkip=true;};
 }
 let lastMode='',touchOn=false,errShown=false;
-function applyGfx(){const low=save.gfx==='low';renderer.setPixelRatio(low?1:Math.min(window.devicePixelRatio||1,2));sun.castShadow=!low;fit();}
+function applyGfx(){const low=save.gfx==='low',b=Math.min(window.devicePixelRatio||1,2);renderer.setPixelRatio(low?Math.min(1,b):b*AG.k[AG.lv]);sun.castShadow=!lowG();fit();}
+/* a weak phone: less sharp, then no shadows, so the game stays quick (below 20 pictures a second it would run in slow motion). Only while you play.
+   A step that did not help is taken back: then the picture was not the slow part. Called right before the drawing, a new size empties the canvas. */
+function autoGfx(ms){
+  if(save.gfx==='low'||mode!=='play'||document.hidden||ms>400){AG.n=AG.t=0;return;}
+  AG.n++;AG.t+=ms;if(AG.t<1000)return;const f=AG.n*1000/AG.t;AG.fps=f;AG.n=AG.t=0;if(AG.skip>0){AG.skip--;return;}
+  if(AG.from){AG.sum+=f;if(++AG.c<3)return;const g=AG.sum/3;AG.sum=AG.c=0;if(g<AG.from*1.08){AG.lv=AG.was;AG.stop=60*2**AG.no++;autoSet();}AG.from=0;return;}
+  if(AG.stop>0){AG.stop--;return;}
+  if(f<40){AG.fast=0;AG.sum+=f;if(++AG.c<3)return;const g=AG.sum/3;AG.sum=AG.c=0;if(AG.up){AG.up=0;AG.top=1;}if(AG.lv<AG.k.length-1){AG.from=g;AG.was=AG.lv;AG.lv=Math.min(AG.k.length-1,AG.lv+(g<24?2:1));autoSet();}}
+  else{AG.sum=AG.c=0;if(f>56&&AG.lv&&!AG.top){if(++AG.fast>=40){AG.fast=0;AG.up=1;AG.lv--;autoSet();}}else AG.fast=0;}
+}
+function autoSet(){AG.skip=1;applyGfx();try{localStorage.setItem('dem-auto',AG.lv);}catch(e){}}
 function toggleFull(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast(tr('Full screen'),'#ff4d6d'));}catch(e){}}
 
 /* =====================================================================
@@ -7056,7 +7071,7 @@ function onlineNav(up,dn,ok){
 
 function frame(now){
   requestAnimationFrame(frame);
-  let dt=Math.min(.05,(now-last)/1000);last=now;
+  const rawMs=now-last;let dt=Math.min(.05,rawMs/1000);last=now;
   if(introT>0&&mode==='play'){introT-=dt;dt*=.35;}
   if(hitStop>0){hitStop-=dt;dt*=.08;}
   time+=dt;
@@ -7077,7 +7092,7 @@ function frame(now){
   if(mode!==lastMode){lastMode=mode;document.body.classList.toggle('playing',mode==='play'||mode==='pause'||mode==='shop'||mode==='over');}
   {const tv=mode==='play'&&players.some(p=>p.dev.type==='touch');if(tv!==touchOn){touchOn=tv;$('touch').hidden=!tv;document.body.classList.toggle('tplay',tv);}}
   {const c=mouse.on&&mode==='play'&&players.some(p=>p.dev.id==='kb1')?'crosshair':'';if(document.body.style.cursor!==c)document.body.style.cursor=c;}
-  updateCamera(dt);
+  updateCamera(dt);autoGfx(rawMs);
   if(save.cam==='split'&&(NET.on?viewPs().length:players.length>1)&&(mode==='play'||mode==='pause'||mode==='intro'))renderSplit();else{renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);}
   reqPause=false;reqStart=false;
 }
@@ -7085,7 +7100,7 @@ $('rvTry').onclick=()=>closeReveal(true);$('rvLater').onclick=()=>closeReveal(fa
 $('eintro').addEventListener('click',()=>{if(eIntro&&eIntro.grace<=0)closeEnemyIntro();});
 fit();applyGfx();buildStage(0);bindUi();renderSlots();bootLogin();
 requestAnimationFrame(frame);
-if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={RV,GH,IN,EG,CT,DK,SP,PO,skipIntro:()=>{if(mode==='intro')closeEnemyIntro();},lights:()=>[hemi.intensity,sun.intensity],TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
+if(location.hostname==='localhost'||/[?&]debug/.test(location.search))window.__dem={AG,autoGfx,applyGfx,RV,GH,IN,EG,CT,DK,SP,PO,skipIntro:()=>{if(mode==='intro')closeEnemyIntro();},lights:()=>[hemi.intensity,sun.intensity],TUNING,PH,netStart,netLeave,startPads,padUrl,netInvite,get mode(){return mode;},get wave(){return wave;},get combo(){return combo;},slots,save,get type(){return gameType;},get acct(){return acct;},get boss(){return !!boss;},players:()=>players,enemies:()=>enemies,closeShop:()=>{if(mode==='shop')closeShop();},tick:dt=>{if(mode==='over')overStep(dt);else if(mode==='shop')shopStep(dt);else if(mode==='pause')pauseStep();},NET,netTick:dt=>netTick(dt),gStep:dt=>guestStep(dt),netStart:(r,c)=>netStart(r,c),onlineSelect:()=>onlineSelect(),dropIn:i=>dropIn(i),get XS(){return XS;},setChef(i){XS.ord[0]=i;XS.rd=0;XM.chef.round();},sim(sec,stop){for(let k=0;k<sec*60;k++){const dt=1/60;time+=dt;introT=Math.max(0,introT-dt);if(mode==='play')playStep(dt);else if(mode==='shop')shopStep(dt);else return mode;updateFx(dt);if(stop&&stop())return'stop';}return mode;},allBots(){for(const p of players){p.dev=BOTD[p.i];slots[p.i].dev=BOTD[p.i];}},pointer(){return XB;},setType(t){gameType=t;},giant(){XM.escape.giant();},here:p=>here(p),startGame:()=>startGame(),netSend:d=>netSend(d),netStartMsg:()=>netStartMsg(),get players2(){return players;},prof:n=>{const T={},m=(k,f)=>{const t=performance.now();f();T[k]=(T[k]||0)+performance.now()-t;};for(let i=0;i<n;i++){const dt=1/60;m('players',()=>{for(const p of players){const s=poll(p.dev);updatePlayer(p,dt,s);}});m('mix',()=>updateMix(dt));m('mixfx',()=>updateMixFx(dt));m('doors',()=>updateDoors(dt));m('enemies',()=>updateEnemies(dt));m('bullets',()=>updateBullets(dt));m('pickups',()=>updatePickups(dt));m('coins',()=>updateCoins(dt,false));m('zones',()=>updateZonesEggs(dt));m('hud',()=>updateHud());m('fx',()=>updateFx(dt));}for(const k in T)T[k]=+(T[k]/n).toFixed(2);return T;},setFood:(i,fi)=>{const p=players[i];p.f=FOODS[fi];p.fi=fi;recalc(p);p.hp=p.maxHp;},step:dt=>playStep(dt),get fusion(){return fusion;},get mixReady(){return mixReady;},doMix:()=>doMix(players[0],players[1]),ss:i=>superSuper(players[i],players[i].face),pow:i=>usePower(players[i],players[i].face),fire:i=>fireBasic(players[i],players[i].face),MIX_LIST:()=>MIX_LIST,mixFor:()=>MIXES[mixKey(players[0].f.key,players[1].f.key)]||MIX_ANY,helpers:()=>helpers,arena:()=>arena,openMixes:()=>openMixes(),hold:(i,on)=>{players[i].inp=players[i].inp||{};},shopBuy:(pi,i)=>buyUpg(players[pi],i),shopItem:i=>shopItem(i).name,magnet:pi=>magnetR(players[pi]),
   killAll(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);spawnQ=[];},
   killAlive(){for(const e of enemies.slice())damageEnemy(e,9999,players[0]||null,0,0,false);},get qLeft(){return qLeft();},reveal(fi){showReveal(fi);},chal(i){curChal=i;gameType='challenge';},get chalT(){return chalT;},set chalT(v){chalT=v;},get rvOpen(){return !!(rv&&rv.open);},
   setWave(n){wave=n-1;startWave(n);},hit(e,d){damageEnemy(e,d,players[0],0,0,false);},hurt(i){return hurt(players[i]);},spawn(k,x,z,el){return spawnEnemy(k,x,z,el);},curse(i,t){return applyCurse(players[i],t);},drop(t,x,z){dropPickup(x,z,t);},haz(){HAZ.t=0;for(const o of HAZ.objs)if(o.st==='idle')o.t=0;return {st:stageIdx,objs:HAZ.objs.length,fx:hzFx.length,laser:!!HAZ.laser,on:hzOn()};},openShop(){openShop();},chapter(c){curCh=c;},get ch(){return curCh;},get cam(){return camera;},get scene(){return scene;},ringBell(){twist.bellCd=0;ringBell();},get zoom(){return camZoom;},win(){wave=CHAPTERS[curCh].waves;spawnQ=[];for(const e of enemies.slice())damageEnemy(e,9999,null,0,0,false);}};
