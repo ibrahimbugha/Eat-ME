@@ -747,7 +747,7 @@ const TUNING={
   egg:{first:10,every:[38,58],wave:3,waveStory:5,minFoes:2,minFood:4,fall:.75,near:5.4,follow:2,speed:6.2,warm:15,coWarm:1.35,smell:11,grab:.7,safe:1.6,thief:4.7,shake:1.35,time:8.5,chase:10.5,reach:2.6,peck:.36,most:16,bossBite:.012,coins:12,size:1.45,big:1.95},   // the lost egg: near = this close keeps it warm, warm = seconds until it opens, smell = hungry people smell it from here, thief = speed of the one who carries it, time = seconds the chicken hunts
   cat:{first:6,every:[52,74],wave:3,waveStory:4,minFoes:3,minFood:5,come:1.9,rest:2.9,restLove:1.5,pet:1.25,petR:4.1,push:1.75,slow:.55,half:2.5,pushes:4,helps:3,card:2.3,coins:14,y:7.3,tilt:-.3},   // the giant cat: rest = the paw waits so long before it pushes, pet = seconds next to the paw until she is your friend, push = seconds for one push (the part 'slow' is slow, then a flick), pushes = when nobody pets her, helps = pushes as a friend
   dark:{first:8,every:[50,72],wave:4,waveStory:5,minFoes:4,minFood:6,flick:1.5,max:24,sw:1.15,swR:3,still:.4,see:3.1,hear:12,slow:.5,freeze:3.2,coins:14},   // lights out: only their eyes. still = stand so long and they lose you, see = this close they feel you anyway, hear = they hear steps from here, sw = seconds at the switch, freeze = how long they stare when the light is back
-  pop:{first:9,every:[52,74],wave:4,waveStory:5,minFoes:4,minFood:6,drop:1.2,time:15,goal:18,more:10,r:1.8,near:3.3,hug:2.8,eat:[1.8,5.2],stay:7.5,round:.85,coins:16},   // popcorn: goal = hits (more = for every other player), near + hug = standing next to the pan also heats it, eat = seconds until one is full, stay = how long the room is full, round = how fat they get
+  pop:{first:9,every:[52,74],wave:4,waveStory:5,minFoes:4,minFood:6,drop:1.2,time:15,goal:18,more:10,r:1.8,near:3.3,hug:2.8,push:4.2,puff:.5,eat:[1.8,5.2],stay:7.5,round:.85,coins:16},   // popcorn: goal = hits (more = for every other player), near + hug = standing next to the pan also heats it, push + puff = hot pops throw people back this far, this often, eat = seconds until one is full, stay = how long the room is full, round = how fat they get
   spag:{first:7,every:[50,70],wave:3,waveStory:4,minFoes:4,minFood:6,drop:1.3,time:17,tight:6.6,max:10.4,drag:.72,goal:9,least:3,down:1.7,again:.7,dmg:.24,wind:.8,roll:5.2,speed:11,size:1.25,grow:.085,most:16,coins:16,segs:24,thick:.2},   // one long spaghetti: tight = this far apart it trips people, max = its length, drag = how much of the pull moves the meatball (solo), goal = people tripped until the ball comes, least = enough for the ball when the time is over, down = seconds on the floor, dmg = part of his health, roll = seconds the ball hunts, most = people in one ball
   mix:{dist:3.4,window:.8},   // super mix: stand this close, both press super within `window` seconds
   stack:{max:5,gap:1,hitCharge:.03,hold:2,cdMul:3.5},  // super stacks: up to 5, next starts charging 1s later, each hit charges faster, hold 2s at 5 = SUPER SUPER
@@ -3701,6 +3701,7 @@ function poHost(dt){
   PO.t+=dt;const stop=boss||RV.ph||fusion||!alive.length||wstate!=='fight';
   if(PO.ph===1){if(stop){PO.ph=4;PO.t=0;}else if(PO.t>=R.drop){PO.ph=2;PO.t=0;}}
   else if(PO.ph===2){for(const p of alive)if(Math.hypot(p.x-PO.x,p.z-PO.z)<R.near)poHit(R.hug*dt);
+    if((PO.pt=(PO.pt||0)-dt)<=0&&PO.n>0){PO.pt=R.puff;for(const e of foes){const dx=e.x-PO.x,dz=e.z-PO.z,d=Math.hypot(dx,dz)||1;if(d<R.push&&!e.held&&!e.thrown){e.kx=dx/d*10;e.kz=dz/d*10;e.flash=.08;}}}      // hot pops push people away: next to the pan you are safe
     if(PO.n>=PO.goal){PO.ph=3;PO.t=0;PO.win=1;for(const e of foes){const dx=e.x-PO.x,dz=e.z-PO.z,d=Math.hypot(dx,dz)||1;if(d<6&&!e.held&&!e.thrown){e.x=clamp(e.x+dx/d*(6-d)*.4,-HX,HX);e.z=clamp(e.z+dz/d*(6-d)*.4,-HZ,HZ);}}}else if(stop||PO.t>=R.time){PO.ph=4;PO.t=0;}}
   else if(PO.ph===3){if(PO.t>=R.stay||PO.t>1.5&&(stop||!foes.length&&!qLeft())){PO.ph=4;PO.t=0;if(PO.ate)dropCoins(PO.x,PO.z,R.coins,2);}}
   else if(PO.t>1.3){PO.ph=0;PO.next=rnd(R.every[0],R.every[1]);for(const q of[GH,IN,EG,CT,DK,SP])q.next=Math.max(q.next,8);}
@@ -3709,7 +3710,7 @@ function poStep(dt){
   const guest=netGuest(),R=TUNING.pop;if(!guest)poHost(dt);else if(PO.ph)PO.t+=dt;
   if(!PO.ph&&!PO.old)return;if(!PO.g)poBuild();const ph=PO.ph,box=$('popb');
   if(ph!==PO.old){const was=PO.old;PO.old=ph;
-    if(!was){PO.vis=PO.lift=0;for(const q of PO.k)q.a=-1;PO.ord=PO.k.map((q,i)=>i).sort((a,b)=>Math.hypot(PO.k[a].x-PO.x,PO.k[a].z-PO.z)-Math.hypot(PO.k[b].x-PO.x,PO.k[b].z-PO.z));}
+    if(!was){PO.vis=PO.lift=0;for(const q of PO.k){q.a=-1;q.hm=0;}PO.ord=PO.k.map((q,i)=>i).sort((a,b)=>Math.hypot(PO.k[a].x-PO.x,PO.k[a].z-PO.z)-Math.hypot(PO.k[b].x-PO.x,PO.k[b].z-PO.z));}
     if(ph===3){sfx.boom();sfx.star(3);shake=Math.max(shake,.75);addRing(PO.x,PO.z,11,.6,0xffe08a);burst(PO.x,2,PO.z,0xfff6dc,60,16,.3,.9);for(const p of players)rumble(p,260,.8,.6);}
     if(!guest){
       if(ph===1){sfx.boing();toast(tr(PO.told++>1?'POPCORN TIME AGAIN!':'A CORN IN A HOT PAN! Shoot it!'),'#ffd23f');}
@@ -3724,7 +3725,7 @@ function poStep(dt){
     if(ph===2&&Math.random()<dt*(2+heat*16))burst(PO.x+rnd(-.6,.6),2.4,PO.z+rnd(-.6,.6),0xfff6dc,2,6,.2,.5);}
   // the popcorn itself: more and more, near the pan first; it makes way for the players
   const want=ph===3||ph===4&&PO.win?PO.N:Math.floor(heat*PO.N*.2),D=new THREE.Object3D(),K=PO.kr;let n=0;PO.vis=ph===3||ph===4?want:Math.max(PO.vis,want);const sink=ph===4?clamp((PO.t-.15)/1.05,0,1):0;PO.lift=lerp(PO.lift,ph===3||ph===4&&PO.win?1:0,Math.min(1,dt*5));
-  for(let j=0;j<PO.vis&&j<PO.N;j++){const q=PO.k[PO.ord[j]];if(q.a<0)q.a=0;const T=ph===3?.55+j/PO.N*.5:.6;q.a=Math.min(1,q.a+dt/T);const a=q.a,arc=Math.sin(a*Math.PI)*(ph===3?7:3.6);let x=lerp(PO.x,q.x,a),z=lerp(PO.z,q.z,a),y=lerp(1.6,.12+q.y*(.25+.75*PO.lift),a)+arc-sink*1.7,s=q.s*(.4+.6*Math.min(1,a*3));
+  for(let j=0;j<PO.vis&&j<PO.N;j++){const q=PO.k[PO.ord[j]];if(q.a<0)q.a=0;const T=ph===3?.55+j/PO.N*.5:.6;q.a=Math.min(1,q.a+dt/T);const a=q.a,arc=Math.sin(a*Math.PI)*(ph===3?7:3.6);let hx=q.x,hz=q.z;if(ph===2){const ox=hx-PO.x,oz=hz-PO.z,o=Math.hypot(ox,oz)||1,r=2.7+o*.62;hx=PO.x+ox/o*r;hz=PO.z+oz/o*r;}if(ph===2){q.hx=hx;q.hz=hz;q.hm=1;}else if(q.hm>0){q.hm=Math.max(0,q.hm-dt*3);hx=lerp(q.x,q.hx,q.hm);hz=lerp(q.z,q.hz,q.hm);}let x=lerp(PO.x,hx,a),z=lerp(PO.z,hz,a),y=lerp(1.6,.12+q.y*(.25+.75*PO.lift),a)+arc-sink*1.7,s=q.s*(.4+.6*Math.min(1,a*3));
     if(a>=1)for(const p of players){const dx=x-p.x,dz=z-p.z,d=dx*dx+dz*dz;if(d<2.9){const l=Math.sqrt(d)||.1,u=1-l/1.7;x+=dx/l*u*1.3;z+=dz/l*u*1.3;y+=u*.35+Math.abs(Math.sin(time*11+j))*u*.4;}}
     D.position.set(x,y,z);D.rotation.set(q.r+a*5,q.r*2+(1-a)*9,q.r*.7);D.scale.setScalar(s);D.updateMatrix();K.setMatrixAt(n++,D.matrix);}
   K.count=n;K.visible=n>0;K.instanceMatrix.needsUpdate=true;
