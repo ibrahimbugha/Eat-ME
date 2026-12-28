@@ -30,3 +30,7 @@ New version online: `sh tools/release.sh v2.7 "What is new"` (tests, saves, push
 - **Super Food**: two players in one body, one runs and one shoots, and they switch every 24 seconds.
 - **Escape the Restaurant**: kitchen, freezer, sewer, street, with a giant boss in each.
 - All three work on one screen, online and at home. Empty seats are filled by helpers, so they also work alone.
+
+## Newest
+- v3.3: starting chapter 2 to 5 from the menu gives a bag of upgrades (`chapBag`, `TUNING.chapKit`). Test: `tools/test-bag.js`. Measure the story: `tools/story-bots.js`.
+- v3.2: birthday guest (`BD`), v3.1.1: dog day ends with the wolf (`EK.wolf`), v3.1: dish of the day and stamp card.

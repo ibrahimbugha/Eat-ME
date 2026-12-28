@@ -7,7 +7,7 @@ node -e 'const h=require("fs").readFileSync("public/index.html","utf8");for(cons
 C=../../studio/tools/check-comments.js; [ -f $C ] && node $C public/index.html | tail -4 | cut -c1-200 && { node $C public/index.html | grep -q "no code behind" || exit 1; }
 if [ -z "$TESTED" ]; then      # TESTED=1: the tests ran a minute ago on exactly this file
   one() { t=$1; shift; mkdir -p "$O/$t$1"; if timeout 200 node tools/test-$t.js "$O/$t$1" "$@" > "$O/$t$1.txt" 2>&1; then echo "  OK      $t $*"; else echo "  BROKEN  $t $*: $(tail -2 "$O/$t$1.txt" | cut -c1-300)"; touch "$O/bad"; fi; }
-  rm -f "$O/bad"; (one hand & one insp; wait); (one egg & one cat phone; wait); (one dark phone & one revenge; wait); (one dark ar 2 & one select; wait); (one cat ar 2 & one egg phone; wait); (one spag phone & one spag ar 2; wait); (one pop phone & one pop ar 2; wait); (one bday phone & one bday ar 2; wait); (one day phone & one day tall ar; wait); one static; one gfx; [ -f "$O/bad" ] && { echo "NOT RELEASED: look in $O"; exit 1; }
+  rm -f "$O/bad"; (one hand & one insp; wait); (one egg & one cat phone; wait); (one dark phone & one revenge; wait); (one dark ar 2 & one select; wait); (one cat ar 2 & one egg phone; wait); (one spag phone & one spag ar 2; wait); (one pop phone & one pop ar 2; wait); (one bday phone & one bday ar 2; wait); (one bag phone & one bag ar 2; wait); (one day phone & one day tall ar; wait); one static; one gfx; [ -f "$O/bad" ] && { echo "NOT RELEASED: look in $O"; exit 1; }
 fi
 cp public/index.html index.html; git add public index.html tools README.md; git commit -qm "$V: $MSG
 
