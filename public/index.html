@@ -531,6 +531,7 @@ html[dir=rtl] #center{direction:rtl}
 .overbtns .btn.cur{outline:5px solid var(--butter2);outline-offset:3px}
 .newfood{background:var(--butter);border:3px solid var(--cocoa);border-radius:16px;padding:4px 12px;display:inline-block;animation:pulse .7s ease-in-out infinite alternate}
 #tutTip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);z-index:7;width:max-content;max-width:min(600px,92vw);background:var(--butter);border:4px solid var(--cocoa);border-radius:20px;box-shadow:0 6px 0 var(--cocoa);padding:8px 18px;font:800 clamp(15px,2.2vw,19px)/1.3 var(--display);text-align:center;pointer-events:none;animation:tipin .45s cubic-bezier(.2,1.5,.4,1)}
+@media (max-height:520px){body:has(#tutTip:not([hidden])) #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}}@media (max-width:700px) and (min-height:521px){body:has(#tutTip:not([hidden])) #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 268px)}}
 @media (max-height:520px){#tutTip{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);max-width:min(440px,46vw);padding:5px 14px;font-size:15px;border-width:3px}}
 @keyframes tipin{from{transform:translateX(-50%) scale(.7);opacity:0}}
 #skipTut{position:fixed;right:calc(var(--gr) + 54px);top:calc(env(safe-area-inset-top,0px) + 116px);z-index:8;pointer-events:auto;background:var(--butter)}
