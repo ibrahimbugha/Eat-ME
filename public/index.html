@@ -4976,6 +4976,7 @@ function coachStep(){
   if(mode==='play'&&gameType==='chef'){const c=players.find(q=>q.chef&&here(q)&&q.dev.type!=='bot');if(c){chefCoach(c);return;}}
   const p=mode==='play'&&coach<2&&introT<=0?players.filter(q=>here(q)&&q.dev.type!=='bot')[0]:null;
   if(!p||p.chef||p.downed){setTutTip(-1);return;}
+  if(gameType==='fuse'&&p.xf){if(!coachT)coachT=time;setTutTip(time-coachT<48?(p.rideOn?1:0):-1);return;}/* Super Food: one runs, one shoots, they switch: show the one that is yours now, one time each */
   if(!coachT)coachT=time;if(coach===0&&(p.moved||0)>5){coach=1;coachT=time;p.coachK=p.kills;}if(coach===1&&(p.kills>(p.coachK||0)||time-coachT>14)){coach=2;try{localStorage.setItem('dem-ctl','1');}catch(e){}}
   setTutTip(coach<2?coach:-1);
 }
