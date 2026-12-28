@@ -18,6 +18,7 @@ Something big can walk in from wave 2 or 3 on. All numbers are in `TUNING`, ever
 - **The giant cat** (v2.7): she pushes everything off the floor. Pet her paw and she works for you. `test-cat.js`
 - **Lights out** (v2.8): only their eyes are left. Stand still and they lose you, walk and they hear you. Find the green switch. `test-dark.js`
 - **One long spaghetti** (v2.9): it ties the players together. Pull it tight and people trip, then it rolls them all into one ball. Alone, a meatball holds the other end. `test-spag.js`
+- **Popcorn** (v3.0): shoot the corn in the hot pan. When it is full the room fills with popcorn, and the people eat that instead of you, get round and go home. `test-pop.js`
 
 New version online: `sh tools/release.sh v2.7 "What is new"` (tests, saves, pushes, looks at the live page).
 
